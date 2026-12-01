@@ -50,6 +50,28 @@ SHORT_LABELS: Dict[str, str] = {
     "X": "Out of scope",
 }
 
+# Full English names for the analytical-objective codes, so that fig5_4 can be
+# read without the coding guide. These follow the glosses of CODING_GUIDE.md §3;
+# the codes, counts and percentages themselves are never restated here, they are
+# read from objectives.csv at run time.
+OBJECTIVE_LABELS: Dict[str, str] = {
+    "RES": "Research and writing support",
+    "META": "Platform-related questions",
+    "DESC": "Descriptive epidemiology",
+    "SURV": "Surveillance monitoring",
+    "TRAN": "Data transformation / parameter rescaling",
+    "OOS": "Out of scope",
+    "PLAN": "Analytical planning",
+    "RISK": "Risk assessment",
+    "FORE": "Forecasting",
+    "COMP": "Comparison across units",
+}
+
+OBJECTIVE_COLORS: Dict[str, str] = {
+    "OOS": "#b0b0b0",      # out of scope stays grey
+    "_default": "#2b6f8a",  # every in-scope objective shares the house blue
+}
+
 GEI_CAPABILITIES: List[str] = ["I", "K", "A", "M", "V"]
 
 DPI: int = 300
@@ -192,23 +214,52 @@ def fig_capability_by_context(derived: Path, out_dir: Path) -> None:
 
 
 def fig_objectives(derived: Path, out_dir: Path) -> None:
-    """Distribution of coded analytical objectives."""
-    objectives = pd.read_csv(derived / "03_epidemiological_requests/derived/objectives.csv")
-    objectives = objectives.sort_values("prompts")
-    total = int(objectives["prompts"].sum())
+    """Distribution of coded analytical objectives, labelled in full.
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.0))
-    colors = ["#b0b0b0" if code in {"OOS"} else "#2b6f8a"
+    Each bar carries the full English name of the objective in place of the
+    three-to-four letter code, so the figure reads without the coding guide.
+    Codes, counts and percentages are taken verbatim from
+    ``objectives.csv`` -- nothing is re-classified and no number is typed here.
+    Objectives of equal frequency keep the order in which they appear in that
+    file, so the figure always agrees with the accompanying table.
+    """
+    objectives = pd.read_csv(derived / "03_epidemiological_requests/derived/objectives.csv")
+    objectives = objectives.reset_index(drop=True)
+
+    unlabelled = set(objectives["objective"]) - set(OBJECTIVE_LABELS)
+    if unlabelled:
+        raise KeyError(f"no full label for objective code(s): {sorted(unlabelled)}")
+
+    # Descending frequency, ties broken by the order of objectives.csv.
+    objectives["_source_order"] = objectives.index
+    objectives = objectives.sort_values(
+        ["prompts", "_source_order"], ascending=[False, True]
+    ).reset_index(drop=True)
+
+    total = int(objectives["prompts"].sum())
+    labels = [OBJECTIVE_LABELS[code] for code in objectives["objective"]]
+    colors = [OBJECTIVE_COLORS.get(code, OBJECTIVE_COLORS["_default"])
               for code in objectives["objective"]]
-    ax.barh(objectives["objective"], objectives["prompts"], color=colors,
-            height=0.66, edgecolor="white", linewidth=0.8)
+    positions = np.arange(len(objectives))
+
+    fig, ax = plt.subplots(figsize=(6.9, 3.4))
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+
+    ax.barh(positions, objectives["prompts"], color=colors, height=0.66,
+            edgecolor="white", linewidth=0.8)
+
+    largest = float(objectives["prompts"].max())
     for position, row in enumerate(objectives.itertuples()):
-        ax.text(row.prompts + 0.7, position, f"{row.prompts} ({row.pct:.1f}%)",
-                va="center", fontsize=7.8)
-    ax.set_xlim(0, objectives["prompts"].max() * 1.36)
-    ax.set_xlabel(f"Coded prompts (n = {total})")
+        ax.text(row.prompts + largest * 0.015, position,
+                f"{row.prompts} ({row.pct:.1f}%)", va="center", fontsize=8)
+
+    ax.set_yticks(positions, labels)
+    ax.invert_yaxis()  # most frequent objective at the top
+    ax.set_xlim(0, largest * 1.42)
+    ax.set_xlabel(f"Coded requests (n = {total})")
     ax.grid(axis="y", visible=False)
-    ax.set_title("Analytical objective of the coded requests", loc="left")
+    ax.set_title("Primary objectives of user requests", loc="left")
     fig.tight_layout()
     save(fig, out_dir, "fig5_4_analytical_objectives")
 
