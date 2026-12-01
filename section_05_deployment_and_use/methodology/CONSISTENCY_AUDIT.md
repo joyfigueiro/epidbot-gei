@@ -73,7 +73,7 @@ Both appear in archived files. Quoting both as "the share of multi-capability
 requests" is a contradiction. The same applies to the mean: 1.42 (all prompts) vs
 1.68 (eligible) for external government.
 
-**Action.** Use the eligible base throughout §5.4. Table 5.6 states its base in the
+**Action.** Use the eligible base throughout §5.3. Table 5.6 states its base in the
 caption and shows per-context `n`. The `_of_all` columns stay in the CSV for
 transparency and are not quoted.
 
@@ -145,6 +145,11 @@ the coded corpus are published, and no inter-rater reliability is reported". If 
 allows, double-code 40 prompts and report Cohen's kappa — the single highest-value
 addition available before submission.
 
+**Compounding gap: no model provenance.** The model family, version, decoding
+parameters and coding date were not recorded either, so the classification cannot be
+re-run on the same model version. The manuscript must not name a model. See
+[`PROVENANCE_REGISTER.md`](PROVENANCE_REGISTER.md) §P1 and §P4.
+
 ---
 
 ## A9. Growth over time — MISSING
@@ -164,7 +169,7 @@ Plots, reports, datasets and dashboards exist as user-facing objects, but no tab
 maps them to sessions, and none is archived. Requests therefore cannot be matched to
 deliverables except in the one hand-traced case.
 
-**Action.** §5.5 is written as one fully traced investigation plus a coded
+**Action.** §5.4 is written as two archived cases (one traced here, one in an external repository) plus a coded
 distribution of requests, and says explicitly that completion is not measured. See
 `docs/en/06_ethics_and_limitations.md`, which already makes this point.
 
@@ -204,6 +209,78 @@ documentation was already airtight.
 
 ---
 
+## A14. `S` (capability) conflated with `META` (objective) — FIXED
+
+The 36 prompts excluded from the capability analysis were being described as "36
+platform-meta" prompts, which reads as 36 prompts with objective `META`. They are not.
+`S` is a **capability** code; the exclusion is `caps == "S"`, and the objectives of
+those 36 prompts are **28 `META` plus 8 `RES`**.
+
+The error matters twice over: it overstates `META` by eight, and it hides eight `RES`
+requests, i.e. part of the internal participation in the corpus.
+
+**Action taken.** The stratum is renamed `S-only (capability S, no GEI code)` in the
+funnel table, the derived CSVs and the LaTeX table; the split is published as
+`../03_epidemiological_requests/derived/s_only_breakdown.csv`; and
+`reproduce_section5.py` asserts `META == 28 and RES == 8 and total == 36`, so the error
+cannot return silently.
+
+One archived artefact keeps the old wording: the chart payload in
+`data/audit/dashboard_payload_pseudonymised.json` still carries the label
+`"Platform-meta only"`. It is an archived extract and is **not** edited, because
+rewriting an archived artefact would destroy its value as a verification target. The
+label survives only there; every generated table and every sentence of documentation uses
+the precise version.
+
+---
+
+## A15. `S` and `META` remain adjacent in the vocabulary — DEFINE
+
+Even after A14, two labels still invite the same slip: capability `S` ("platform-meta
+request") and objective `META` ("platform-meta question"). They overlap in meaning and
+are different variables with different cardinality.
+
+**Action.** When either appears in the manuscript, name the variable: "capability `S`"
+or "objective `META`". `CODING_GUIDE.md` §5bis carries the one-line check.
+
+---
+
+## A16. Observation window: elapsed versus inclusive days — FIXED
+
+The window "2026-03-28 to 2026-11-10" was reported as "227 days" with no definition,
+and one note in `SECTION_5_EVIDENCE_MATRIX.csv` called it a "245-day window", which is
+wrong by 18 days.
+
+**Action taken.** 227 is defined as **days elapsed** (the archived `window_days`) and
+228 as **calendar days inclusive**. The `245` note is removed, `t5_11` now labels the row
+"Observation window (days elapsed)", and its caption carries both counts. See
+[`PROVENANCE_REGISTER.md`](PROVENANCE_REGISTER.md) §P5.
+
+---
+
+## A17. Internal participation in `RES` — DEFINE
+
+Of 43 internal prompts, 15 are `RES` (34.9 %), and those 15 are 26.8 % of all 56 `RES`
+requests. Part of the corpus therefore documents the production of this manuscript.
+
+**Action.** Disclose it: never present internal activity as external adoption, and name
+the circularity once where `RES` is discussed. See
+[`DISCLOSURE.md`](DISCLOSURE.md) §6 and `SECTION5_METHODS.md` §4.7.
+
+---
+
+## A18. Evidence level of the external Joinville chain — DEFINE
+
+The Missing Years analysis is archived in its own repository, complete as an artifact
+chain (data, scripts, results, figures, verification logs) but with no interaction trace.
+
+**Action.** It is cited at level **E2**, defined in
+[`../README.md`](../README.md) as "data, code, figure and verification archived;
+interaction trace not archived". It supports claims about results and reproducibility,
+never about execution paths. See `PROVENANCE_REGISTER.md` §P9.
+
+---
+
 ## Summary
 
 | # | Item | Status |
@@ -221,7 +298,15 @@ documentation was already airtight.
 | A11 | Geography | MISSING by design |
 | A12 | Figure provenance | FIXED |
 | A13 | Group non-additivity | OK |
+| A14 | `S` capability conflated with `META` objective | FIXED |
+| A15 | `S` and `META` adjacent in the vocabulary | DEFINE |
+| A16 | Window duration: elapsed vs inclusive | FIXED |
+| A17 | Internal participation in `RES` | DEFINE (now disclosed) |
+| A18 | Evidence level of the external Joinville chain | DEFINE (E2) |
 
-Nine of thirteen items are definitional or documentary and can be closed by the
-authors without new data. Two (A2, A4) need one file each from the platform. Two
-(A7, A8) need a decision and, in A8's case, about two hours of work.
+Eighteen items are now recorded. Four have been closed by documentation alone — A12
+earlier, and A14, A16 and A17 in this revision — and A1 is closed by deletion. Two (A2,
+A4) need one file each from the platform. Two (A7, A8) need a decision from the authors
+and, for A8, about two hours of double coding. Three (A15, A17, A18) are now stated in
+the text where they belong, so a referee reading the section will meet them there rather
+than discover them here.

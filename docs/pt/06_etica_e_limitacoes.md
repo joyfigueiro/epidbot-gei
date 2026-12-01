@@ -21,6 +21,12 @@ contém dado pessoal na definição do Artigo 5º, I. Usuários são identificad
 internos apenas para fins administrativos, e esses relatórios não fazem parte deste
 repositório.
 
+Dois outros enunciados completam este, e ambos são operacionais e não declamatórios:
+`section_05_deployment_and_use/methodology/DISCLOSURE.md` lista os únicos dois arquivos do
+repositório que contêm texto originado de uma interação real, a regra de que pedidos fora
+de escopo nunca são citados em nenhuma forma, e a divulgação de que parte da categoria de
+objetivo `RES` é a produção do próprio manuscrito.
+
 ## Fronteiras de escopo
 
 O sistema responde perguntas epidemiológicas sobre populações. Orientação clínica

@@ -29,10 +29,12 @@ existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo em
 | Código que reconstrói cada tabela a partir dos agregados | `analysis/` | Seção 5 |
 | Tabelas em LaTeX prontas para colar no manuscrito | `supplementary/*.tex` | Tabelas suplementares S1 a S3 |
 | Implementação de referência da pseudonimização | `analysis/pseudonymise_groups.py` | Seção 3.1 |
-| Pacote de evidências da Seção 5: cinco subseções, métodos, auditoria de consistência | `section_05_deployment_and_use/` | Seção 5 |
+| Pacote de evidências da Seção 5: quatro subseções, métodos, auditoria de consistência, registro de proveniência e política de divulgação | `section_05_deployment_and_use/` | Seção 5 |
 | Figuras da Seção 5 (PNG 300 dpi + PDF vetorial) e tabelas LaTeX | `section_05_deployment_and_use/figures/`, `tables/` | Seção 5 |
 | Scripts que reconstroem cada tabela e figura da Seção 5 | `section_05_deployment_and_use/scripts/` | Seção 5 |
 | Guia de redação da Seção 5 e matriz de afirmação-evidência | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Seção 5 |
+| Inventário de materiais: cada figura, tabela e arquivo derivado, e se o manuscrito o utiliza | `SECTION_5_MATERIAL_INVENTORY.csv` | Seção 5 |
+| Segundo caso real (mortalidade por câncer de mama e colo do útero, Joinville) | [joyfigueiro/missing-years-joinville](https://github.com/joyfigueiro/missing-years-joinville) | Seção 5.4 |
 
 ## 2. O que não há aqui
 
@@ -46,9 +48,21 @@ ao sistema em produção.
 ## 3. Seção 5 — pacote de evidências
 
 A Seção 5 pergunta o que o registro operacional mostra quando a arquitetura é usada.
-A evidência não é um conjunto de estudos de caso construídos: são 227 dias de uma
-plataforma em operação (237 contas ativas, 667 sessões, 6.967 mensagens) junto com 186
-pedidos de usuário codificados individualmente.
+A evidência não é um conjunto de estudos de caso construídos: é o registro operacional de
+uma plataforma em operação (237 contas ativas, 667 sessões, 6.967 mensagens) ao longo da
+janela que vai de 28 de março a 10 de novembro de 2026, junto com 186 pedidos de usuário
+codificados individualmente, mais uma cadeia analítica externa reprodutível.
+
+**Qual é a duração da janela.** De 28 de março de 2026 a 10 de novembro de 2026 são
+**227 dias decorridos** entre os dois extremos (o `window_days` arquivado) e **228 dias
+de calendário incluindo os dois extremos**. As duas contagens descrevem uma única janela;
+o manuscrito usa uma delas e nunca as duas na mesma frase.
+
+A Seção 5 tem quatro subseções — Padrões de Implantação e Uso (5.1), Pedidos
+Epidemiológicos e Objetivos Analíticos (5.2), Composição das Capacidades do GEI (5.3) e
+GEI em Cenários Reais (5.4). O pacote de evidências mantém cinco pastas numeradas; o
+mapeamento entre pastas e subseções está em
+[`section_05_deployment_and_use/README.md`](section_05_deployment_and_use/README.md).
 
 ```
 section_05_deployment_and_use/
@@ -56,8 +70,10 @@ section_05_deployment_and_use/
 ├── 02_patterns_of_platform_use/      como foi usado, quão concentrado
 ├── 03_epidemiological_requests/      o que os usuários tentavam fazer (+ CODING_GUIDE.md)
 ├── 04_gei_capability_composition/    como as cinco áreas do GEI foram combinadas
-├── 05_real_world_settings/           uma investigação rastreada + 14 arquétipos
-├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md, VERIFICATION_REPORT.md
+├── 05_real_world_settings/           dois casos arquivados + 15 arquétipos
+├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md,
+│                                     VERIFICATION_REPORT.md, PROVENANCE_REGISTER.md,
+│                                     DISCLOSURE.md
 ├── figures/                          fig5_1 … fig5_6
 ├── tables/                           t5_1 … t5_12
 └── scripts/                          reproduce_section5.py, make_section5_figures.py
@@ -70,9 +86,58 @@ Três documentos importam mais:
 - `section_05_deployment_and_use/methodology/SECTION5_METHODS.md` — o texto completo de
   métodos, incluindo a definição de cada unidade de contagem e a regra de elegibilidade
   que produz o denominador 141.
-- `section_05_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` — treze achados
+- `section_05_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` — dezoito achados
   itemizados: o que reconcilia, o que está internamente inconsistente e o que não tem
   evidência de suporte alguma.
+- `section_05_deployment_and_use/methodology/PROVENANCE_REGISTER.md` — o que não pôde ser
+  recuperado sobre como a evidência foi produzida: a versão do modelo usada na
+  classificação, a regra de seleção dos 186 pedidos, a lista de códigos original, a
+  definição de conta "verificada" e a ambiguidade da contagem de dias da janela, agora
+  resolvida.
+- `section_05_deployment_and_use/methodology/DISCLOSURE.md` — o que é publicado sobre os
+  usuários, o que é retido e quais dois arquivos contêm texto originado de uma interação
+  real.
+
+### Dois conjuntos de material, ambos publicados
+
+O repositório publica mais do que o manuscrito usa, e a diferença é registrada:
+
+| Conjunto | Significado | Em `SECTION_5_MATERIAL_INVENTORY.csv` |
+| --- | --- | --- |
+| Texto principal | números, tabelas e figuras citados no manuscrito | `used_in_manuscript = main` |
+| Suplementar | material composto como Tabelas S1–S3 e Figuras S1–S3 | `used_in_manuscript = supplementary` |
+| Evidência complementar | publicado, reprodutível, **não** usado no manuscrito | `used_in_manuscript = not_used` |
+| Repositório externo | artefatos do Missing Years / Joinville, hospedados em repositório próprio | `path` iniciando por `https://github.com/joyfigueiro/` |
+
+Nada foi excluído. Tabelas derivadas, as dez figuras legadas em `figures/audit/` que
+precedem o pipeline atual e a lápide do valor 10.863 em `SECTION_5_EVIDENCE_MATRIX.csv`
+permanecem, para que as decisões continuem auditáveis.
+
+### O segundo caso real: Missing Years / Joinville (repositório externo)
+
+A Seção 5.4 se apoia em dois casos arquivados. O primeiro é a investigação de $R_t$ de
+dengue em Ipiranga, em `case_studies/01_ipiranga_dengue_rt/` (nível de evidência E1). O
+segundo é a análise Missing Years da mortalidade prematura por câncer de mama e de colo
+do útero em mulheres de Joinville (SC), 2020–2024, que fica em repositório próprio:
+
+**https://github.com/joyfigueiro/missing-years-joinville**
+
+| Afirmação citada no manuscrito | Arquivo naquele repositório |
+| --- | --- |
+| 434 óbitos (342 de mama + 92 de colo); 70,5 % antes dos 70 anos; 5.431 YPLL antes dos 70 | `results/premature_mortality_ypll.csv` |
+| Taxas padronizadas por idade 17,29 e 4,75 por 100 mil mulheres (OMS 2000) | `results/rates_pooled_2020_2024.csv` |
+| RR 1,25 (1,13–1,39) em relação ao Brasil; RR 0,90 (0,73–1,11) para colo, não significativo | `results/rate_ratio_tests.csv` |
+| SMR 1,26 (1,13–1,40), cerca de 71 óbitos de mama em excesso | `results/smr_indirect_standardisation.csv` |
+| Sem tendência detectável de mama em Joinville; SC e Brasil sobem | `results/trend_tests.csv` |
+| Reconciliação entre YPLL exato e por faixas etárias | `results/ypll_exact_vs_approximate.csv` |
+| Nota de revisão e trilha de auditoria das cinco correções interpretativas | `results/key_findings.md`, `REVIEW_2026-11.md` |
+
+É citado no **nível de evidência E2**: dados, código, figuras e logs de verificação estão
+arquivados e são reexecutáveis, mas não existe registro de pedido, plano ou chamada de
+ferramenta, de modo que sustenta afirmações sobre resultados e reprodutibilidade, nunca
+sobre caminhos de execução. O inventário completo dos arquivos externos, com os que o
+manuscrito efetivamente cita, está em
+[`SECTION_5_MATERIAL_INVENTORY.csv`](SECTION_5_MATERIAL_INVENTORY.csv).
 
 ### Verificação, não afirmação
 
@@ -141,8 +206,10 @@ esperada para os dados atuais está em `supplementary/EXPECTED_OUTPUT.md`.
 
 `reproduce_section5.py` faz o mesmo para a Seção 5: recalcula as estatísticas de prompt
 a partir de `data/audit/EXPORT_prompts_anonymised.csv`, compara cada resultado com a
-marginal arquivada, grava 17 tabelas derivadas e 12 tabelas LaTeX, e termina com erro se
-algo divergir. `make_section5_figures.py` redesenha então as figuras a partir dessas
+marginal arquivada, grava 18 tabelas derivadas e 12 tabelas LaTeX, e termina com erro se
+algo divergir. Dez verificações passam; três verificações de disponibilidade falham por
+desenho, porque não existe extrato de chamadas de ferramenta, série temporal de atividade
+nem geografia. `make_section5_figures.py` redesenha então as figuras a partir dessas
 tabelas, de modo que nenhum número de figura é digitado à mão.
 
 ## 6. Ética e proteção de dados
@@ -155,6 +222,12 @@ atribuídos em ordem aleatória antes da publicação, e taxas por conta são om
 grupos com menos de seis contas, de modo que nenhuma célula descreve uma ou duas contas
 identificáveis. O material é compatível com a Lei Geral de Proteção de Dados
 (Lei 13.709/2018) porque não contém dado pessoal na definição do Artigo 5º, I.
+
+A declaração completa — incluindo o inventário dos dois arquivos que contêm texto
+originado de uma interação real, a regra de que pedidos fora de escopo nunca são citados
+em nenhuma forma e a divulgação de que parte da categoria `RES` é a produção deste
+próprio manuscrito — está em
+[`section_05_deployment_and_use/methodology/DISCLOSURE.md`](section_05_deployment_and_use/methodology/DISCLOSURE.md).
 
 ## 7. Licença
 

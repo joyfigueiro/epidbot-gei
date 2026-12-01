@@ -1,13 +1,16 @@
-# 5.5 GEI in real-world settings
+# 5.4 GEI in Real-World Settings
 
 **Question.** What does Generalized Epidemic Intelligence look like when it is
 actually used?
 
-**Short answer.** One investigation is traced end to end, with data, code, figure and
-a verification pass that caught an error in the original narrative. Around it, a coded
-inventory of fourteen request archetypes shows how the five areas appear across
-contexts. The section is honest about the asymmetry: exactly one chain is complete,
-and the rest is demand evidence.
+**Short answer.** Two real-world cases anchor the subsection. One investigation is
+traced end to end inside this repository, with data, code, figure and a verification
+pass that caught an error in the original narrative; a second — the Missing Years
+analysis of breast and cervical cancer mortality in Joinville — is archived and fully
+reproducible in its own repository, at evidence level E2. Around them, a coded
+inventory of fifteen request archetypes shows how the five areas appear across
+contexts. The section is honest about the asymmetry: exactly one chain is complete
+inside this repository, one is complete elsewhere, and the rest is demand evidence.
 
 This is deliberately **not** a collection of constructed disease case studies. Every
 example below came from the operational record.
@@ -20,6 +23,7 @@ example below came from the operational record.
 | `derived/failure_modes.csv` | seven friction categories |
 | `derived/discovery_questions.csv` | the discovery-request cluster, with text |
 | `../../case_studies/01_ipiranga_dengue_rt/` | the traced exemplar |
+| [`missing-years-joinville`](https://github.com/joyfigueiro/missing-years-joinville) (external) | the second real-world case: data, scripts, results, verification logs |
 | Figure `fig5_6` | friction observed in the record |
 | Table `t5_10` | friction categories |
 
@@ -40,7 +44,49 @@ architecture, demonstrated on a real case rather than asserted.
 Use it for: traceability, adaptive repair, and what a completed GEI investigation
 looks like. Do not generalise from it: $n = 1$.
 
-## The distribution (EX-02 to EX-14)
+## The second case (EX-15) — Missing Years / Joinville, external repository
+
+The Missing Years investigation — premature mortality from breast (C50) and cervical
+(C53) cancer among women in Joinville (SC), 2020–2024 — is a real-world use of the
+platform in a municipal health setting, and it is archived with its full artifact chain
+in a separate repository:
+
+**https://github.com/joyfigueiro/missing-years-joinville**
+
+| Claim | File |
+| --- | --- |
+| 434 deaths (342 + 92); 70.5 % before age 70; 5,431 YPLL before age 70 | `results/premature_mortality_ypll.csv` |
+| ASR 17.29 and 4.75 per 100k, WHO 2000 standard | `results/rates_pooled_2020_2024.csv` |
+| RR 1.25 (1.13–1.39) versus Brazil; cervical RR 0.90 (0.73–1.11), n.s. | `results/rate_ratio_tests.csv` |
+| SMR 1.26 (1.13–1.40), about 71 excess breast deaths | `results/smr_indirect_standardisation.csv` |
+| No detectable breast trend in Joinville; SC and Brazil rise | `results/trend_tests.csv` |
+| Exact versus age-group YPLL reconciliation | `results/ypll_exact_vs_approximate.csv` |
+| Revision note and audit trail | `results/key_findings.md`, `REVIEW_2026-11.md` |
+
+**Why it is E2 and not E1.** The artifact chain is complete and independently
+re-runnable: data, scripts, results, figures and verification logs. What is not archived
+is the interaction trace — no request, no plan, no tool-call sequence — for the same
+reason as everywhere else in this repository. It is therefore cited for *results and
+reproducibility*, never for *execution paths*. See
+[`../methodology/PROVENANCE_REGISTER.md`](../methodology/PROVENANCE_REGISTER.md) §P9.
+
+**Three cautions.**
+
+1. 5,431 is the exact per-record YPLL-70. The 5,453 in the reference-age addendum is
+   the age-group re-derivation (+0.41 %) and is a validation, not a replacement.
+2. The cervical deficit is a point estimate that does not reach significance. It is not
+   evidence of good screening.
+3. Race-specific rates are not computed anywhere in that repository, because no
+   denominators were retrieved. The race comparison is descriptive only.
+
+**What it adds to the argument.** The Ipiranga case shows an investigation traced end to
+end; Joinville shows that the outputs of such an investigation reach a real decision
+context — a municipal health secretariat preparing a funding proposal — and that the
+analysis was revised under review (five interpretive corrections in November 2026, with
+no number in the proposal changed). That is the closest this evidence comes to
+institutional use, and it remains a claim about artifacts, not about impact.
+
+## The distribution (EX-02 to EX-14, plus EX-15 in the external repository)
 
 Context shapes demand in a way that is worth a paragraph each:
 
@@ -70,7 +116,7 @@ in four different workspace groups, internal included. Two smaller categories �
 artifact persistence and artifact retrieval — are the same failure seen from both
 sides: things were produced and could not be found again.
 
-This is the strongest material in §5.5 for the Discussion, because it is a
+This is the strongest material in §5.4 for the Discussion, because it is a
 substantive finding about what users of an agentic epidemiological system worry about,
 and it is measurable.
 
@@ -91,13 +137,17 @@ and it is measurable.
 
 - Real demand spans discovery, analysis, modelling, reporting and writing, with a
   context-specific signature for each.
-- One investigation is traced end to end, including a verification pass that found and
-  corrected an error.
+- One investigation is traced end to end inside this repository, including a
+  verification pass that found and corrected an error, and a second is archived and
+  reproducible in an external repository at evidence level E2.
 - Friction is documented and its leading category is provenance distrust, not speed.
 
 ## What may not be claimed
 
 - That any archetype other than EX-01 completed successfully.
 - That the platform changed a decision, a report or an outbreak response anywhere.
-- That the fourteen archetypes are a complete taxonomy: they are a curated selection
+- That the fifteen archetypes are a complete taxonomy: they are a curated selection
   from a corpus whose sampling rule is undocumented.
+- That the Joinville analysis demonstrates institutional impact. Its artifacts are
+  archived and its numbers reproduce; what any institution did with them is not
+  recorded.

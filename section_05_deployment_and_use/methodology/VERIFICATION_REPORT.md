@@ -13,13 +13,14 @@ Coded prompt corpus: 186 rows, 141 eligible under the documented rule.
 | all-code prevalence (n=186) | pass | matches data/audit/capability_prevalence.csv |
 | context profile | pass | n_prompts and mean_gei reproduce data/audit/scope_profile.csv |
 | sample funnel closes | pass | 36 + 9 + 141 = 186 |
+| S-only stratum is not an objective code | pass | 36 S-only prompts = 28 objective META + 8 objective RES (not 36 META) |
 | weekday counts are additive | pass | 6967 = 6967 |
 | group rows are NOT additive (expected) | pass | sum of groups 10937 > total 6967; group shares must not be interpreted as a partition of activity |
 | tool-call extract present | FAIL | no tool-call table exists in the repository; the '10,863 tool calls across 36 categories' figure is unsupported |
 | time series of activity present | FAIL | only four cumulative snapshots and a weekday rhythm exist; no monthly or weekly activity series is archived |
 | geographic or institutional distribution present | FAIL | withheld by design: group labels are pseudonymised and no geography is stored |
 
-**9 checks passed, 3 require attention.**
+**10 checks passed, 3 require attention.**
 
 A `FAIL` on an archival check means the recomputation disagrees with a stored
 aggregate and must be resolved before the number is quoted. A `FAIL` on an

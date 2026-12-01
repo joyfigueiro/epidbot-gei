@@ -85,6 +85,7 @@ of a discovery bottleneck.
 | Effect | A prompt coded `S` **and nothing else** is excluded from the GEI-eligible set |
 | Archived examples | `pid 172` — "O que você pode fazer?"; `pid 121` — "What datasets are available? What is the difference between you and other LLMs?" |
 | Caution | `S` co-occurs with real work: 66 of 186 prompts carry `S`, but only 36 are `S`-only. A request for a figure *of the platform* is `S`+`V`, and stays eligible |
+| **Not an objective code** | `S` is a **capability** code. The 36 `S`-only prompts carry objectives `META` (28) and `RES` (8). Never write "36 META prompts": see §3 and §5 of this guide |
 
 ### `X` — Out of scope
 
@@ -145,16 +146,44 @@ not a trajectory measure — the corpus has no session-level linkage.
 | 1 | Every row receives 1–4 capability codes and exactly one objective | 186 rows |
 | 2 | `n_gei` recounted from `caps` | 0 discrepancies |
 | 3 | Exclude `objective == OOS` | −9 |
-| 4 | Exclude `caps == "S"` | −36 |
+| 4 | Exclude `caps == "S"` (S-only: no GEI capability code) | −36, of which 28 objective `META` and 8 objective `RES` |
 | 5 | Remaining = eligible set | **141** |
 | 6 | Capability prevalence over the eligible set | reproduces archived marginals exactly |
 | 7 | Multi-capability share | 59/141 = 41.8 % |
 
 ---
 
+## 5bis. Objective versus capability: the error this guide exists to prevent
+
+Two variables are easily confused because their labels overlap in meaning:
+
+| | Capability (`caps`) | Objective (`objective`) |
+| --- | --- | --- |
+| Values | `I`, `K`, `A`, `M`, `V` (GEI) + `S`, `X` (non-GEI) | `RES`, `META`, `DESC`, `TRAN`, `SURV`, `OOS`, `RISK`, `PLAN`, `FORE`, `COMP` |
+| Cardinality | 1–4 codes per prompt | exactly one per prompt |
+| Role in the analysis | defines the eligible denominator when `S`-only | defines eligibility through `OOS` |
+
+The exclusions therefore use two different variables, on purpose:
+
+- **9 prompts** are excluded because their **objective** is `OOS`.
+- **36 prompts** are excluded because their **capability set** is exactly `{S}`.
+
+Those 36 are **28 `META` plus 8 `RES`** by objective. Writing "36 META prompts
+excluded" — which an earlier draft did, reading the roster label rather than the CSV —
+overstates `META` by eight and drops eight `RES` requests from the picture. The split is
+verifiable in one line:
+
+```python
+import pandas as pd
+df = pd.read_csv("data/audit/EXPORT_prompts_anonymised.csv")
+df.loc[df.caps == "S", "objective"].value_counts()   # META 28, RES 8
+```
+
+`reproduce_section5.py` now asserts this equality, so the error cannot return silently.
+
 ## 6. Validation protocol for the authors
 
-A two-hour protocol that closes the largest methodological gap in §5.4:
+A two-hour protocol that closes the largest methodological gap in §5.3:
 
 1. **Screen the eight largest cells first**, not the whole corpus. The combinations
    `A+V+I` (12), `A+I` (7), `K+M` (6), `A+V` (6), `K+V` (6) cover 37 of the 59
@@ -171,6 +200,16 @@ A two-hour protocol that closes the largest methodological gap in §5.4:
    defend it.
 
 ---
+
+## 6bis. Provenance of the coding itself
+
+The guide describes what the archived codes *imply*; it does not describe the run that
+produced them. Neither the model family, the model version, the decoding parameters nor
+the coding date is recorded anywhere in this repository. The classification can
+therefore be audited, and its consequences recomputed, but it cannot be re-run on the
+same model version. See
+[`../methodology/PROVENANCE_REGISTER.md`](../methodology/PROVENANCE_REGISTER.md) §P1 and
+§P4. Do not name a model in the manuscript.
 
 ## 7. What the coding does not support
 

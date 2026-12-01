@@ -52,7 +52,7 @@ The Section 5 analysis has its own scripts, kept next to the evidence they produ
 
 | Script | Job |
 | --- | --- |
-| `section_05_deployment_and_use/scripts/reproduce_section5.py` | recompute every prompt-level statistic from `data/audit/EXPORT_prompts_anonymised.csv`, verify it against the archived marginals, and write 17 derived tables plus 12 LaTeX tables |
+| `section_05_deployment_and_use/scripts/reproduce_section5.py` | recompute every prompt-level statistic from `data/audit/EXPORT_prompts_anonymised.csv`, verify it against the archived marginals, and write 18 derived tables plus 12 LaTeX tables |
 | `section_05_deployment_and_use/scripts/make_section5_figures.py` | draw the six Section 5 figures from those tables at 300 dpi PNG and vector PDF |
 
 They follow the same conventions as `build_usage_tables.py`: type hints, a docstring on

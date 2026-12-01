@@ -29,7 +29,7 @@ under `docs/en/` and `docs/pt/`.
 | Code that rebuilds every table from the raw aggregates | `analysis/` | Section 5 |
 | LaTeX tables ready to paste into the manuscript | `supplementary/*.tex` | Supplementary Tables S1 to S3 |
 | Reference implementation of the pseudonymisation step | `analysis/pseudonymise_groups.py` | Section 3.1 |
-| Section 5 evidence package: five subsections, methods, consistency audit | `section_05_deployment_and_use/` | Section 5 |
+| Section 5 evidence package: four subsections, methods, consistency audit, provenance register, disclosure policy | `section_05_deployment_and_use/` | Section 5 |
 | Section 5 figures (PNG 300 dpi + vector PDF) and LaTeX tables | `section_05_deployment_and_use/figures/`, `tables/` | Section 5 |
 | Scripts that rebuild every Section 5 table and figure | `section_05_deployment_and_use/scripts/` | Section 5 |
 | Section 5 writing guide and claim-to-evidence map | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Section 5 |
@@ -45,10 +45,22 @@ without access to the deployed system.
 
 ## 3. Section 5 — evidence package
 
+Section 5 has four subsections — Deployment and Usage Patterns (5.1), Epidemiological
+Requests and Analytical Objectives (5.2), Composition of GEI Capabilities (5.3), and GEI
+in Real-World Settings (5.4). The evidence package keeps five numbered folders; the
+mapping between folders and subsections is in
+[`section_05_deployment_and_use/README.md`](section_05_deployment_and_use/README.md).
+
 Section 5 asks what the operational record shows when the architecture is used. The
-evidence is not a set of constructed case studies: it is 227 days of a live platform
-(237 active accounts, 667 sessions, 6,967 messages) together with 186 individually
-coded user requests.
+evidence is not a set of constructed case studies: it is the operational record of a
+live platform (237 active accounts, 667 sessions, 6,967 messages) over a window that
+runs from 28 March to 10 November 2026, together with 186 individually coded user
+requests, plus one reproducible external analysis chain.
+
+**How long the window is.** 28 March 2026 to 10 November 2026 is **227 days elapsed**
+between the two endpoints (the archived `window_days`) and **228 calendar days including
+both endpoints**. The two counts describe one window; the manuscript states one of them
+and never both in the same sentence.
 
 ```
 section_05_deployment_and_use/
@@ -57,7 +69,9 @@ section_05_deployment_and_use/
 ├── 03_epidemiological_requests/      what users were trying to do (+ CODING_GUIDE.md)
 ├── 04_gei_capability_composition/    how the five GEI areas were combined
 ├── 05_real_world_settings/           one traced investigation + 14 archetypes
-├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md, VERIFICATION_REPORT.md
+├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md,
+│                                     VERIFICATION_REPORT.md, PROVENANCE_REGISTER.md,
+│                                     DISCLOSURE.md
 ├── figures/                          fig5_1 … fig5_6
 ├── tables/                           t5_1 … t5_12
 └── scripts/                          reproduce_section5.py, make_section5_figures.py
@@ -70,9 +84,58 @@ Three documents matter most:
 - `section_05_deployment_and_use/methodology/SECTION5_METHODS.md` — the full methods
   text, including the definitions of every counting unit and the eligibility rule that
   produces the denominator 141.
-- `section_05_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` — thirteen itemised
+- `section_05_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` — eighteen itemised
   findings: what reconciles, what is internally inconsistent, and what has no
   supporting evidence at all.
+- `section_05_deployment_and_use/methodology/PROVENANCE_REGISTER.md` — what could not be
+  recovered about how the evidence was produced: the model version used in the
+  classification, the selection rule for the 186 requests, the original codelist, the
+  definition of a "verified" account, and the window day-count ambiguity that has now
+  been resolved.
+- `section_05_deployment_and_use/methodology/DISCLOSURE.md` — what is published about
+  users, what is withheld, and which two files contain text originating in a real
+  interaction.
+
+### Two material sets, both published
+
+The repository publishes more than the manuscript uses, and the difference is recorded
+rather than implied:
+
+| Material set | Meaning | Listed in `SECTION_5_MATERIAL_INVENTORY.csv` as |
+| --- | --- | --- |
+| Main text | numbers, tables and figures cited in the manuscript | `used_in_manuscript = main` |
+| Supplementary | material typeset as Tables S1–S3 and Figures S1–S3 | `used_in_manuscript = supplementary` |
+| Complementary evidence | published, reproducible, **not** used in the manuscript | `used_in_manuscript = not_used` |
+| External repository | Missing Years / Joinville artifacts, hosted in their own repository | `path` starting with `https://github.com/joyfigueiro/` |
+
+Nothing has been deleted. Derived tables, the ten legacy figures in `figures/audit/`
+that predate the current figure pipeline, and the `10,863` tombstone in
+`SECTION_5_EVIDENCE_MATRIX.csv` all remain, so that decisions stay auditable.
+
+### The second real-world case: Missing Years / Joinville (external repository)
+
+Section 5.4 rests on two archived cases. The first is the Ipiranga dengue $R_t$
+investigation in `case_studies/01_ipiranga_dengue_rt/` (evidence level E1). The second is
+the Missing Years analysis of premature mortality from breast and cervical cancer among
+women in Joinville (SC), 2020–2024, which lives in its own repository:
+
+**https://github.com/joyfigueiro/missing-years-joinville**
+
+| Claim cited in the manuscript | File in that repository |
+| --- | --- |
+| 434 deaths (342 breast + 92 cervical); 70.5 % before age 70; 5,431 YPLL before age 70 | `results/premature_mortality_ypll.csv` |
+| Age-standardised rates 17.29 and 4.75 per 100k women (WHO 2000) | `results/rates_pooled_2020_2024.csv` |
+| RR 1.25 (1.13–1.39) versus Brazil; cervical RR 0.90 (0.73–1.11), not significant | `results/rate_ratio_tests.csv` |
+| SMR 1.26 (1.13–1.40), about 71 excess breast deaths | `results/smr_indirect_standardisation.csv` |
+| No detectable breast trend in Joinville; Santa Catarina and Brazil rise | `results/trend_tests.csv` |
+| Exact versus age-group YPLL reconciliation | `results/ypll_exact_vs_approximate.csv` |
+| Revision note and audit trail of five interpretive corrections | `results/key_findings.md`, `REVIEW_2026-11.md` |
+
+It is cited at **evidence level E2**: data, code, figures and verification logs are
+archived and re-runnable, but no request, plan or tool-call record exists, so it supports
+claims about results and reproducibility, never about execution paths. The full inventory
+of external files, with the ones the manuscript actually cites, is in
+[`SECTION_5_MATERIAL_INVENTORY.csv`](SECTION_5_MATERIAL_INVENTORY.csv).
 
 ### Verification, not assertion
 
@@ -140,8 +203,9 @@ data is in `supplementary/EXPECTED_OUTPUT.md`.
 
 `reproduce_section5.py` does the same for Section 5: it recomputes the prompt-level
 statistics from `data/audit/EXPORT_prompts_anonymised.csv`, compares each result with
-the archived marginal, writes 17 derived tables and 12 LaTeX tables, and exits non-zero
-if anything disagrees. `make_section5_figures.py` then redraws the figures from those
+the archived marginal, writes 18 derived tables and 12 LaTeX tables, and exits non-zero
+if anything disagrees. Ten checks pass; three availability checks fail by design,
+because no tool-call extract, no activity time series and no geography exist. `make_section5_figures.py` then redraws the figures from those
 tables, so no number in a figure is typed by hand.
 
 ## 6. Ethics and data protection
@@ -154,6 +218,12 @@ publication, and rates per account are withheld for groups with fewer than six
 accounts, so that no cell describes one or two identifiable accounts. The material is compatible with the Brazilian General
 Data Protection Law (Lei 13.709/2018) because it contains no personal data as defined
 by Article 5, I.
+
+The full statement — including the inventory of the two files that contain text
+originating in a real interaction, the rule that out-of-scope requests are never quoted
+in any form, and the disclosure that part of the `RES` category is the production of this
+manuscript — is in
+[`section_05_deployment_and_use/methodology/DISCLOSURE.md`](section_05_deployment_and_use/methodology/DISCLOSURE.md).
 
 ## 7. License
 

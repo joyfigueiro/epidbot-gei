@@ -1,6 +1,9 @@
-# 5.2 Patterns of platform use
+# 5.1 Deployment and Usage Patterns — part 2: rhythm, concentration and depth
 
 **Question.** How was the platform used, and how concentrated was that use?
+
+> This folder supplies the second half of §5.1. The user base and context structure
+> are in [`../01_deployment_and_user_base/`](../01_deployment_and_user_base/).
 
 **Short answer.** The weekly rhythm is a working-week pattern with a 14.1 % weekend
 share; activity is heavily concentrated in a few accounts and in a few workspace
@@ -55,7 +58,7 @@ of platform activity.
 
 ## What may not be claimed
 
-- **Temporal evolution.** This is the single largest hole in §5.2. There is no
+- **Temporal evolution.** This is the single largest hole in §5.1. There is no
   monthly or weekly activity series in the repository — only four cumulative
   snapshots and one weekday profile. No figure of "use over time" can be drawn
   honestly. See consistency audit §A9.
@@ -65,7 +68,8 @@ of platform activity.
 - **Artifacts produced.** Plots, reports and datasets are not archived against
   sessions, so a count of outputs cannot be reported.
 - **Data sources actually accessed.** The corpus records sources *named in the
-  request* (62 prompts name at least one), never sources invoked at execution.
+  request* (70 of 186 name at least one, of which 62 name exactly one), never sources
+  invoked at execution.
 - **Quality, efficiency or success.** Message volume is not effort, and turns are
   not outcomes.
 
@@ -74,4 +78,4 @@ of platform activity.
 It requires one new extraction, specified in the consistency audit: message and
 session counts grouped by ISO week over the window, plus tool invocations grouped by
 functional category, from the same session log that produced the existing
-aggregates. Until that file exists, §5.2 stays a cross-sectional description.
+aggregates. Until that file exists, §5.1 stays a cross-sectional description.

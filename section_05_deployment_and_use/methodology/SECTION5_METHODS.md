@@ -17,15 +17,21 @@ intervention, no control condition and no randomisation. What is measured is wha
 users asked and how much activity the platform carried, over a fixed calendar
 window.
 
-The study answers four descriptive questions and one compositional question:
+The study answers four descriptive questions:
 
 | Subsection | Question | Unit of analysis |
 | --- | --- | --- |
-| 5.1 | Who used the platform, and in which contexts? | account, workspace group |
-| 5.2 | How was it used, and how concentrated was that use? | session, message, weekday |
-| 5.3 | What did users try to accomplish? | coded prompt |
-| 5.4 | How were GEI capabilities combined in real requests? | coded prompt |
-| 5.5 | What does a traced instance of use look like? | investigation |
+| 5.1 Deployment and Usage Patterns | Who used the platform, in which contexts, and how was that use distributed? | account, session, message, weekday, workspace group |
+| 5.2 Epidemiological Requests and Analytical Objectives | What did users try to accomplish? | coded prompt |
+| 5.3 Composition of GEI Capabilities | How were GEI capabilities combined in real requests? | coded prompt |
+| 5.4 GEI in Real-World Settings | What does use look like in a real setting? | investigation |
+
+An earlier draft of this document split "deployment" and "patterns of use" into two
+subsections (5.1 and 5.2). They are merged here, and every later subsection therefore
+moves up by one: the objective analysis is §5.2, capability composition is §5.3, and
+real-world settings is §5.4. The evidence folders keep their original numbering
+(`01_` … `05_`); the mapping is in
+[`../README.md`](../README.md).
 
 Because the design is descriptive, no causal language is warranted anywhere in
 Section 5. Adoption growth, for instance, cannot be separated from capability
@@ -36,7 +42,19 @@ rise in activity is a joint effect of both.
 
 ## 2. Observation window and snapshots
 
-The reference window is **28 March 2026 to 10 November 2026** (227 days).
+The reference window runs from **28 March 2026** (first day of observation) to
+**10 November 2026** (last day of observation). Two counts describe it and they must
+never be confused:
+
+| Count | Value | Meaning |
+| --- | --- | --- |
+| Days **elapsed** | **227** | distance between the first and the last day; the archived `window_days` in `data/audit/dashboard_payload_pseudonymised.json`, reported in `platform_totals.csv` and `t5_11` as "days elapsed" |
+| Calendar days, **inclusive** | **228** | both endpoints counted, which is the natural reading of "over the study period" |
+
+The manuscript states one of them and never both in the same sentence. An earlier note
+in `SECTION_5_EVIDENCE_MATRIX.csv` referred to a "245-day window": that figure was
+wrong and has been removed (see
+[`PROVENANCE_REGISTER.md`](PROVENANCE_REGISTER.md) §P5).
 
 The session log was extracted four times (`data/usage_snapshots.csv`):
 
@@ -143,15 +161,21 @@ coding and therefore **no inter-rater reliability statistic**. The manuscript mu
 say so explicitly. It must not describe the procedure as manual human coding, and
 it must not imply agreement between coders that was never measured.
 
+**What is not recorded.** The model family, the model version, the decoding parameters
+and the date of the coding pass are absent from every file in this repository; see
+[`PROVENANCE_REGISTER.md`](PROVENANCE_REGISTER.md) §P1 and §P4. The classification can
+therefore be audited and its consequences recomputed, but it cannot be re-run on the
+same model version. The manuscript must not name a model.
+
 The appropriate remedies, in order of cost, are: (i) state the limitation and
 report the coding guide alongside the corpus, which is what this repository now
 does; (ii) have a second coder re-code a random subsample of 40 prompts and report
 Cohen's kappa; (iii) full double coding. Option (ii) is achievable before
-submission and would materially strengthen §5.4.
+submission and would materially strengthen §5.3.
 
 ### 4.5 Eligibility rule for the capability analysis
 
-This rule determines the denominator 141 that appears throughout §5.4, and it was
+This rule determines the denominator 141 that appears throughout §5.3, and it was
 applied in the earlier analysis but documented nowhere. A coded prompt is
 **GEI-eligible** when it is *neither*:
 
@@ -163,9 +187,15 @@ Resulting funnel:
 | Stage | Prompts |
 | --- | --- |
 | Coded prompts | 186 |
-| Platform-meta only | 36 |
-| Out of scope | 9 |
+| S-only (capability `S`, no GEI code) | 36 |
+| Out of scope (objective `OOS`) | 9 |
 | **GEI-eligible** | **141** |
+
+The excluded stratum is named after the **capability** code that defines it, not after
+an objective. By objective the 36 S-only prompts are **28 `META` and 8 `RES`**; they are
+not "36 `META` prompts". The split is published as
+`../03_epidemiological_requests/derived/s_only_breakdown.csv` and asserted by
+`reproduce_section5.py`.
 
 The 141 reproduce every published marginal exactly (verified in
 [`VERIFICATION_REPORT.md`](VERIFICATION_REPORT.md)).
@@ -187,7 +217,7 @@ against two different bases:
 - **41.8 %** = 59 / 141, over the eligible prompts.
 - **27.9 % to 37.8 %** = e.g. 17 / 45, over *all* prompts observed in a context.
 
-Both are legitimate; reporting them under the same label is not. Section 5.4 uses
+Both are legitimate; reporting them under the same label is not. Section 5.3 uses
 **the eligible base (141)** everywhere, and Table 5.6 reports within-context
 percentages explicitly as "of the eligible prompts in that context", with the
 per-context `n` shown. The all-prompt version is retained in
@@ -197,6 +227,28 @@ be quoted.
 The same trap applies to the mean. The two means differ materially — for external
 government, 1.42 over all prompts versus 1.68 over eligible ones. The headline
 "mean 1.61 capabilities per prompt" is the eligible-base mean.
+
+---
+
+## 4.7 Internal participation, and the circularity it creates
+
+Of the 186 coded requests, **43 come from the internal core team** (23.1 %). Within that
+stratum, **15 carry objective `RES`** (34.9 % of internal prompts, 26.8 % of all 56 `RES`
+requests). `RES` covers research and writing support, so part of the corpus is the
+production of the manuscript that reports it: drafting sections, checking references,
+and assembling this repository.
+
+Two rules follow, and both are stated in the manuscript rather than left implicit:
+
+1. Internal activity is **never** presented as external adoption. The external share of
+   the corpus (143 of 186) is reported separately for exactly this reason.
+2. The `RES` share (56, 30.1 %) is described as what users asked for, with the
+   circularity named once. It is a property of the observation, not a flaw of the
+   analysis, and naming it is cheaper than having a referee name it.
+
+The archetype that carries this participation is EX-04 in
+[`../05_real_world_settings/EXAMPLE_INVENTORY.csv`](../05_real_world_settings/EXAMPLE_INVENTORY.csv);
+the disclosure statement is in [`DISCLOSURE.md`](DISCLOSURE.md) §6.
 
 ---
 
@@ -256,7 +308,7 @@ evidence, and the manuscript must respect it.
 
 ## 8. The 10,863 figure
 
-An earlier draft reported **10,863** twice, once as "consultations" (§5.2) and once
+An earlier draft reported **10,863** twice, once as "consultations" (in what is now §5.1) and once
 as "tool calls across 36 functional categories". The number is **not reproducible
 from any table in this repository**, and it cannot be both quantities.
 
@@ -292,7 +344,7 @@ Two residual risks must be acknowledged in the manuscript:
    and are not quotable in any form.
 
 The corpus contains out-of-scope requests by design, because demonstrating that
-scope boundaries are tested is one of the empirical points of §5.5. Quoting one
+scope boundaries are tested is one of the empirical points of §5.4. Quoting one
 requires paraphrase, not redaction.
 
 ---
@@ -304,8 +356,20 @@ python section_05_deployment_and_use/scripts/reproduce_section5.py
 python section_05_deployment_and_use/scripts/make_section5_figures.py
 ```
 
-The first script rebuilds 17 derived tables, 12 LaTeX tables and
+The first script rebuilds 18 derived tables, 12 LaTeX tables and
 [`VERIFICATION_REPORT.md`](VERIFICATION_REPORT.md); it exits non-zero if any
 recomputation disagrees with an archived aggregate. The second redraws the six
 figures at 300 dpi and as vector PDF, reading only the tables the first script
 wrote.
+
+---
+
+## 11. Companion documents
+
+| Document | What it holds |
+| --- | --- |
+| [`CONSISTENCY_AUDIT.md`](CONSISTENCY_AUDIT.md) | what the numbers support, what is inconsistent, what has no evidence |
+| [`VERIFICATION_REPORT.md`](VERIFICATION_REPORT.md) | machine checks produced by the reproduction script |
+| [`PROVENANCE_REGISTER.md`](PROVENANCE_REGISTER.md) | what could not be recovered about how the evidence was produced (model version, selection rule, codelist, window day count) |
+| [`DISCLOSURE.md`](DISCLOSURE.md) | what is published about users, what is withheld, and which files contain text from a real interaction |
+| [`../03_epidemiological_requests/CODING_GUIDE.md`](../03_epidemiological_requests/CODING_GUIDE.md) | the codebook and the capability-versus-objective distinction |

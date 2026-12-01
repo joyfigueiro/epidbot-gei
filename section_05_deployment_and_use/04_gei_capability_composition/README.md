@@ -1,4 +1,4 @@
-# 5.4 Composition of GEI capabilities
+# 5.3 Composition of GEI Capabilities
 
 **Question.** When the five GEI areas are put in front of real users, how are they
 combined?
@@ -69,7 +69,7 @@ the only measurable trace of cross-domain demand at prompt level.
 The five-area composition claim must therefore rest on *combination depth* (mean 1.61,
 41.8 % multi) and *co-occurrence structure*, not on explicit cross-domain requests.
 Evidence that heterogeneous sources are actually stitched together comes from the
-traced exemplar in §5.5, which chains a surveillance API with derived series and a
+two cases in §5.4, which chain a surveillance API with derived series and a
 verification pass. See consistency audit §A4.
 
 ## Continuity
@@ -89,7 +89,7 @@ continuity, and it is a proxy only: the corpus has no session-level linkage, so
 
 ## What may not be claimed
 
-- **Executed composition.** No tool-call record exists. §5.4 measures *demand*. The
+- **Executed composition.** No tool-call record exists. §5.3 measures *demand*. The
   sentence "users composed five capabilities into one investigation" cannot be
   supported from this corpus; it needs the Ipiranga-style trace.
 - **Autonomous orchestration.** Nothing in the prompt text shows which tools ran.

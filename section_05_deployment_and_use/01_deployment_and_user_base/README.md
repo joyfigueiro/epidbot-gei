@@ -1,6 +1,10 @@
-# 5.1 Deployment and user base
+# 5.1 Deployment and Usage Patterns — part 1: who used the platform
 
 **Question.** Who used the platform, and in which contexts?
+
+> This folder supplies the first half of §5.1. The second half — rhythm,
+> concentration and conversational depth — is in
+> [`../02_patterns_of_platform_use/`](../02_patterns_of_platform_use/).
 
 **Short answer.** 286 registered accounts, 237 of them active in the window,
 distributed across five identifiable contexts and twelve pseudonymous workspace
@@ -28,7 +32,7 @@ external base is heterogeneous in a way that matters more than its size.
 | Sessions | 667 |
 | Messages (user + assistant) | 6,967 |
 | User questions | 995 |
-| Window | 2026-03-28 to 2026-11-10 (227 days) |
+| Window | 2026-03-28 to 2026-11-10: 228 calendar days inclusive = 227 days elapsed |
 | Messages per session | 10.45 |
 | Messages per active account | 29.4 |
 | Questions per active account | 4.20 |

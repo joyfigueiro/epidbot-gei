@@ -20,6 +20,12 @@ Protection Law because it contains no personal data as defined in Article 5, I. 
 identified in the internal reports for administrative purposes only, and those reports
 are not part of this repository.
 
+Two further statements complete this one, and both are operational rather than
+declarative: `section_05_deployment_and_use/methodology/DISCLOSURE.md` lists the only two
+files in the repository that contain text originating in a real interaction, the rule that
+out-of-scope requests are never quoted in any form, and the disclosure that part of the
+`RES` objective category is the production of the manuscript itself.
+
 ## Scope boundaries
 
 The system answers epidemiological questions about populations. Individual clinical advice

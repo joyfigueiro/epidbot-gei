@@ -1,4 +1,4 @@
-# 5.3 Epidemiological requests and analytical objectives
+# 5.2 Epidemiological Requests and Analytical Objectives
 
 **Question.** What were users actually trying to accomplish?
 
@@ -14,7 +14,8 @@ the user base.
 | File | Content |
 | --- | --- |
 | `derived/objectives.csv` | ten objective codes with counts and shares |
-| `derived/sample_funnel.csv` | 186 → (36 meta-only + 9 out-of-scope) → 141 eligible |
+| `derived/sample_funnel.csv` | 186 → (36 S-only + 9 out-of-scope) → 141 eligible |
+| `derived/s_only_breakdown.csv` | the 36 S-only prompts split 28 `META` + 8 `RES` by objective |
 | `CODING_GUIDE.md` | the codebook, decision rules, worked examples |
 | Table `t5_5`, `t5_9` | LaTeX |
 | Figure `fig5_4` | objective distribution |
@@ -46,7 +47,7 @@ All ten counts reproduce `data/audit/objectives.csv` exactly.
 | External international | `META` 36.8 %, `SURV` 21.1 % | situational awareness before analysis |
 | Internal core team | `RES` 34.9 %, `PLAN` 11.6 % | building the platform and planning investigations |
 
-This differential profile is the most defensible empirical result in §5.3, because it
+This differential profile is the most defensible empirical result in §5.2, because it
 survives at the level of raw counts and does not depend on the capability coding.
 
 ## Two warnings before writing this subsection
@@ -63,6 +64,29 @@ documented. Therefore:
 - attach no confidence interval and run no test;
 - do not read the 30.1 % / 28.0 % split as a population share.
 
+**3. `S` is a capability code, `META` is an objective code.** The two overlap in meaning
+and are different variables, and the distinction already caused an error that has been
+corrected: the 36 prompts excluded from the capability analysis are **S-only by
+capability**, and by objective they are **28 `META` plus 8 `RES`**. They are not "36
+`META` prompts". The split is machine-verified and published as
+`derived/s_only_breakdown.csv`.
+
+**4. Internal participation in `RES` is disclosed, not hidden.** Of the 43 internal
+prompts, 15 carry `RES` (34.9 %), and those 15 are 26.8 % of all 56 `RES` requests.
+They include support for preparing this manuscript and this repository. Two
+consequences:
+
+- internal activity must not be presented as external adoption — the external share of
+  the corpus is reported separately (143 of 186);
+- `RES` is partly the production of the paper that reports it. State the circularity
+  once, plainly. See [`../methodology/DISCLOSURE.md`](../methodology/DISCLOSURE.md) §6
+  and `EXAMPLE_INVENTORY.csv` EX-04.
+
+**5. The coding has no model provenance.** The model and version used in the
+classification pass were not recorded, so the codes can be audited but not recomputed
+on the same model. See
+[`../methodology/PROVENANCE_REGISTER.md`](../methodology/PROVENANCE_REGISTER.md) §P1.
+
 ## What may be claimed
 
 - The request profile spans the full range of GEI work, from dataset discovery to
@@ -77,3 +101,12 @@ documented. Therefore:
 - That a user asking for a figure obtained one (§A10).
 - That `RES`-heavy demand means the platform is "used for science" in any evaluative
   sense — the corpus cannot distinguish drafting from verification.
+
+## Provenance and disclosure
+
+- What could not be recovered about the coding (model version, selection rule,
+  codelist): [`../methodology/PROVENANCE_REGISTER.md`](../methodology/PROVENANCE_REGISTER.md).
+- What is published about users and requests, and what is not:
+  [`../methodology/DISCLOSURE.md`](../methodology/DISCLOSURE.md).
+- Coverage caveat: the corpus holds 186 of the 995 user questions recorded in the
+  window (18.7 %).

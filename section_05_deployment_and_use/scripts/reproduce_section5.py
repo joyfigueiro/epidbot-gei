@@ -114,8 +114,13 @@ def load_prompts(input_dir: Path) -> pd.DataFrame:
 
     frame["caps"] = frame["caps"].fillna("")
     frame["is_out_of_scope"] = frame["objective"].eq("OOS")
-    frame["is_platform_meta_only"] = frame["caps"].eq("S")
-    frame["eligible"] = ~(frame["is_out_of_scope"] | frame["is_platform_meta_only"])
+    # ``S`` is a CAPABILITY code (platform-meta request with no epidemiological
+    # content), not an objective code. A prompt is "S-only" when its only
+    # capability code is ``S``. The 36 S-only prompts are NOT the same set as the
+    # 52 ``META`` prompts nor as the 28 S-only-AND-META ones: by objective they
+    # split into 28 ``META`` and 8 ``RES``. See table_s_only_breakdown().
+    frame["is_s_only"] = frame["caps"].eq("S")
+    frame["eligible"] = ~(frame["is_out_of_scope"] | frame["is_s_only"])
 
     recomputed = frame["caps"].apply(
         lambda value: sum(1 for code in GEI_CAPABILITIES if code in value)
@@ -239,18 +244,38 @@ def table_objectives(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def table_sample_funnel(frame: pd.DataFrame) -> pd.DataFrame:
-    """Reconciliation of the coded sample into eligible and non-eligible strata."""
-    meta_only = int(frame["is_platform_meta_only"].sum())
+    """Reconciliation of the coded sample into eligible and non-eligible strata.
+
+    The excluded stratum is named after the *capability* code it carries
+    (``S``-only), never after an objective code: its 36 prompts are 28 with
+    objective ``META`` and 8 with objective ``RES``
+    (see :func:`table_s_only_breakdown`).
+    """
+    s_only = int(frame["is_s_only"].sum())
     out_of_scope = int(frame["is_out_of_scope"].sum())
     eligible = int(frame["eligible"].sum())
     return pd.DataFrame({
         "stage": ["Coded prompts", "GEI-eligible (>=1 GEI capability)",
-                  "Platform-meta only", "Out of scope"],
-        "prompts": [len(frame), eligible, meta_only, out_of_scope],
+                  "S-only (capability S, no GEI code)", "Out of scope"],
+        "prompts": [len(frame), eligible, s_only, out_of_scope],
         "pct_of_coded": [100.0, round(100 * eligible / len(frame), 1),
-                         round(100 * meta_only / len(frame), 1),
+                         round(100 * s_only / len(frame), 1),
                          round(100 * out_of_scope / len(frame), 1)],
     })
+
+
+def table_s_only_breakdown(frame: pd.DataFrame) -> pd.DataFrame:
+    """Objective and scope composition of the 36 S-only prompts.
+
+    Added so that the exclusion rule can be audited without conflating the
+    capability code ``S`` with the objective code ``META``: the stratum that the
+    capability analysis drops is 28 ``META`` plus 8 ``RES``, not 36 ``META``.
+    """
+    subset = frame[frame["is_s_only"]]
+    out = (subset.groupby("objective").size().rename("prompts").reset_index()
+           .sort_values("prompts", ascending=False))
+    out["pct_of_s_only"] = (100 * out["prompts"] / len(subset)).round(1)
+    return out
 
 
 def table_context_profile(frame: pd.DataFrame) -> pd.DataFrame:
@@ -340,7 +365,7 @@ def table_platform_totals(aggregates: Dict[str, pd.DataFrame]) -> pd.DataFrame:
         "indicator": [
             "Registered accounts", "Verified accounts", "Active accounts",
             "Sessions", "Messages (user + assistant)", "User questions",
-            "Observation window (days)", "Messages per session",
+            "Observation window (days elapsed)", "Messages per session",
             "Messages per active account", "Questions per active account",
             "Messages per question",
         ],
@@ -517,10 +542,17 @@ def verify(derived: Dict[str, pd.DataFrame],
            "n_prompts and mean_gei reproduce data/audit/scope_profile.csv")
 
     funnel = derived["sample_funnel"].set_index("stage")["prompts"]
-    record("sample funnel closes", int(funnel["Platform-meta only"] + funnel["Out of scope"]
+    record("sample funnel closes", int(funnel["S-only (capability S, no GEI code)"]
+                                       + funnel["Out of scope"]
                                        + funnel["GEI-eligible (>=1 GEI capability)"])
            == int(funnel["Coded prompts"]),
            "36 + 9 + 141 = 186")
+
+    s_only = derived["s_only_breakdown"].set_index("objective")["prompts"]
+    record("S-only stratum is not an objective code",
+           int(s_only.get("META", 0)) == 28 and int(s_only.get("RES", 0)) == 8
+           and int(s_only.sum()) == 36,
+           "36 S-only prompts = 28 objective META + 8 objective RES (not 36 META)")
 
     weekday = derived["weekday_rhythm"]
     totals = int(aggregates["totals"].iloc[0]["messages"])
@@ -602,6 +634,7 @@ def main() -> None:
         "top_combinations": table_top_combinations(frame),
         "objectives": table_objectives(frame),
         "sample_funnel": table_sample_funnel(frame),
+        "s_only_breakdown": table_s_only_breakdown(frame),
         "context_profile": table_context_profile(frame),
         "internal_external": table_internal_external(frame),
         "evidence_dimensions": table_evidence_dimensions(frame),
@@ -625,6 +658,7 @@ def main() -> None:
         "evidence_dimensions": "04_gei_capability_composition/derived",
         "objectives": "03_epidemiological_requests/derived",
         "sample_funnel": "03_epidemiological_requests/derived",
+        "s_only_breakdown": "03_epidemiological_requests/derived",
         "failure_modes": "05_real_world_settings/derived",
         "discovery_questions": "05_real_world_settings/derived",
         "platform_totals": "01_deployment_and_user_base/derived",
@@ -756,12 +790,13 @@ def main() -> None:
     write_tex_table(
         tables_dir / "t5_9_sample_funnel.tex",
         "Composition of the coded prompt sample and the eligibility rule used in "
-        "Section 5.4.",
+        "the capability analysis (Section 5.3).",
         "tab:s5-funnel",
         ["Stage", "Prompts", "% of coded"],
         [[row.stage, row.prompts, f"{row.pct_of_coded:.1f}"] for row in funnel.itertuples()],
         colspec="lrr",
-        notes="Eligible = not out of scope and not platform-meta only",
+        notes="Eligible = not out of scope and not S-only; the 36 S-only prompts "
+              "are 28 objective META plus 8 objective RES",
     )
 
     fail = derived["failure_modes"]
@@ -785,7 +820,9 @@ def main() -> None:
         ["Indicator", "Value"],
         [[row.indicator, row.value] for row in totals.itertuples()],
         colspec="lr",
-        notes="Ratios are derived from the counts in the same table",
+        notes="Ratios are derived from the counts in the same table. The window runs "
+              "from 28 March to 10 November 2026: 227 days elapsed, 228 calendar days "
+              "including both endpoints",
     )
 
     week = derived["weekday_rhythm"]
