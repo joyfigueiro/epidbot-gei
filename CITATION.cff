@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this material, please cite the manuscript and this repository."
-title: "Supplementary material for: Generalized Epidemic Intelligence, an agentic architecture for automated, LLM-driven and adaptive epidemiological investigation"
+title: "Supplementary material for: Generalized Epidemic Intelligence: A Framework for AI-Assisted Epidemiological Investigation"
 type: software
 version: 1.0.0
 date-released: 2026-11-25
@@ -10,6 +10,7 @@ license: CC-BY-4.0
 repository-code: "https://github.com/joyfigueiro/epidbot-gei"
 url: "https://github.com/joyfigueiro/epidbot-gei"
 keywords:
+  - generalized epidemic intelligence
   - epidemic intelligence
   - public health surveillance
   - large language models

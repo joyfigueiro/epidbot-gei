@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="328.818898pt" viewBox="0 0 518.740157 328.818898" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T17:25:33.817836</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 328.818898 
+L 518.740157 328.818898 
+L 518.740157 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 116.220472 17.007874 
+L 405.354331 17.007874 
+Q 413.858268 17.007874 413.858268 25.511811 
+L 413.858268 229.606299 
+Q 413.858268 238.110236 405.354331 238.110236 
+L 116.220472 238.110236 
+Q 107.716535 238.110236 107.716535 229.606299 
+L 107.716535 25.511811 
+Q 107.716535 17.007874 116.220472 17.007874 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #fcfdfe; stroke-dasharray: 2.55,1.8; stroke-dashoffset: 0; stroke: #8b95a4; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 222.23622 102.047244 
+L 293.669291 102.047244 
+Q 300.472441 102.047244 300.472441 108.850394 
+L 300.472441 197.291339 
+Q 300.472441 204.094488 293.669291 204.094488 
+L 222.23622 204.094488 
+Q 215.433071 204.094488 215.433071 197.291339 
+L 215.433071 108.850394 
+Q 215.433071 102.047244 222.23622 102.047244 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #22304a; stroke: #22304a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 212.598425 51.023622 
+L 303.307087 51.023622 
+Q 308.976378 51.023622 308.976378 56.692913 
+L 308.976378 79.370079 
+Q 308.976378 85.03937 303.307087 85.03937 
+L 212.598425 85.03937 
+Q 206.929134 85.03937 206.929134 79.370079 
+L 206.929134 56.692913 
+Q 206.929134 51.023622 212.598425 51.023622 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #ffffff; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 124.724409 94.96063 
+L 189.92126 94.96063 
+Q 195.590551 94.96063 195.590551 100.629921 
+L 195.590551 126.141732 
+Q 195.590551 131.811024 189.92126 131.811024 
+L 124.724409 131.811024 
+Q 119.055118 131.811024 119.055118 126.141732 
+L 119.055118 100.629921 
+Q 119.055118 94.96063 124.724409 94.96063 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #ffffff; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 124.724409 157.322835 
+L 189.92126 157.322835 
+Q 195.590551 157.322835 195.590551 162.992126 
+L 195.590551 188.503937 
+Q 195.590551 194.173228 189.92126 194.173228 
+L 124.724409 194.173228 
+Q 119.055118 194.173228 119.055118 188.503937 
+L 119.055118 162.992126 
+Q 119.055118 157.322835 124.724409 157.322835 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #ffffff; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 325.984252 94.96063 
+L 391.181102 94.96063 
+Q 396.850394 94.96063 396.850394 100.629921 
+L 396.850394 126.141732 
+Q 396.850394 131.811024 391.181102 131.811024 
+L 325.984252 131.811024 
+Q 320.314961 131.811024 320.314961 126.141732 
+L 320.314961 100.629921 
+Q 320.314961 94.96063 325.984252 94.96063 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #ffffff; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 325.984252 157.322835 
+L 391.181102 157.322835 
+Q 396.850394 157.322835 396.850394 162.992126 
+L 396.850394 188.503937 
+Q 396.850394 194.173228 391.181102 194.173228 
+L 325.984252 194.173228 
+Q 320.314961 194.173228 320.314961 188.503937 
+L 320.314961 162.992126 
+Q 320.314961 157.322835 325.984252 157.322835 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #ffffff; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 15.874016 85.03937 
+L 89.007874 85.03937 
+Q 96.377953 85.03937 96.377953 92.409449 
+L 96.377953 174.047244 
+Q 96.377953 181.417323 89.007874 181.417323 
+L 15.874016 181.417323 
+Q 8.503937 181.417323 8.503937 174.047244 
+L 8.503937 92.409449 
+Q 8.503937 85.03937 15.874016 85.03937 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #eef1f5; stroke: #45546b; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 432.566929 96.377953 
+L 502.866142 96.377953 
+Q 510.23622 96.377953 510.23622 103.748031 
+L 510.23622 174.047244 
+Q 510.23622 181.417323 502.866142 181.417323 
+L 432.566929 181.417323 
+Q 425.19685 181.417323 425.19685 174.047244 
+L 425.19685 103.748031 
+Q 425.19685 96.377953 432.566929 96.377953 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #e9f2f4; stroke: #2f6f7f; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 142.866142 255.11811 
+L 373.03937 255.11811 
+Q 379.84252 255.11811 379.84252 261.92126 
+L 379.84252 305.007874 
+Q 379.84252 311.811024 373.03937 311.811024 
+L 142.866142 311.811024 
+Q 136.062992 311.811024 136.062992 305.007874 
+L 136.062992 261.92126 
+Q 136.062992 255.11811 142.866142 255.11811 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #f6f4f9; stroke-dasharray: 1.82,1.26; stroke-dashoffset: 0; stroke: #6a4f8c; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 257.952756 101.320522 
+Q 257.952756 93.543307 257.952756 85.766092 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 258.592756 100.040522 
+L 257.952756 101.320522 
+L 257.312756 100.040522 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 257.312756 87.046092 
+L 257.952756 85.766092 
+L 258.592756 87.046092 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 214.706349 113.385827 
+Q 205.511811 113.385827 196.317273 113.385827 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 213.426349 112.745827 
+L 214.706349 113.385827 
+L 213.426349 114.025827 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 197.597273 114.025827 
+L 196.317273 113.385827 
+L 197.597273 112.745827 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 301.199163 113.385827 
+Q 310.393701 113.385827 319.588239 113.385827 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 302.479163 114.025827 
+L 301.199163 113.385827 
+L 302.479163 112.745827 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 318.308239 112.745827 
+L 319.588239 113.385827 
+L 318.308239 114.025827 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 214.706349 175.748031 
+Q 205.511811 175.748031 196.317273 175.748031 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 213.426349 175.108031 
+L 214.706349 175.748031 
+L 213.426349 176.388031 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 197.597273 176.388031 
+L 196.317273 175.748031 
+L 197.597273 175.108031 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 301.199163 175.748031 
+Q 310.393701 175.748031 319.588239 175.748031 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 302.479163 176.388031 
+L 301.199163 175.748031 
+L 302.479163 175.108031 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+    <path d="M 318.308239 175.108031 
+L 319.588239 175.748031 
+L 318.308239 176.388031 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #7d8797; stroke: #7d8797; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 96.377953 144.566929 
+Q 155.905512 144.566929 214.594545 144.566929 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #45546b; stroke-width: 0.75; stroke-linejoin: miter"/>
+    <path d="M 212.914545 143.726929 
+L 214.594545 144.566929 
+L 212.914545 145.406929 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #45546b; stroke: #45546b; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 300.472441 137.480315 
+Q 362.834646 137.480315 424.358325 137.480315 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke: #2f6f7f; stroke-width: 0.75; stroke-linejoin: miter"/>
+    <path d="M 422.758325 136.680315 
+L 424.358325 137.480315 
+L 422.758325 138.280315 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #2f6f7f; stroke: #2f6f7f; stroke-width: 0.75; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 425.19685 151.653543 
+Q 362.834646 151.653543 301.255065 151.653543 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #59636f; stroke-width: 0.7; stroke-linejoin: miter"/>
+    <path d="M 302.775065 152.413543 
+L 301.255065 151.653543 
+L 302.775065 150.893543 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #59636f; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #59636f; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 257.952756 238.89286 
+Q 257.952756 246.614173 257.952756 254.335486 
+" clip-path="url(#p1e15bed834)" style="fill: none; stroke-dasharray: 1.82,1.26; stroke-dashoffset: 0; stroke: #6a4f8c; stroke-width: 0.7; stroke-linejoin: miter"/>
+    <path d="M 257.232756 240.33286 
+L 257.952756 238.89286 
+L 258.672756 240.33286 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #6a4f8c; stroke-dasharray: 1.82,1.26; stroke-dashoffset: 0; stroke: #6a4f8c; stroke-width: 0.7; stroke-linejoin: miter"/>
+    <path d="M 258.672756 252.895486 
+L 257.952756 254.335486 
+L 257.232756 252.895486 
+z
+" clip-path="url(#p1e15bed834)" style="fill: #6a4f8c; stroke-dasharray: 1.82,1.26; stroke-dashoffset: 0; stroke: #6a4f8c; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Liberation Sans'; text-anchor: start; fill: #1d2430" x="116.220472" y="31.934978" transform="rotate(-0 116.220472 31.934978)">Automated and adaptive orchestration (LLM-based)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Liberation Sans'; fill: #ffffff" transform="translate(239.482053 120.450115)">LLM-based</text>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Liberation Sans'; fill: #ffffff" transform="translate(237.336662 128.333318)">orchestrator</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans'; fill: #d9e1ee" transform="translate(225.714272 158.561021)">interpretation · planning ·</text>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans'; fill: #d9e1ee" transform="translate(225.392553 166.482496)">coordination · execution ·</text>
+    <text style="font-size: 5.8px; font-family: 'Liberation Sans'; fill: #d9e1ee" transform="translate(244.408397 173.257564)">adaptation</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(217.036256 66.022684)">Integration of heterogeneous</text>
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(239.632256 73.982809)">data sources</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(130.292335 112.009514)">Access to scientific</text>
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(142.023835 118.704639)">knowledge</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(134.911335 173.739219)">Epidemiological</text>
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(145.762335 181.066844)">analysis</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(339.554177 112.009514)">Mathematical</text>
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(345.597677 118.704639)">modeling</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(334.448177 174.371719)">Visualization and</text>
+    <text style="font-size: 6.4px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(345.954177 181.066844)">reporting</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(25.604695 104.152455)">Epidemiological</text>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(37.859617 112.05097)">question</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.9px; font-family: 'Liberation Sans'; fill: #59636f" transform="translate(26.859375 137.128058)">Starting point of the</text>
+    <text style="font-size: 5.9px; font-family: 'Liberation Sans'; fill: #59636f" transform="translate(14.884679 144.049323)">investigation, independent of</text>
+    <text style="font-size: 5.9px; font-family: 'Liberation Sans'; fill: #59636f" transform="translate(14.7275 150.970587)">the interface through which it</text>
+    <text style="font-size: 5.9px; font-family: 'Liberation Sans'; fill: #59636f" transform="translate(41.454039 157.891852)">is posed</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(451.040637 112.970524)">Integrated</text>
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'Liberation Sans'; fill: #1d2430" transform="translate(435.695684 120.756204)">analytical response</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #3f5f68" transform="translate(434.134629 139.072255)">Results, visualizations and</text>
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #3f5f68" transform="translate(436.982848 145.532236)">interpretations produced</text>
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #3f5f68" transform="translate(447.43834 152.218882)">according to the</text>
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #3f5f68" transform="translate(436.506364 158.905527)">epidemiological question</text>
+   </g>
+   <g id="text_13">
+    <g id="patch_21">
+     <path d="M 350.642693 141.586328 
+L 375.026599 141.586328 
+L 375.026599 133.374302 
+L 350.642693 133.374302 
+z
+" style="fill: #fcfdfe"/>
+    </g>
+    <text style="font-size: 5.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #2f6f7f" x="362.834646" y="138.902581" transform="rotate(-0 362.834646 138.902581)">produces</text>
+   </g>
+   <g id="text_14">
+    <g id="patch_22">
+     <path d="M 325.725544 155.759556 
+L 399.943747 155.759556 
+L 399.943747 147.54753 
+L 325.725544 147.54753 
+z
+" style="fill: #fcfdfe"/>
+    </g>
+    <text style="font-size: 5.5px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #59636f" x="362.834646" y="153.075809" transform="rotate(-0 362.834646 153.075809)">re-evaluated during execution</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 5.9px; font-family: 'Liberation Sans'; fill: #59636f" transform="translate(111.691756 219.029008)">Non-exhaustive set of functional areas: resources are composed according to the objectives of the investigation,</text>
+    <text style="font-size: 5.9px; font-family: 'Liberation Sans'; fill: #59636f" transform="translate(194.00367 226.227123)">and not every area is used in every investigation.</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #4b3663" x="257.952756" y="269.901043" transform="rotate(-0 257.952756 269.901043)">Knowledge consolidation and reuse</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #55406f" transform="translate(147.858592 282.503874)">Complementary and potential mechanism: procedural knowledge consolidated from the</text>
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #55406f" transform="translate(141.047537 289.19052)">record of some investigations can be reused to orchestrate later ones; it is not an outcome of</text>
+    <text style="font-size: 5.7px; font-family: 'Liberation Sans'; fill: #55406f" transform="translate(234.349857 295.877165)">every investigation</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 5.6px; font-family: 'Liberation Sans'; text-anchor: end; fill: #59636f" x="250.866142" y="248.062298" transform="rotate(-0 250.866142 248.062298)">reused across investigations</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1e15bed834">
+   <rect x="0" y="0" width="518.740157" height="328.818898"/>
+  </clipPath>
+ </defs>
+</svg>

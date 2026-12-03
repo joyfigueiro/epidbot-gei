@@ -2,10 +2,11 @@
 
 Este repositório reúne o material suplementar do manuscrito
 
-> **Generalized Epidemic Intelligence: an agentic architecture for automated,
-> LLM-driven and adaptive epidemiological investigation**
+> **Generalized Epidemic Intelligence: A Framework for AI-Assisted
+> Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> (submetido à Springer)
+> (em preparação para a *Nature Machine Intelligence*; composto com a classe
+> `article` do LaTeX)
 
 Versão em inglês: [README.md](README.md). Todos os documentos deste repositório
 existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo em
@@ -23,7 +24,10 @@ existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo em
 | Proveniência, rastreabilidade e reprodutibilidade | `docs/pt/04_rastreabilidade.md` | Seção 4.4 |
 | Famílias de dados alcançáveis pelo sistema | `docs/pt/05_fontes_de_dados.md` | Seção 4.1 |
 | Ética, proteção de dados e limitações conhecidas | `docs/pt/06_etica_e_limitacoes.md` | Seções 4.4 e 6 |
-| Figura da arquitetura | `docs/figures/fig_architecture.png` | Figura 4 |
+| Figura 1 — arcabouço conceitual do GEI, em PDF, SVG e PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figura 1 |
+| Figura 2 — arquitetura do EpidBot, em PDF, SVG e PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figura 2 |
+| Gerador das Figuras 1 e 2 e o relatório de layout que ele produz | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figuras 1 e 2 |
+| Figura da arquitetura renderizada com Graphviz (legada, substituída pela Figura 2, mantida por histórico) | `docs/figures/fig_architecture.png` | Figura 4 |
 | Evidência agregada de uso | `data/*.csv` | Seção 5 |
 | Corpus codificado de prompts, marginais de capacidade e figuras de auditoria | `data/audit/`, `figures/audit/` | Seções 4.4 e 5 |
 | Código que reconstrói cada tabela a partir dos agregados | `analysis/` | Seção 5 |
@@ -35,6 +39,16 @@ existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo em
 | Guia de redação da Seção 5 e matriz de afirmação-evidência | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Seção 5 |
 | Inventário de materiais: cada figura, tabela e arquivo derivado, e se o manuscrito o utiliza | `SECTION_5_MATERIAL_INVENTORY.csv` | Seção 5 |
 | Segundo caso real (mortalidade por câncer de mama e colo do útero, Joinville) | [joyfigueiro/missing-years-joinville](https://github.com/joyfigueiro/missing-years-joinville) | Seção 5.4 |
+
+**Pipeline das figuras.** As Figuras 1 e 2 saem de um único script, com 183 mm de
+largura (coluna dupla), e são publicadas como PDF vetorial, SVG editável e PNG 600 dpi —
+nada além disso. O script mede cada bloco de texto contra o seu contêiner e amostra cada
+seta contra cada painel antes de salvar, de modo que estouro de caixa e colisão são
+relatados, não publicados. As restrições fáceis de perder quando se desenha um
+arcabouço — as cinco áreas funcionais não podem ser lidas como pipeline, o orquestrador
+não pode ser lido como uma camada acima das outras, conhecimento consolidado não pode ser
+lido como produto garantido — estão codificadas na geometria e documentadas em
+[`figures/manuscript/LEIAME.md`](figures/manuscript/LEIAME.md).
 
 ## 2. O que não há aqui
 
@@ -197,6 +211,10 @@ python analysis/build_usage_tables.py --input data --output supplementary
 # Seção 5: reconstruir todas as tabelas e depois todas as figuras
 python section_05_deployment_and_use/scripts/reproduce_section5.py
 python section_05_deployment_and_use/scripts/make_section5_figures.py
+
+# Figuras 1 e 2: reconstruir a arte do manuscrito (PDF, SVG, PNG) e suas verificações
+pip install -r figures/manuscript/src/requirements.txt
+python figures/manuscript/src/gei_figures.py figures/manuscript
 ```
 
 `build_usage_tables.py` verifica as duas invariantes que a extração precisa satisfazer

@@ -2,10 +2,11 @@
 
 This repository holds the supplementary material for the manuscript
 
-> **Generalized Epidemic Intelligence: an agentic architecture for automated,
-> LLM-driven and adaptive epidemiological investigation**
-> Joyce Figueiro Braga, Flavio Codeco Coelho, Beatriz Laiate
-> (submitted to Springer)
+> **Generalized Epidemic Intelligence: A Framework for AI-Assisted
+> Epidemiological Investigation**
+> Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
+> (in preparation for *Nature Machine Intelligence*; typeset with the LaTeX
+> `article` class)
 
 Portuguese version: [README.pt-BR.md](README.pt-BR.md). Every document in this
 repository exists in both languages, with the same content and the same file names
@@ -23,7 +24,10 @@ under `docs/en/` and `docs/pt/`.
 | Provenance, traceability and reproducibility | `docs/en/04_traceability.md` | Section 4.4 |
 | Data families reachable by the system | `docs/en/05_data_sources.md` | Section 4.1 |
 | Ethics, data protection and known limitations | `docs/en/06_ethics_and_limitations.md` | Sections 4.4 and 6 |
-| Architecture figure | `docs/figures/fig_architecture.png` | Figure 4 |
+| Figure 1 — conceptual framework of GEI, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figure 1 |
+| Figure 2 — EpidBot architecture, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figure 2 |
+| Generator of Figures 1 and 2, and the layout report it produces | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figures 1 and 2 |
+| Architecture figure rendered with Graphviz (legacy, superseded by Figure 2, kept for history) | `docs/figures/fig_architecture.png` | Figure 4 |
 | Aggregate usage evidence | `data/*.csv` | Section 5 |
 | Coded prompt corpus, capability marginals and audit figures | `data/audit/`, `figures/audit/` | Sections 4.4 and 5 |
 | Code that rebuilds every table from the raw aggregates | `analysis/` | Section 5 |
@@ -33,6 +37,16 @@ under `docs/en/` and `docs/pt/`.
 | Section 5 figures (PNG 300 dpi + vector PDF) and LaTeX tables | `section_05_deployment_and_use/figures/`, `tables/` | Section 5 |
 | Scripts that rebuild every Section 5 table and figure | `section_05_deployment_and_use/scripts/` | Section 5 |
 | Section 5 writing guide and claim-to-evidence map | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Section 5 |
+
+**Figure pipeline.** Figures 1 and 2 are built from a single script, at 183 mm
+(double column), and ship as vector PDF, editable SVG and 600 dpi PNG — nothing else.
+The script measures every text block against its container and samples every arrow
+against every panel before saving, so overflow and collisions are reported instead of
+shipped. The constraints that are easy to lose when a framework is drawn — the five
+functional areas must not read as a pipeline, the orchestrator must not read as a
+layer above the others, consolidated knowledge must not read as a guaranteed output —
+are encoded in the geometry and documented in
+[`figures/manuscript/README.md`](figures/manuscript/README.md).
 
 ## 2. What is not in here
 
@@ -194,6 +208,10 @@ python analysis/build_usage_tables.py --input data --output supplementary
 # Section 5: rebuild every table, then every figure, from the coded corpus
 python section_05_deployment_and_use/scripts/reproduce_section5.py
 python section_05_deployment_and_use/scripts/make_section5_figures.py
+
+# Figures 1 and 2: rebuild the manuscript artwork (PDF, SVG, PNG) and its checks
+pip install -r figures/manuscript/src/requirements.txt
+python figures/manuscript/src/gei_figures.py figures/manuscript
 ```
 
 `build_usage_tables.py` validates the invariants that the extraction must satisfy

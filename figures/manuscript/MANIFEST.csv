@@ -1,0 +1,11 @@
+item_id,kind,path,title,used_in_manuscript,generated_by,supports_claims,notes
+FIG-1-PDF,figure,figures/manuscript/figure1_gei_framework.pdf,Figure 1 - Conceptual framework of Generalized Epidemic Intelligence,main,figures/manuscript/src/gei_figures.py,C3.*,"Vector; 183 x 116 mm; TrueType embedded; no raster objects"
+FIG-1-SVG,figure,figures/manuscript/figure1_gei_framework.svg,Figure 1 - editable vector source,not_used,figures/manuscript/src/gei_figures.py,C3.*,Same artwork as the PDF; 37 <text> elements preserved
+FIG-1-PNG,figure,figures/manuscript/figure1_gei_framework.png,Figure 1 - raster preview,not_used,figures/manuscript/src/gei_figures.py,C3.*,600 dpi; 4322 x 2740 px
+FIG-2-PDF,figure,figures/manuscript/figure2_epidbot_architecture.pdf,Figure 2 - EpidBot architecture,main,figures/manuscript/src/gei_figures.py,"C4.1, C4.2","Vector; 183 x 138 mm; TrueType embedded; no raster objects"
+FIG-2-SVG,figure,figures/manuscript/figure2_epidbot_architecture.svg,Figure 2 - editable vector source,not_used,figures/manuscript/src/gei_figures.py,"C4.1, C4.2",Same artwork as the PDF; 46 <text> elements preserved
+FIG-2-PNG,figure,figures/manuscript/figure2_epidbot_architecture.png,Figure 2 - raster preview,not_used,figures/manuscript/src/gei_figures.py,"C4.1, C4.2",600 dpi; 4322 x 3259 px
+SRC-FIGS,code,figures/manuscript/src/gei_figures.py,Generator of Figures 1 and 2,not_used,-,C3.*; C4.1,"Single source of both figures; measures text and samples arrows before saving"
+REQ-FIGS,code,figures/manuscript/src/requirements.txt,Figure dependency set,not_used,-,C3.*,matplotlib and numpy only
+VER-FIGS,verification,figures/manuscript/verification/layout_report.txt,Machine-checked layout report,not_used,figures/manuscript/src/gei_figures.py,C3.*,"Overflow, text collision and arrow-crossing results for both figures"
+REL-FIGS,documentation,figures/manuscript/README.md,Figure package README and reproduction instructions,not_used,-,C3.*,"English; Portuguese in LEIAME.md"

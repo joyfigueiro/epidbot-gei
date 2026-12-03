@@ -1,0 +1,4 @@
+# Figure 1 and Figure 2 of the GEI manuscript
+# Tested with matplotlib 3.11.2 / numpy 2.x on Python 3.12.
+matplotlib>=3.6
+numpy>=1.22

@@ -1,0 +1,35 @@
+Layout and artefact verification
+==============================================================================
+Script   : figures/manuscript/src/gei_figures.py
+Figures  : figure1_gei_framework, figure2_epidbot_architecture
+Date     : 2026-12-03
+
+Checks performed by Figure.verify()
+  1. OVERFLOW       every text block must lie inside the box it was declared in
+  2. TEXT-IN-PANEL  free-standing text must not land on a solid panel
+  3. TEXT-COLLISION no two text blocks may overlap
+  4. ARROW-CROSS    every arrow path, sampled at 24 points per segment, must
+                    not cross a solid panel it does not connect (endpoints exempt)
+
+A. Run with the Arial-metric face used for the shipped files (Liberation Sans)
+   figure                                canvas  texts  panels  arrows  issues
+   figure1                       183.0 x 116.0 mm     18      10       9       0
+   figure2                       183.0 x 138.0 mm     26      13       7       0
+
+B. Run with the widest fallback face (DejaVu Sans), i.e. the conservative case
+   figure                                canvas  texts  panels  arrows  issues
+   figure1                       183.0 x 116.0 mm     18      10       9       0
+   figure2                       183.0 x 138.0 mm     26      13       7       0
+
+Issues raised in either run:
+   none
+
+C. Artefact checks on the shipped files
+   figure1_gei_framework.pdf               27.5 KB | FontFile2=2 | /Image XObject=0
+   figure1_gei_framework.png               454.7 KB | 4322x2740 px | dpi=600.0
+   figure1_gei_framework.svg               18.1 KB | <text>=37 | <image>=0
+   figure2_epidbot_architecture.pdf        35.1 KB | FontFile2=3 | /Image XObject=0
+   figure2_epidbot_architecture.png        548.7 KB | 4322x3259 px | dpi=600.0
+   figure2_epidbot_architecture.svg        19.9 KB | <text>=46 | <image>=0
+
+Width is 183 mm (double column) for both figures; no other width is produced.

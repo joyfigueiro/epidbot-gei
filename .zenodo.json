@@ -1,7 +1,7 @@
 
 {
-  "title": "Supplementary material for: Generalized Epidemic Intelligence, an agentic architecture for automated, LLM-driven and adaptive epidemiological investigation",
-  "description": "<p>Documentation of the four architectural layers of EpidBot, aggregate usage evidence for the evaluation reported in the manuscript, and the code that rebuilds every supplementary table from those aggregates. Every document is provided in English and in Portuguese. The repository contains no personal data: the usage tables are aggregates produced from the session log after removing all account, session and message identifiers.</p>",
+  "title": "Supplementary material for: Generalized Epidemic Intelligence: A Framework for AI-Assisted Epidemiological Investigation",
+  "description": "<p>Documentation of the four architectural layers of EpidBot, aggregate usage evidence for the evaluation reported in the manuscript, and the code that rebuilds every supplementary table from those aggregates. Every document is provided in English and in Portuguese. It also publishes the reproducible source of Figures 1 and 2, together with the layout checks those figures are built against. The repository contains no personal data: the usage tables are aggregates produced from the session log after removing all account, session and message identifiers.</p>",
   "creators": [
     {"name": "Figueiro Braga, Joyce", "affiliation": "School of Applied Mathematics, Fundacao Getulio Vargas"},
     {"name": "Codeco Coelho, Flavio", "affiliation": "School of Applied Mathematics, Fundacao Getulio Vargas"},
