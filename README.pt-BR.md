@@ -289,7 +289,7 @@ permanecem porque respondem a outra pergunta — o do estudo de caso fixa as ver
 do ambiente que executou a verificação, e uma reverificação com outra versão de biblioteca
 não é a mesma verificação. Conferido em ambiente limpo em 07/12/2026: as versões usadas e
 o que cada script reproduziu estão registrados em
-[`FINAL_AUDIT.md`](FINAL_AUDIT.md) §5.
+[`FINAL_AUDIT.md`](FINAL_AUDIT.md) §6.
 
 `check_references.py` é a proteção contra a falha que esta revisão tratou: ele falha se
 um documento ainda apontar para a numeração usada antes de Related Work ser incorporada à

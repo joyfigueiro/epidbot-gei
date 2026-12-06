@@ -287,7 +287,7 @@ because they answer a different question — the case-study file pins the exact 
 the environment that executed the verification pass, and a verification re-run against a
 different library version is not the same verification. Checked in a clean environment on
 2026-12-07: the versions used and what each script reproduced are recorded in
-[`FINAL_AUDIT.md`](FINAL_AUDIT.md) §5.
+[`FINAL_AUDIT.md`](FINAL_AUDIT.md) §6.
 
 `check_references.py` is the guard against the failure this revision was about: it
 fails if a document still points at the numbering used before Related Work was merged
