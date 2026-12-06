@@ -1,7 +1,7 @@
 # `data/audit/` — data dictionary
 
 This folder holds the coded prompt corpus and the aggregates derived from it. It is
-the evidentiary base for Sections 4.4 and 5 of the manuscript.
+the evidentiary base for Sections 3.4 and 4 of the manuscript.
 
 Two things are worth knowing before using any file here:
 
@@ -11,7 +11,7 @@ Two things are worth knowing before using any file here:
    the recomputation wins and the marginal is corrected — not the other way round.
 2. **Nothing here is a sample of the population of users.** The corpus is a
    purposive selection of requests whose selection rule is not recorded. See
-   `../section_05_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` §A7.
+   `../section_04_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` §A7.
 
 ---
 
@@ -34,17 +34,17 @@ makes the file publishable.
 | `n_gei` | integer | Count of distinct GEI codes in `caps`. Verified for all 186 rows |
 
 Codebook and decision rules:
-`../section_05_deployment_and_use/03_epidemiological_requests/CODING_GUIDE.md`.
+`../section_04_deployment_and_use/03_epidemiological_requests/CODING_GUIDE.md`.
 
 **Eligibility rule.** A request is GEI-eligible when `objective != "OOS"` **and**
-`caps != "S"`. This yields 141 of 186. It is the denominator for every §5.3 statistic.
+`caps != "S"`. This yields 141 of 186. It is the denominator for every §4.3 statistic.
 Three requests carry GEI codes *and* are out of scope; they are excluded by objective.
 
 The two exclusions use two different variables, and the distinction matters: 9 requests
 go out by **objective** (`OOS`) and 36 by **capability** (`S` and nothing else). Those 36
 carry objectives `META` (28) and `RES` (8) — they are **not** "36 `META` prompts". The
 split is published as
-`../section_05_deployment_and_use/03_epidemiological_requests/derived/s_only_breakdown.csv`
+`../section_04_deployment_and_use/03_epidemiological_requests/derived/s_only_breakdown.csv`
 and asserted by the reproduction script.
 
 ---
@@ -87,10 +87,10 @@ fails if they disagree.
 ## Regenerating
 
 ```bash
-python section_05_deployment_and_use/scripts/reproduce_section5.py
+python section_04_deployment_and_use/scripts/reproduce_section4.py
 ```
 
-Writes 18 derived tables under `section_05_deployment_and_use/*/derived/`, twelve
+Writes 18 derived tables under `section_04_deployment_and_use/*/derived/`, twelve
 LaTeX tables, and `methodology/VERIFICATION_REPORT.md`. Exits non-zero if any
 recomputation disagrees with an archived marginal. **No file in this folder is
 modified by that script** — historical artefacts are preserved as they are.
@@ -102,11 +102,11 @@ modified by that script** — historical artefacts are preserved as they are.
 - **No prompt text** is stored in `EXPORT_prompts_anonymised.csv`; the only file with
   verbatim request text is `discovery_questions.csv`, and the two files in the whole
   repository that contain text from a real interaction are listed in
-  `../section_05_deployment_and_use/methodology/DISCLOSURE.md` §3.
+  `../section_04_deployment_and_use/methodology/DISCLOSURE.md` §3.
 - **The coding run is not documented here or anywhere else**: model family, model
   version, decoding parameters and coding date are absent, so the codes can be audited
   but not recomputed on the same model version. See
-  `../section_05_deployment_and_use/methodology/PROVENANCE_REGISTER.md` §P1 and §P4.
+  `../section_04_deployment_and_use/methodology/PROVENANCE_REGISTER.md` §P1 and §P4.
 - **The selection rule for the 186 prompts is not recorded.** What can be said about the
   corpus without inventing a rule — contiguous `pid` numbering 1–186, near-equal
   allocation across the four largest contexts, no deduplication — is in the same

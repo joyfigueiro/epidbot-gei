@@ -3,7 +3,7 @@
 Supplementary computational evidence for the GEI/EpidBot paper:
 **weekly effective reproduction number (Rt) for dengue in Ipiranga, Paraná, Brazil, 2025.**
 
-Corresponds to **Sections 4.3 (orchestration and adaptive repair)** and
+Corresponds to **Sections 3.3 (orchestration and adaptive repair)** and
 **4.4 (provenance and traceability)**.
 
 This directory contains artifacts **recovered from the original session** (datasets,
