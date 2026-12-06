@@ -5,12 +5,22 @@ This repository holds the supplementary material for the manuscript
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> (in preparation for *Nature Machine Intelligence*; typeset with the LaTeX
-> `article` class)
+> (second version of the preprint, medRxiv; typeset with the LaTeX `article` class)
 
-Portuguese version: [README.pt-BR.md](README.pt-BR.md). Every document in this
-repository exists in both languages, with the same content and the same file names
-under `docs/en/` and `docs/pt/`.
+**Status of this repository.** This is the companion scientific material for the
+**second version of the preprint** deposited on **medRxiv**. No venue decision is
+recorded here, and no identifier is asserted in advance: the medRxiv DOI will be added
+to this page and to `CITATION.cff` once it is assigned. Until then, cite the preprint
+version and this repository with its version tag.
+
+Portuguese version: [README.pt-BR.md](README.pt-BR.md). The narrative documentation lives in
+two top-level folders with identical file names, [`EN/`](EN/README.md) and
+[`PT/`](PT/README.md), each with fifteen mirrored documents covering architecture, results,
+methodology, case studies, figures, complementary analyses, reproduction, ethics and the
+audit. Translation status is tracked per document in [`EN/README.md`](EN/README.md) §3: the
+scientific content is bilingual, and the technical working apparatus is English-only by
+design. The audit of this repository against the final manuscript is in
+[`EN/AUDIT.md`](EN/AUDIT.md) and [`PT/AUDITORIA.md`](PT/AUDITORIA.md).
 
 ---
 
@@ -18,25 +28,33 @@ under `docs/en/` and `docs/pt/`.
 
 | What | Where | Corresponds to |
 | --- | --- | --- |
-| Documentation of the four architectural layers | `docs/en/01_architecture.md` | Section 4.1 |
-| How a free-text request becomes an analytical plan | `docs/en/02_request_to_plan.md` | Section 4.2 |
-| Orchestration, tool dispatch and adaptive repair | `docs/en/03_orchestration.md` | Section 4.3 |
-| Provenance, traceability and reproducibility | `docs/en/04_traceability.md` | Section 4.4 |
-| Data families reachable by the system | `docs/en/05_data_sources.md` | Section 4.1 |
-| Ethics, data protection and known limitations | `docs/en/06_ethics_and_limitations.md` | Sections 4.4 and 6 |
+| Documentation of the four architectural layers | `EN/01_architecture.md` | Section 3.1 |
+| How a free-text request becomes an analytical plan | `EN/02_request_to_plan.md` | Section 3.2 |
+| Orchestration, tool dispatch and adaptive repair | `EN/03_orchestration.md` | Section 3.3 |
+| Provenance, traceability and reproducibility | `EN/04_traceability.md` | Section 3.4 |
+| Data families reachable by the system | `EN/05_data_sources.md` | Section 3.1 |
+| Ethics, data protection and known limitations | `EN/06_ethics_and_limitations.md` | Sections 3.4 and 6 (Limitations) |
+| Every number in Section 4, with its source and its reading | `EN/07_results_section4.md` | Section 4 |
+| How the Section 4 evidence was built, and what it cannot support | `EN/08_methods.md` | Sections 4.1–4.3 |
+| The two case studies and the three evidence levels | `EN/09_case_studies.md` | Section 4.4 |
+| Every figure and table, and whether it can be regenerated | `EN/10_figures_and_tables.md` | Section 4 |
+| The analyses published here and not used in the manuscript | `EN/11_complementary_analyses.md` | Section 4 |
+| How to reproduce everything, with the expected output | `EN/12_reproducing.md` | Section 3.4 |
+| Why claim IDs read `C3`/`C4`/`C5` when the sections are 2/3/4 | `EN/CLAIM_ID_NAMESPACE.md` | Sections 2–4 |
 | Figure 1 — conceptual framework of GEI, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figure 1 |
 | Figure 2 — EpidBot architecture, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figure 2 |
 | Generator of Figures 1 and 2, and the layout report it produces | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figures 1 and 2 |
-| Architecture figure rendered with Graphviz (legacy, superseded by Figure 2, kept for history) | `docs/figures/fig_architecture.png` | Figure 4 |
-| Aggregate usage evidence | `data/*.csv` | Section 5 |
-| Coded prompt corpus, capability marginals and audit figures | `data/audit/`, `figures/audit/` | Sections 4.4 and 5 |
-| Code that rebuilds every table from the raw aggregates | `analysis/` | Section 5 |
+| Figure 3 — screenshot of the six-task analytical plan, captured from a real investigation | `figures/manuscript/figure3/` | Figure 3 |
+| Earlier architecture figure rendered with Graphviz, kept as an **alternative** and not used in the preprint | `figures/manuscript/alternatives/fig_architecture_legacy.png` | alternative to Figure 2 |
+| Aggregate usage evidence | `data/*.csv` | Section 4 |
+| Coded prompt corpus, capability marginals and audit figures | `data/audit/`, `figures/audit/` | Sections 3.4 and 4 |
+| Code that rebuilds every table from the raw aggregates | `analysis/` | Section 4 |
 | LaTeX tables ready to paste into the manuscript | `supplementary/*.tex` | Supplementary Tables S1 to S3 |
-| Reference implementation of the pseudonymisation step | `analysis/pseudonymise_groups.py` | Section 3.1 |
-| Section 5 evidence package: four subsections, methods, consistency audit, provenance register, disclosure policy | `section_05_deployment_and_use/` | Section 5 |
-| Section 5 figures (PNG 300 dpi + vector PDF) and LaTeX tables | `section_05_deployment_and_use/figures/`, `tables/` | Section 5 |
-| Scripts that rebuild every Section 5 table and figure | `section_05_deployment_and_use/scripts/` | Section 5 |
-| Section 5 writing guide and claim-to-evidence map | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Section 5 |
+| Reference implementation of the pseudonymisation step | `analysis/pseudonymise_groups.py` | Section 2.1 |
+| Section 4 evidence package: four subsections, methods, consistency audit, provenance register, disclosure policy | `section_04_deployment_and_use/` | Section 4 |
+| Section 4 figures (PNG 300 dpi + vector PDF) and LaTeX tables | `section_04_deployment_and_use/figures/`, `tables/` | Section 4 |
+| Scripts that rebuild every Section 4 table and figure | `section_04_deployment_and_use/scripts/` | Section 4 |
+| Section 4 writing guide and claim-to-evidence map | `SECTION_4_WRITING_GUIDE.md`, `SECTION_4_EVIDENCE_MATRIX.csv` | Section 4 |
 
 **Figure pipeline.** Figures 1 and 2 are built from a single script, at 183 mm
 (double column), and ship as vector PDF, editable SVG and 600 dpi PNG — nothing else.
@@ -54,18 +72,18 @@ The EpidBot application source code is not distributed in this repository. What 
 distributed is (i) the documentation that describes the architecture, (ii) the
 aggregate evidence that supports the usage analysis, and (iii) the code that turns
 that evidence into the tables reported in the manuscript. Anyone can therefore
-verify the arithmetic and the aggregation choices behind every number in Section 5
+verify the arithmetic and the aggregation choices behind every number in Section 4
 without access to the deployed system.
 
-## 3. Section 5 — evidence package
+## 3. Section 4 — evidence package
 
-Section 5 has four subsections — Deployment and Usage Patterns (5.1), Epidemiological
-Requests and Analytical Objectives (5.2), Composition of GEI Capabilities (5.3), and GEI
-in Real-World Settings (5.4). The evidence package keeps five numbered folders; the
+Section 4 has four subsections — Deployment and Usage Patterns (4.1), Epidemiological
+Requests and Analytical Objectives (4.2), Composition of GEI Capabilities (4.3), and GEI
+in Real-World Settings (4.4). The evidence package keeps five numbered folders; the
 mapping between folders and subsections is in
-[`section_05_deployment_and_use/README.md`](section_05_deployment_and_use/README.md).
+[`section_04_deployment_and_use/README.md`](section_04_deployment_and_use/README.md).
 
-Section 5 asks what the operational record shows when the architecture is used. The
+Section 4 asks what the operational record shows when the architecture is used. The
 evidence is not a set of constructed case studies: it is the operational record of a
 live platform (237 active accounts, 667 sessions, 6,967 messages) over a window that
 runs from 28 March to 10 November 2026, together with 186 individually coded user
@@ -77,36 +95,36 @@ both endpoints**. The two counts describe one window; the manuscript states one 
 and never both in the same sentence.
 
 ```
-section_05_deployment_and_use/
+section_04_deployment_and_use/
 ├── 01_deployment_and_user_base/      who used it, in which contexts
 ├── 02_patterns_of_platform_use/      how it was used, how concentrated
 ├── 03_epidemiological_requests/      what users were trying to do (+ CODING_GUIDE.md)
 ├── 04_gei_capability_composition/    how the five GEI areas were combined
 ├── 05_real_world_settings/           one traced investigation + 14 archetypes
-├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md,
+├── methodology/                      SECTION4_METHODS.md, CONSISTENCY_AUDIT.md,
 │                                     VERIFICATION_REPORT.md, PROVENANCE_REGISTER.md,
 │                                     DISCLOSURE.md
-├── figures/                          fig5_1 … fig5_6
-├── tables/                           t5_1 … t5_12
-└── scripts/                          reproduce_section5.py, make_section5_figures.py
+├── figures/                          fig4_1 … fig4_6
+├── tables/                           t4_1 … t4_12
+└── scripts/                          reproduce_section4.py, make_section4_figures.py
 ```
 
 Three documents matter most:
 
-- `SECTION_5_WRITING_GUIDE.md` — the writing plan, the canonical numbers, the figure
+- `SECTION_4_WRITING_GUIDE.md` — the writing plan, the canonical numbers, the figure
   captions, the claims that must be removed, and the open decisions.
-- `section_05_deployment_and_use/methodology/SECTION5_METHODS.md` — the full methods
+- `section_04_deployment_and_use/methodology/SECTION4_METHODS.md` — the full methods
   text, including the definitions of every counting unit and the eligibility rule that
   produces the denominator 141.
-- `section_05_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` — eighteen itemised
+- `section_04_deployment_and_use/methodology/CONSISTENCY_AUDIT.md` — eighteen itemised
   findings: what reconciles, what is internally inconsistent, and what has no
   supporting evidence at all.
-- `section_05_deployment_and_use/methodology/PROVENANCE_REGISTER.md` — what could not be
+- `section_04_deployment_and_use/methodology/PROVENANCE_REGISTER.md` — what could not be
   recovered about how the evidence was produced: the model version used in the
   classification, the selection rule for the 186 requests, the original codelist, the
   definition of a "verified" account, and the window day-count ambiguity that has now
   been resolved.
-- `section_05_deployment_and_use/methodology/DISCLOSURE.md` — what is published about
+- `section_04_deployment_and_use/methodology/DISCLOSURE.md` — what is published about
   users, what is withheld, and which two files contain text originating in a real
   interaction.
 
@@ -115,7 +133,7 @@ Three documents matter most:
 The repository publishes more than the manuscript uses, and the difference is recorded
 rather than implied:
 
-| Material set | Meaning | Listed in `SECTION_5_MATERIAL_INVENTORY.csv` as |
+| Material set | Meaning | Listed in `SECTION_4_MATERIAL_INVENTORY.csv` as |
 | --- | --- | --- |
 | Main text | numbers, tables and figures cited in the manuscript | `used_in_manuscript = main` |
 | Supplementary | material typeset as Tables S1–S3 and Figures S1–S3 | `used_in_manuscript = supplementary` |
@@ -124,11 +142,11 @@ rather than implied:
 
 Nothing has been deleted. Derived tables, the ten legacy figures in `figures/audit/`
 that predate the current figure pipeline, and the `10,863` tombstone in
-`SECTION_5_EVIDENCE_MATRIX.csv` all remain, so that decisions stay auditable.
+`SECTION_4_EVIDENCE_MATRIX.csv` all remain, so that decisions stay auditable.
 
 ### The second real-world case: Missing Years / Joinville (external repository)
 
-Section 5.4 rests on two archived cases. The first is the Ipiranga dengue $R_t$
+Section 4.4 rests on two archived cases. The first is the Ipiranga dengue $R_t$
 investigation in `case_studies/01_ipiranga_dengue_rt/` (evidence level E1). The second is
 the Missing Years analysis of premature mortality from breast and cervical cancer among
 women in Joinville (SC), 2020–2024, which lives in its own repository:
@@ -149,19 +167,19 @@ It is cited at **evidence level E2**: data, code, figures and verification logs 
 archived and re-runnable, but no request, plan or tool-call record exists, so it supports
 claims about results and reproducibility, never about execution paths. The full inventory
 of external files, with the ones the manuscript actually cites, is in
-[`SECTION_5_MATERIAL_INVENTORY.csv`](SECTION_5_MATERIAL_INVENTORY.csv).
+[`SECTION_4_MATERIAL_INVENTORY.csv`](SECTION_4_MATERIAL_INVENTORY.csv).
 
 ### Verification, not assertion
 
-`reproduce_section5.py` recomputes every prompt-level statistic from the granular
+`reproduce_section4.py` recomputes every prompt-level statistic from the granular
 corpus and compares it against the archived marginals. Any disagreement is reported as
-a failure rather than silently resolved. An earlier draft of Section 5 quoted a figure
+a failure rather than silently resolved. An earlier draft of Section 4 quoted a figure
 of 10,863 that appears in no file in this repository; the audit records why and what to
 use instead.
 
-One convention is deliberately relaxed here: the Section 5 package is English-only for
+One convention is deliberately relaxed here: the Section 4 package is English-only for
 now, because it is revised daily while the section is being written. The bilingual rule
-continues to hold for `docs/en/` and `docs/pt/`.
+continues to hold for `EN/` and `PT/`.
 
 ## 4. Data
 
@@ -174,7 +192,7 @@ what users ask, with representative paraphrased examples.
 
 All files are aggregates. No user identifier, e-mail address, session identifier,
 message text or IP address is included. See `data/DATA_DICTIONARY.md` and
-`docs/en/06_ethics_and_limitations.md`.
+`EN/06_ethics_and_limitations.md`.
 
 ### 4.1 Pseudonymisation of user groups
 
@@ -205,9 +223,9 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r analysis/requirements.txt
 python analysis/build_usage_tables.py --input data --output supplementary
 
-# Section 5: rebuild every table, then every figure, from the coded corpus
-python section_05_deployment_and_use/scripts/reproduce_section5.py
-python section_05_deployment_and_use/scripts/make_section5_figures.py
+# Section 4: rebuild every table, then every figure, from the coded corpus
+python section_04_deployment_and_use/scripts/reproduce_section4.py
+python section_04_deployment_and_use/scripts/make_section4_figures.py
 
 # Figures 1 and 2: rebuild the manuscript artwork (PDF, SVG, PNG) and its checks
 pip install -r figures/manuscript/src/requirements.txt
@@ -219,11 +237,11 @@ python figures/manuscript/src/gei_figures.py figures/manuscript
 writes the three LaTeX tables into `supplementary/`; expected output for the current
 data is in `supplementary/EXPECTED_OUTPUT.md`.
 
-`reproduce_section5.py` does the same for Section 5: it recomputes the prompt-level
+`reproduce_section4.py` does the same for Section 4: it recomputes the prompt-level
 statistics from `data/audit/EXPORT_prompts_anonymised.csv`, compares each result with
 the archived marginal, writes 18 derived tables and 12 LaTeX tables, and exits non-zero
 if anything disagrees. Ten checks pass; three availability checks fail by design,
-because no tool-call extract, no activity time series and no geography exist. `make_section5_figures.py` then redraws the figures from those
+because no tool-call extract, no activity time series and no geography exist. `make_section4_figures.py` then redraws the figures from those
 tables, so no number in a figure is typed by hand.
 
 ## 6. Ethics and data protection
@@ -233,15 +251,21 @@ health tool. It was minimised before publication: the extraction pipeline aggreg
 the session log and discarded identifiers, and only aggregates left the production
 environment. Group labels were replaced by codes assigned in random order before
 publication, and rates per account are withheld for groups with fewer than six
-accounts, so that no cell describes one or two identifiable accounts. The material is compatible with the Brazilian General
-Data Protection Law (Lei 13.709/2018) because it contains no personal data as defined
-by Article 5, I.
+accounts, so that no cell describes one or two identifiable accounts. **No legal determination is asserted here.** What this
+repository can state, and what its files can be checked against, is the minimisation
+that was actually applied: aggregation at the extraction boundary, pseudonymisation of
+group labels, and suppression of per-account rates for groups with fewer than six
+accounts. Whether that suffices under the Brazilian General Data Protection Law
+(Lei 13.709/2018) or under the GDPR is a determination for the institutions responsible
+for the deployment, not a claim made by this repository. Likewise, **no ethics approval,
+ethics waiver or institutional review board decision is asserted**, because none is
+documented in this material.
 
 The full statement — including the inventory of the two files that contain text
 originating in a real interaction, the rule that out-of-scope requests are never quoted
 in any form, and the disclosure that part of the `RES` category is the production of this
 manuscript — is in
-[`section_05_deployment_and_use/methodology/DISCLOSURE.md`](section_05_deployment_and_use/methodology/DISCLOSURE.md).
+[`section_04_deployment_and_use/methodology/DISCLOSURE.md`](section_04_deployment_and_use/methodology/DISCLOSURE.md).
 
 ## 7. License
 

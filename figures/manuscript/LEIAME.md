@@ -1,22 +1,31 @@
-# Figuras 1 e 2 — arte final do manuscrito
+# Figuras 1 a 3 — arte final do manuscrito
 
 Manuscrito: **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 Epidemiological Investigation**
 Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
 
-Revista alvo: *Nature Machine Intelligence*. O manuscrito usa a classe `article` do
-LaTeX, e as duas figuras são construídas com **183 mm** de largura (coluna dupla).
-Versão em inglês: [README.md](README.md).
+Material complementar da **segunda versão do preprint (medRxiv)**. O manuscrito usa a
+classe `article` do LaTeX, e as Figuras 1 e 2 são construídas com **183 mm** de largura
+(coluna dupla). Versão em inglês: [README.md](README.md).
+
+**Aqui convivem dois tipos de figura, e a diferença importa.** As Figuras 1 e 2 são
+diagramas produzidos por um script arquivado, portanto podem ser reconstruídas e
+conferidas. A Figura 3 é uma **captura de tela de uma investigação real**: não pode ser
+regenerada, é evidência de um evento específico e não é produzida por
+`src/gei_figures.py`. Tratar os dois tipos como intercambiáveis é o caminho mais rápido
+para ler errado as três figuras.
 
 ---
 
 ## 1. O que há nesta pasta
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `figure1_gei_framework.pdf/.svg/.png` | Figura 1 — arcabouço conceitual da Inteligência Epidemiológica Generalizada |
-| `figure2_epidbot_architecture.pdf/.svg/.png` | Figura 2 — arquitetura do EpidBot como implementação do GEI |
-| `src/gei_figures.py` | fonte única das duas figuras |
+| Arquivo | Conteúdo | Tipo |
+| --- | --- | --- |
+| `figure1_gei_framework.pdf/.svg/.png` | Figura 1 — arcabouço conceitual da Inteligência Epidemiológica Generalizada | diagrama, gerado por código |
+| `figure2_epidbot_architecture.pdf/.svg/.png` | Figura 2 — arquitetura do EpidBot como implementação do GEI | diagrama, gerado por código |
+| [`figure3/`](figure3/LEIAME.md) | Figura 3 — captura de tela do plano analítico de seis tarefas; **apenas o registro de proveniência, o arquivo da imagem ainda não foi depositado** | captura de tela, não reproduzível |
+| [`alternatives/`](alternatives/LEIAME.md) | arte anterior, substituída, **não** usada no preprint | alternativa |
+| `src/gei_figures.py` | fonte única das Figuras 1 e 2 |
 | `src/requirements.txt` | o conjunto completo de dependências (matplotlib e numpy) |
 | `verification/layout_report.txt` | relatório de verificação de layout dos arquivos publicados |
 | `MANIFEST.csv` | inventário de cada arquivo acima, e se o manuscrito o utiliza |
@@ -25,6 +34,24 @@ Cada figura é publicada em três formatos e em nenhum outro: **PDF** (vetorial,
 TrueType embutida, sem objetos raster), **SVG** (texto preservado como `<text>`,
 editável em Illustrator ou Inkscape) e **PNG** (600 dpi, 4322 px de largura). Não há
 versões adicionais nesta etapa — nem coluna simples, nem escala de cinza.
+
+## 1b. Figura 3 — uma captura, não um diagrama
+
+A Figura 3 mostra o plano analítico de tarefas gerado para o pedido *"What is the dengue
+forecast for Rio de Janeiro in December 2026?"*: seis tarefas com o status de execução e
+o indicador de progresso geral. É uma captura de tela da interface em operação, obtida
+durante uma sessão real.
+
+| Propriedade | Consequência |
+| --- | --- |
+| Não é gerada por código | não existe script que a reproduza, e nenhum é alegado |
+| Não é reproduzível nem em princípio | o orquestrador é não determinístico (manuscrito, Seção 3.4); o mesmo pedido hoje gera um plano diferente |
+| É evidência de um evento | sua afirmação é que planos assim ocorrem, não que este plano seja o fluxo projetado |
+| Carrega contexto de interface | nome de conta, rótulo de grupo, carimbo de data ou avatar precisam ser cortados ou mascarados antes da publicação |
+
+A pasta [`figure3/`](figure3/LEIAME.md) guarda o registro de proveniência e os requisitos
+de depósito; o arquivo da imagem **ainda não foi depositado**, e essa lacuna está
+registrada na auditoria como achado F6 em vez de preenchida com um desenho.
 
 ## 2. Reprodução
 
