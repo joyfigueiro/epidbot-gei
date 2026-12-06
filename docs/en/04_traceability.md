@@ -11,6 +11,19 @@ what that record makes possible, and where the limits of reproducibility lie.
 | Provenance record | Datasets used with version and extraction date, operations in order, parameters, warnings | Makes each number attributable |
 | Artifacts | Figures, tables and reports with creation time and content hash | Allows a reader to check that the file they have is the file that was produced |
 
+## What the archived case actually contains
+
+The table above describes what the platform records. It does not describe what survived in
+the one investigation archived in this repository, and the difference is the point.
+
+In the Ipiranga case study, the recovered artifacts cover the request, a partial transcript,
+the retrieved data, the derived series, the generating code and the figure. The original task
+plan, its possible revisions, the complete chronological sequence of tool calls and the
+original numerical execution output were **not** recovered. The archive is therefore
+sufficient to re-execute a preserved procedure and insufficient to reconstruct an execution
+path. Section 3.4 of the manuscript states the distinction; Section 6 (Limitations) carries
+it as a limitation of the evidence, not of the architecture.
+
 ## What makes a run reproducible
 
 Non-determinism is unavoidable when a language model chooses the path. What is made

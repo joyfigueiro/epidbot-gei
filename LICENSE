@@ -21,8 +21,17 @@ Under the following terms:
 The full legal code of this license is available at:
 https://creativecommons.org/licenses/by/4.0/legalcode
 
+Scope of this licence in this repository: it covers the documentation, the
+aggregate data tables and the figures. The Python code is licensed separately
+under the MIT licence (see LICENSE-CODE). The scope is itemised path by path in
+README.md, section "License".
+
+No version tag, release date or DOI is assigned to this repository, and no
+Zenodo release has been published. The medRxiv DOI of the second preprint
+version is added here once it is assigned.
+
 Suggested attribution:
   Figueiro Braga J, Codeco Coelho F, Laiate B. Supplementary material for
-  "Generalized Epidemic Intelligence: an agentic architecture for automated,
-  LLM-driven and adaptive epidemiological investigation". Version 1.0.0.
-  https://github.com/joyfigueiro/gei-epidbot-supplementary
+  "Generalized Epidemic Intelligence: A Framework for AI-Assisted
+  Epidemiological Investigation". Second version of the preprint (in preparation).
+  https://github.com/joyfigueiro/epidbot-gei

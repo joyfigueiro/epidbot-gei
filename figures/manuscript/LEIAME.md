@@ -1,25 +1,41 @@
-# Figuras 1 e 2 — arte final do manuscrito
+# Figuras do manuscrito — inventário, variantes e propostas
 
 Manuscrito: **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 Epidemiological Investigation**
 Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
 
-Segunda versão do preprint (medRxiv). O manuscrito usa a classe `article` do LaTeX, e as
-duas figuras são construídas com **183 mm** de largura (coluna dupla).
-Versão em inglês: [README.md](README.md).
+Segunda versão do preprint, **em preparação**. Esta pasta documenta todas as figuras do
+manuscrito — não apenas as duas que são desenhadas aqui — e contém as variantes
+reproduzíveis das Figuras 1 e 2, construídas com **183 mm** de largura (coluna dupla),
+além das propostas compactas para as Figuras 1, 2 e 8. Versão em inglês:
+[README.md](README.md).
 
 ---
 
 ## 1. O que há nesta pasta
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `figure1_gei_framework.pdf/.svg/.png` | Figura 1 — arcabouço conceitual da Inteligência Epidemiológica Generalizada |
-| `figure2_epidbot_architecture.pdf/.svg/.png` | Figura 2 — arquitetura do EpidBot como implementação do GEI |
-| `src/gei_figures.py` | fonte única das duas figuras |
-| `src/requirements.txt` | o conjunto completo de dependências (matplotlib e numpy) |
-| `verification/layout_report.txt` | relatório de verificação de layout dos arquivos publicados |
-| `MANIFEST.csv` | inventário de cada arquivo acima, e se o manuscrito o utiliza |
+Três classes de material convivem aqui, e a coluna `figure_class` do `MANIFEST.csv`
+carrega a distinção para cada arquivo.
+
+| Material | Onde | Classe |
+| --- | --- | --- |
+| Figura 1 como aparece no preprint | `../GEI_framework_white.png` | arte original — a fonte, não um produto |
+| Figura 2 como aparece no preprint | `../EpidBot_architecture_white.png` | arte original |
+| Figura 8 como aparece no preprint | `../GEI_interdisciplinary_complementarity.png` | arte original |
+| Figura 3 como aparece no preprint | `../epidbot_task_plan.png` | captura de tela de uma sessão real |
+| Figuras 4 a 7 | `../../section_05_deployment_and_use/figures/` | produto quantitativo reproduzível |
+| Variantes reproduzíveis das Figuras 1 e 2 | `figure1_*.pdf/.svg/.png`, `figure2_*.pdf/.svg/.png` | variante — **não** é a arte usada no preprint |
+| Propostas compactas para as Figuras 1 e 2 | `compact/*_compact.png/.pdf/.svg` | proposta — aguardando aprovação. A Figura 8 não foi desenhada: ver `FINAL_AUDIT.md` O4 |
+| Geradores | `src/gei_figures.py`, `src/make_compact_figures.py` | código |
+| Dependências | `src/requirements.txt` | código |
+| Relatório de layout | `verification/layout_report.txt` | verificação |
+| Inventário de cada arquivo acima | `MANIFEST.csv` | documentação |
+
+**As variantes não são o manuscrito.** As figuras usadas no preprint para 1, 2 e 8 são a
+arte original fornecida pelas autoras e pelo autor, guardada em `figures/`. Os arquivos
+desta pasta são uma alternativa reproduzível a elas, desenhada a partir de código, e por
+isso são rotulados `reproducible_variant`. Nada aqui deve ser lido como a arte que foi
+composta no manuscrito.
 
 Cada figura é publicada em três formatos e em nenhum outro: **PDF** (vetorial,
 TrueType embutida, sem objetos raster), **SVG** (texto preservado como `<text>`,
@@ -31,6 +47,10 @@ versões adicionais nesta etapa — nem coluna simples, nem escala de cinza.
 ```bash
 pip install -r figures/manuscript/src/requirements.txt
 python figures/manuscript/src/gei_figures.py figures/manuscript
+
+# propostas compactas para as Figuras 1 e 2 — gravadas com o sufixo _compact
+# a Figura 8 é omitida de propósito: a legenda dela não está disponível, ver FINAL_AUDIT.md O4
+python figures/manuscript/src/make_compact_figures.py figures/manuscript/compact
 ```
 
 O script recebe um argumento opcional, o diretório de saída, e imprime um relatório
@@ -46,7 +66,11 @@ GEI_FONT_DIR=/caminho/para/ttf python figures/manuscript/src/gei_figures.py out/
 ```
 
 Sem essa variável o script cai para DejaVu Sans, que é *mais larga* que Arial no
-mesmo tamanho. O layout foi verificado nas duas faces: o caso de fallback é o
+mesmo tamanho. Os arquivos publicados foram renderizados com Liberation Sans, e por
+isso uma reexecução num ambiente sem ela reproduz o layout mas não os bytes: a
+diferença é a fonte, não a geometria. Duas execuções com a mesma fonte são idênticas
+byte a byte, porque o PDF e o SVG não carregam timestamp e os identificadores do SVG
+têm sal fixo. O layout foi verificado nas duas faces: o caso de fallback é o
 conservador, então uma figura que caiba em DejaVu Sans também cabe em Arial. Os
 arquivos publicados foram renderizados com Liberation Sans.
 

@@ -2,11 +2,16 @@ cff-version: 1.2.0
 message: "If you use this material, please cite the manuscript and this repository."
 title: "Supplementary material for: Generalized Epidemic Intelligence: A Framework for AI-Assisted Epidemiological Investigation"
 type: software
-version: 1.0.0
-date-released: 2026-11-25
 license: CC-BY-4.0
-# The documentation, aggregate data and figures are licensed CC BY 4.0 (see LICENSE).
-# The Python code in analysis/ is licensed MIT (see LICENSE-CODE).
+# No version tag, release date or DOI is assigned to this record, and no Zenodo
+# release has been published. The medRxiv DOI of the second preprint version is
+# added here once it is assigned; until then this repository is cited as
+# supplementary material of a preprint in preparation.
+#
+# Licence scope:
+#   - documentation, aggregate data tables and figures: CC BY 4.0 (see LICENSE)
+#   - every Python file in the repository: MIT (see LICENSE-CODE)
+# The scope is itemised path by path in README.md, section "License".
 repository-code: "https://github.com/joyfigueiro/epidbot-gei"
 url: "https://github.com/joyfigueiro/epidbot-gei"
 keywords:
@@ -20,13 +25,23 @@ keywords:
 authors:
   - family-names: Figueiro Braga
     given-names: Joyce
-    affiliation: "School of Applied Mathematics, Fundacao Getulio Vargas, Rio de Janeiro, Brazil"
+    affiliation:
+      - "School of Applied Mathematics, Fundacao Getulio Vargas (EMAp-FGV), Rio de Janeiro, Brazil"
+      - "Kwar-AI Tecnologia em Saude Publica Ltda., Rio de Janeiro, Brazil"
     email: joyce.braga@fgv.br
   - family-names: Codeco Coelho
     given-names: Flavio
-    affiliation: "School of Applied Mathematics, Fundacao Getulio Vargas, Rio de Janeiro, Brazil"
+    affiliation:
+      - "School of Applied Mathematics, Fundacao Getulio Vargas (EMAp-FGV), Rio de Janeiro, Brazil"
+      - "Kwar-AI Tecnologia em Saude Publica Ltda., Rio de Janeiro, Brazil"
     email: flavio.codeco.coelho@fgv.br
+  # Beatriz Laiate's affiliation follows the manuscript: affiliation 3,
+  # "Institute of Mathematics, Statistics and Scientific Computing, University of
+  # Campinas (UNICAMP), Campinas, Brazil". The repository previously recorded
+  # UNIFESP / Sao Jose dos Campos; the manuscript is the reference and the
+  # correction is recorded in FINAL_AUDIT.md. Confirmation by the author is
+  # still pending (open item O1).
   - family-names: Laiate
     given-names: Beatriz
-    affiliation: "Institute of Science and Technology, Federal University of Sao Paulo, Sao Jose dos Campos, Brazil"
+    affiliation: "Institute of Mathematics, Statistics and Scientific Computing, University of Campinas (UNICAMP), Campinas, Brazil"
     email: beatrizlaiate@gmail.com

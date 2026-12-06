@@ -142,13 +142,30 @@ See consistency audit §A18 and `EXAMPLE_INVENTORY.csv` EX-04.
 
 ---
 
-## 7. Compliance statement
+## 7. Data-protection status: what is stated, and what is not
 
-The material is compatible with the Brazilian General Data Protection Law
-(Lei 13.709/2018) because it contains no personal data as defined in Article 5, I: no
-data relating to an identified or identifiable natural person is published. Aggregation
-and pseudonymisation happened at the extraction boundary, before anything left the
-production environment.
+**What was done** is described above and is a property of the extraction, verifiable in
+this repository: the pipeline aggregated the session log before anything left the
+production environment, account and session identifiers were discarded, workspace groups
+were replaced by codes assigned in random order under a fixed seed, and exact account
+counts are suppressed for groups with fewer than six accounts.
+
+**What was formally decided is not recorded here, and this document does not assert it.**
+
+- No ethics approval is claimed. No ethics waiver is claimed. Neither is documented in
+  the archive, so neither is stated.
+- No determination of compliance with the Brazilian General Data Protection Law
+  (Lei 13.709/2018) is claimed. Whether any part of this material constitutes personal
+  data, and which legal basis applies if it does, is a determination of the institutions
+  responsible for the deployment and for this publication. It is not a conclusion drawn
+  in this repository.
+- The minimisation described above is a design property of the extraction. It is not a
+  legal opinion about the sufficiency of that minimisation.
+
+**Correction.** An earlier revision of this file stated that the material "is compatible
+with the LGPD because it contains no personal data as defined in Article 5, I". That
+sentence asserted a legal conclusion the repository cannot support, and it has been
+removed. The change is recorded as finding F15 in `FINAL_AUDIT.md`.
 
 ---
 
@@ -156,10 +173,11 @@ production environment.
 
 | # | Check | Status |
 | --- | --- | --- |
-| 1 | No account name, e-mail, session id or IP in any published file | verified |
-| 2 | Workspace groups appear only as `G01`–`G12` | verified |
-| 3 | Administrative usage reports not included, only dated aggregates | verified |
-| 4 | Every verbatim quote in the manuscript checked against §3 | author check |
-| 5 | No out-of-scope request quoted in any form | author check |
+| 1 | No account name, e-mail, session id or IP in any published file | verified by automated scan — `FINAL_AUDIT.md` §4 |
+| 2 | Workspace groups appear only as `G01`–`G12` | verified by automated scan — `FINAL_AUDIT.md` §4 |
+| 3 | Administrative usage reports not included, only dated aggregates | verified by automated scan — `FINAL_AUDIT.md` §4 |
+| 4 | Every verbatim quote in the manuscript checked against §3 | author check (open) |
+| 5 | No out-of-scope request quoted in any form | author check (open) |
 | 6 | Internal `RES` share disclosed where `RES` is discussed | done |
-| 7 | Credential redaction in the case-study transcript intact | verified |
+| 7 | Credential redaction in the case-study transcript intact | verified by automated scan — `FINAL_AUDIT.md` §4 |
+| 8 | No ethics approval, waiver or legal determination asserted anywhere | verified by automated scan — `FINAL_AUDIT.md` §4 |

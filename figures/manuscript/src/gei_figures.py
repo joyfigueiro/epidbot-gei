@@ -111,6 +111,9 @@ class Figure:
                 "pdf.fonttype": 42,          # TrueType, editable in PDF
                 "ps.fonttype": 42,
                 "axes.linewidth": 0.6,
+                # Fixed salt for the identifiers matplotlib generates in SVG, so that
+                # re-running the script does not produce a different SVG each time.
+                "svg.hashsalt": "epidbot-gei",
             }
         )
         self.fig = plt.figure(figsize=(self.W * MM, self.H * MM))
@@ -253,11 +256,23 @@ class Figure:
 
     # ---------------- output ----------------
     def save(self, outdir: str, stem: str) -> dict:
+        """Write the PDF, SVG and 600 dpi PNG of this figure and return their paths.
+
+        No timestamp is written into the vector outputs, so the only remaining source
+        of byte-level difference between two runs is the font actually used -- see the
+        font stack in the module docstring and the note in README.md.
+        """
         os.makedirs(outdir, exist_ok=True)
         paths = {}
+        metadata = {
+            "pdf": {"CreationDate": None, "ModDate": None},
+            "svg": {"Date": None},
+            "png": None,
+        }
         for ext, dpi in (("pdf", None), ("svg", None), ("png", 600)):
             p = os.path.join(outdir, f"{stem}.{ext}")
-            self.fig.savefig(p, dpi=dpi, facecolor="white", transparent=False)
+            self.fig.savefig(p, dpi=dpi, facecolor="white", transparent=False,
+                             metadata=metadata[ext])
             paths[ext] = p
         return paths
 

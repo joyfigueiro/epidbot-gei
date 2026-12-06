@@ -33,7 +33,7 @@ asymmetry rather than hide it:
 | Real demand spans all five areas | strong (141 coded requests, cell-verified) |
 | Composition is common but shallow | strong (mean 1.61, 41.8 % multi, co-occurrence structure) |
 | Demand profile differs by user context | strong (raw-count level, independent of coding) |
-| A full investigation can be traced end to end | **one case**, fully archived |
+| A full investigation can be traced end to end | **no** — one case is *partially reconstructed*: recovered artifacts plus a verification pass by the authors; the plan, the tool-call sequence and the original numerical output were not recovered |
 | Sessions completed successfully | **not measured** |
 
 That last row is not a weakness to bury. It is what makes the rest credible.
@@ -138,12 +138,18 @@ attach the funnel table.
 *Purpose:* two archived cases of different evidence level, plus a documented
 distribution of demand.
 
-1. Open with the asymmetry as a design choice: one investigation is traced in full here
-   (E1), one is archived and reproducible elsewhere (E2), the rest is request evidence
-   (E3).
-2. The Ipiranga case (EX-01): request → plan → tools → data → code → figure →
-   verification, including the correction that the verification pass forced
-   (30/50 → 30/52 weeks). This is where the architecture's claims become checkable.
+1. Open with the asymmetry as a design choice: one investigation is partially
+   reconstructed here (E1) — recovered artifacts, not a recovered execution — one is
+   archived and re-runnable elsewhere (E2), the rest is request evidence (E3). Say
+   explicitly that no chain is complete anywhere, and that the manuscript's claim is
+   about partial reconstruction plus re-execution of a preserved procedure.
+2. The Ipiranga case (EX-01): request → partial transcript → data → derived series →
+   code → figure → verification. Recovered artifacts do **not** include the task plan,
+   its revisions, the full chronological tool-call sequence or the original numerical
+   output; state that in the same paragraph, not in a footnote. Include the correction
+   the verification pass forced (30/50 → 30/52 weeks), and state that the pass was
+   conducted by the authors at their own request, so it is not independent validation.
+   Do not present the case as demonstrating a specific adaptive decision.
 3. The Joinville case (EX-15, external repository): 434 deaths, 70.5 % before age 70,
    5,431 YPLL-70; breast ASR 17.29 against 13.80 nationally, RR 1.25 (1.13–1.39), SMR
    1.26; cervical RR 0.90 (0.73–1.11), **not** significant. Cite the external files by
@@ -360,7 +366,9 @@ If the journal caps tables, `t5_1`, `t5_6` and `t5_11` are the three that must s
 > invocations by functional category, and the artifacts produced by each session.
 > Because the prompt corpus records what was requested and not what was executed,
 > capability composition is reported as requested composition; executed composition is
-> evidenced only by the single investigation traced end to end. Finally, workspace
+> not evidenced by any archived record, and the single partially reconstructed
+> investigation supports a claim about a preserved procedure, not about executed
+> composition across the platform. Finally, workspace
 > groups are labels rather than partitions, so group-level activity is always reported
 > as absolute activity and never as a share of the platform.
 
@@ -392,9 +400,10 @@ manuscript in which keeping it is worth the risk.
 are internally consistent.
 
 **D6 — Title of 4.4.** "GEI in Real-World Settings" vs "Illustrative Uses". Given that
-only one chain is complete, *Illustrative Uses* is more defensible; *Real-World
-Settings* invites the question "how many?". *Recommendation:* keep "Real-World" only if
-the subsection opens with the E1/E3 distinction in the first paragraph.
+no chain is complete — one case is partially reconstructed and one is re-runnable
+elsewhere — *Illustrative Uses* is more defensible; *Real-World Settings* invites the
+question "how many?". *Recommendation:* keep "Real-World" only if the subsection opens
+with the E1/E2/E3 distinction in the first paragraph.
 
 **D7 — Where the Ipiranga and Joinville cases belong.** It is currently referenced by Sections 3.3
 and 3.4. *Recommendation:* keep it there and *also* open §4.4 with a short pointer, so

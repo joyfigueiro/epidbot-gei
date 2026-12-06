@@ -499,7 +499,19 @@ def verify(derived: Dict[str, pd.DataFrame],
     checks: List[Tuple[str, str, str]] = []
 
     def record(name: str, ok: bool, detail: str) -> None:
+        """Record a check that recomputes a number and can therefore pass or fail."""
         checks.append((name, "pass" if ok else "FAIL", detail))
+
+    def record_availability(name: str, detail: str) -> None:
+        """Record evidence that does not exist in the archive.
+
+        ``NOT AVAILABLE`` is not a failed test. It states that the quantity cannot be
+        computed here, so no claim may rest on it. An earlier revision reported these
+        three as ``FAIL`` and then explained in prose that they failed "by design",
+        which conflated two different things: a disagreement between a recomputation
+        and a stored number, and the absence of the evidence itself.
+        """
+        checks.append((name, "NOT AVAILABLE", detail))
 
     eligible = derived["capability_prevalence"]
     archived = aggregates["cap_gei"].set_index("capability")
@@ -564,14 +576,18 @@ def verify(derived: Dict[str, pd.DataFrame],
            f"sum of groups {group_sum} > total {totals}; "
            "group shares must not be interpreted as a partition of activity")
 
-    record("tool-call extract present", False,
-           "no tool-call table exists in the repository; "
-           "the '10,863 tool calls across 36 categories' figure is unsupported")
-    record("time series of activity present", False,
-           "only four cumulative snapshots and a weekday rhythm exist; "
-           "no monthly or weekly activity series is archived")
-    record("geographic or institutional distribution present", False,
-           "withheld by design: group labels are pseudonymised and no geography is stored")
+    record_availability(
+        "tool-call extract",
+        "no tool-call table exists in the repository, so the '10,863 tool calls "
+        "across 36 categories' figure cannot be checked or quoted")
+    record_availability(
+        "time series of activity",
+        "only four cumulative snapshots and a weekday rhythm exist; no monthly or "
+        "weekly activity series is archived")
+    record_availability(
+        "geographic or institutional distribution",
+        "withheld by design, because group labels are pseudonymised and no geography "
+        "is stored")
     return checks
 
 
@@ -591,14 +607,22 @@ def verification_report(checks: List[Tuple[str, str, str]], frame: pd.DataFrame)
     for name, status, detail in checks:
         lines.append(f"| {name} | {status} | {detail} |")
     failures = [check for check in checks if check[1] == "FAIL"]
+    unavailable = [check for check in checks if check[1] == "NOT AVAILABLE"]
+    passed = [check for check in checks if check[1] == "pass"]
     lines += [
         "",
-        f"**{len(checks) - len(failures)} checks passed, {len(failures)} require attention.**",
+        f"**{len(passed)} archival check(s) passed; {len(failures)} failed; "
+        f"{len(unavailable)} reported NOT AVAILABLE.**",
         "",
-        "A `FAIL` on an archival check means the recomputation disagrees with a stored",
-        "aggregate and must be resolved before the number is quoted. A `FAIL` on an",
-        "availability check means the evidence does not exist in the repository; the",
-        "corresponding claim cannot be made in the manuscript as written.",
+        "The three statuses mean different things and are not interchangeable.",
+        "",
+        "* `pass` — the recomputation agrees with the stored aggregate.",
+        "* `FAIL` — the recomputation disagrees with a stored aggregate. The number must",
+        "  not be quoted until the disagreement is resolved.",
+        "* `NOT AVAILABLE` — the evidence itself does not exist in this repository, so the",
+        "  quantity cannot be computed here and no claim may rest on it. This is a",
+        "  statement about the archive, not a test that went wrong: nothing that could be",
+        "  checked was left unchecked.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -847,7 +871,7 @@ def main() -> None:
     print(f"wrote {len(derived)} derived tables and 12 LaTeX tables to {out_dir}")
     for name, status, detail in checks:
         print(f"  [{status:4s}] {name}: {detail}")
-    if any(status == "FAIL" for _, status, _ in checks[:8]):
+    if any(status == "FAIL" for _, status, _ in checks):
         raise SystemExit("archival recomputation failed; see VERIFICATION_REPORT.md")
 
 

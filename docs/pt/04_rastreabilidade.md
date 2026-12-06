@@ -12,7 +12,20 @@ reprodutibilidade.
 | Registro de proveniência | Conjuntos de dados usados com versão e data de extração, operações em ordem, parâmetros, avisos | Torna cada número atribuível |
 | Artefatos | Figuras, tabelas e relatórios com hora de criação e hash de conteúdo | Permite ao leitor conferir que o arquivo que tem é o arquivo que foi produzido |
 
-## O que torna uma execução reprodutível
+## O que o caso arquivado realmente contém
+
+A tabela acima descreve o que a plataforma registra. Ela não descreve o que sobreviveu na
+única investigação arquivada neste repositório, e a diferença é justamente o ponto.
+
+No estudo de caso de Ipiranga, os artefatos recuperados cobrem o pedido, uma transcrição
+parcial, os dados recuperados, as séries derivadas, o código gerador e a figura. O plano de
+tarefas original, suas eventuais revisões, a sequência cronológica completa de chamadas de
+ferramenta e a saída numérica original da execução **não** foram recuperados. O arquivo é,
+portanto, suficiente para reexecutar um procedimento preservado e insuficiente para
+reconstruir um caminho de execução. A Seção 3.4 do manuscrito enuncia a distinção; a Seção 6
+(Limitações) a carrega como limitação da evidência, não da arquitetura.
+
+## O que torna uma execução reproduzível
 
 O não determinismo é inevitável quando um modelo de linguagem escolhe o caminho. O que se
 torna reprodutível é o caminho analítico, não a redação. A sequência ordenada de operações,

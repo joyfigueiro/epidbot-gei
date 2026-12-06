@@ -4,13 +4,15 @@
 actually used?
 
 **Short answer.** Two real-world cases anchor the subsection. One investigation is
-traced end to end inside this repository, with data, code, figure and a verification
-pass that caught an error in the original narrative; a second — the Missing Years
-analysis of breast and cervical cancer mortality in Joinville — is archived and fully
-reproducible in its own repository, at evidence level E2. Around them, a coded
-inventory of fifteen request archetypes shows how the five areas appear across
-contexts. The section is honest about the asymmetry: exactly one chain is complete
-inside this repository, one is complete elsewhere, and the rest is demand evidence.
+**partially reconstructed** inside this repository: recovered artifacts span the
+request, a partial transcript, the retrieved data, the derived series, the generating
+code and the figure, followed by a verification pass that caught an error in the
+original narrative. A second — the Missing Years analysis of breast and cervical cancer
+mortality in Joinville — is archived and reproducible in its own repository, at evidence
+level E2. Around them, a coded inventory of fifteen examples shows how the five areas
+appear across contexts. The section is honest about the asymmetry: **no chain is
+complete anywhere** — what exists is one partial reconstruction here, one artifact chain
+that can be re-run elsewhere, and demand evidence for the rest.
 
 This is deliberately **not** a collection of constructed disease case studies. Every
 example below came from the operational record.
@@ -19,39 +21,52 @@ example below came from the operational record.
 
 | File | Content |
 | --- | --- |
-| `EXAMPLE_INVENTORY.csv` | fourteen archetypes with provenance and evidence level |
+| `EXAMPLE_INVENTORY.csv` | fifteen examples with provenance and evidence level |
 | `derived/failure_modes.csv` | seven friction categories |
 | `derived/discovery_questions.csv` | the discovery-request cluster, with text |
-| `../../case_studies/01_ipiranga_dengue_rt/` | the traced exemplar |
+| `../../case_studies/01_ipiranga_dengue_rt/` | the reconstructed case |
 | [`missing-years-joinville`](https://github.com/joyfigueiro/missing-years-joinville) (external) | the second real-world case: data, scripts, results, verification logs |
 | Figure `fig5_6` | friction observed in the record |
 | Table `t5_10` | friction categories |
 
-## The traced exemplar (EX-01)
+## The reconstructed case (EX-01)
 
 Ipiranga (PR, IBGE 4110508) dengue $R_t$ for 2025 is the only investigation in this
-repository with the full chain archived: request, plan, tool calls, retrieved data,
-derived series, generating code, figure, and an independent verification pass. It is
-also the only place where a claim about *execution* can be checked.
+repository with a chain of recovered artifacts spanning the request, a partial
+transcript, the retrieved data, the derived series, the generating code and the figure.
+It is the only place where anything about *execution* can be inspected at all.
 
-Its verification pass is itself part of the argument. Revision 2 re-executed the
-archived estimator on the archived data and found one narrative figure wrong
-("30/50 weeks" became **30/52**), resolved six flagged inconsistencies, and left the
-original artifacts byte-identical, with the corrections living in a separate
-`verification/` tree. That is the behaviour the manuscript claims for the
-architecture, demonstrated on a real case rather than asserted.
+**What it is not.** It is not a complete execution record. The original task plan, its
+possible revisions, the complete chronological sequence of tool calls and the original
+numerical execution output were not recovered. The archiving recovered what the platform
+retained, not what the platform did. The recovered sequence is therefore a
+**reconstruction of artifacts, not of execution paths**, and the reason for the second
+data retrieval observed in the timestamps cannot be established from the artifacts.
 
-Use it for: traceability, adaptive repair, and what a completed GEI investigation
-looks like. Do not generalise from it: $n = 1$.
+**The verification pass.** Revision 2 re-executed the archived estimator on the archived
+data, found one narrative figure wrong ("30/50 weeks" became **30/52**), resolved six
+flagged inconsistencies, and left the original artifacts byte-identical, with the
+corrections living in a separate `verification/` tree. That pass was conducted **by the
+authors, at the authors' request** — it is not independent validation, and the manuscript
+says so. Its value is that a mistake was found and corrected in public, not that an
+outside party reproduced the work.
+
+Use it for: what traceability and re-execution of a *preserved procedure* can and cannot
+deliver. Do not use it as a demonstration that one specific adaptive decision was made
+during the original session, and do not generalise from it: $n = 1$.
 
 ## The second case (EX-15) — Missing Years / Joinville, external repository
 
 The Missing Years investigation — premature mortality from breast (C50) and cervical
 (C53) cancer among women in Joinville (SC), 2020–2024 — is a real-world use of the
-platform in a municipal health setting, and it is archived with its full artifact chain
-in a separate repository:
+platform that reached a municipal funding proposal, and it is archived with its artifact
+chain in a separate repository. The geography is documented; the institutional
+affiliation of the professional who requested the analyses is **not** documented here,
+and is therefore not asserted:
 
-**https://github.com/joyfigueiro/missing-years-joinville**
+**https://github.com/joyfigueiro/missing-years-joinville**, at commit `fca6c929` — the state
+this manuscript cites. `EVIDENCE_COMMIT.md` in that repository maps every quoted claim to its
+file and records everything added since.
 
 | Claim | File |
 | --- | --- |
@@ -79,12 +94,15 @@ reproducibility*, never for *execution paths*. See
 3. Race-specific rates are not computed anywhere in that repository, because no
    denominators were retrieved. The race comparison is descriptive only.
 
-**What it adds to the argument.** The Ipiranga case shows an investigation traced end to
-end; Joinville shows that the outputs of such an investigation reach a real decision
-context — a municipal health secretariat preparing a funding proposal — and that the
-analysis was revised under review (five interpretive corrections in November 2026, with
-no number in the proposal changed). That is the closest this evidence comes to
-institutional use, and it remains a claim about artifacts, not about impact.
+**What it adds to the argument.** The Ipiranga case shows how far a partial
+reconstruction of an investigation can be pushed; Joinville shows that outputs of such
+an investigation were prepared for a funding proposal on women's health in Joinville, and
+that the analysis was revised under review (five interpretive corrections in November
+2026). The proposal and the professional context are documented in the external
+repository; the institutional affiliation of the requesting professional is **not**
+recorded here, and this repository does not attribute the analysis to a named health
+secretariat. That is the closest this evidence comes to institutional use, and it
+remains a claim about artifacts, not about impact.
 
 ## The distribution (EX-02 to EX-14, plus EX-15 in the external repository)
 
@@ -137,9 +155,10 @@ and it is measurable.
 
 - Real demand spans discovery, analysis, modelling, reporting and writing, with a
   context-specific signature for each.
-- One investigation is traced end to end inside this repository, including a
-  verification pass that found and corrected an error, and a second is archived and
-  reproducible in an external repository at evidence level E2.
+- One investigation is partially reconstructed inside this repository — recovered
+  artifacts plus a verification pass, conducted by the authors, that found and corrected
+  an error — and a second is archived and re-runnable in an external repository at
+  evidence level E2. Neither is a complete execution record.
 - Friction is documented and its leading category is provenance distrust, not speed.
 
 ## What may not be claimed
@@ -148,6 +167,9 @@ and it is measurable.
 - That the platform changed a decision, a report or an outbreak response anywhere.
 - That the fifteen archetypes are a complete taxonomy: they are a curated selection
   from a corpus whose sampling rule is undocumented.
-- That the Joinville analysis demonstrates institutional impact. Its artifacts are
-  archived and its numbers reproduce; what any institution did with them is not
-  recorded.
+- That the Joinville analysis demonstrates institutional impact, or that it was
+  performed by, for or on behalf of a named institution. Its artifacts are archived and
+  its numbers reproduce; what any institution did with them is not recorded.
+- That the Ipiranga reconstruction validates the system. It documents a preserved
+  procedure; it is not independent validation and it does not prove that a particular
+  adaptive decision was taken.

@@ -16,13 +16,18 @@ Coded prompt corpus: 186 rows, 141 eligible under the documented rule.
 | S-only stratum is not an objective code | pass | 36 S-only prompts = 28 objective META + 8 objective RES (not 36 META) |
 | weekday counts are additive | pass | 6967 = 6967 |
 | group rows are NOT additive (expected) | pass | sum of groups 10937 > total 6967; group shares must not be interpreted as a partition of activity |
-| tool-call extract present | FAIL | no tool-call table exists in the repository; the '10,863 tool calls across 36 categories' figure is unsupported |
-| time series of activity present | FAIL | only four cumulative snapshots and a weekday rhythm exist; no monthly or weekly activity series is archived |
-| geographic or institutional distribution present | FAIL | withheld by design: group labels are pseudonymised and no geography is stored |
+| tool-call extract | NOT AVAILABLE | no tool-call table exists in the repository, so the '10,863 tool calls across 36 categories' figure cannot be checked or quoted |
+| time series of activity | NOT AVAILABLE | only four cumulative snapshots and a weekday rhythm exist; no monthly or weekly activity series is archived |
+| geographic or institutional distribution | NOT AVAILABLE | withheld by design, because group labels are pseudonymised and no geography is stored |
 
-**10 checks passed, 3 require attention.**
+**10 archival check(s) passed; 0 failed; 3 reported NOT AVAILABLE.**
 
-A `FAIL` on an archival check means the recomputation disagrees with a stored
-aggregate and must be resolved before the number is quoted. A `FAIL` on an
-availability check means the evidence does not exist in the repository; the
-corresponding claim cannot be made in the manuscript as written.
+The three statuses mean different things and are not interchangeable.
+
+* `pass` — the recomputation agrees with the stored aggregate.
+* `FAIL` — the recomputation disagrees with a stored aggregate. The number must
+  not be quoted until the disagreement is resolved.
+* `NOT AVAILABLE` — the evidence itself does not exist in this repository, so the
+  quantity cannot be computed here and no claim may rest on it. This is a
+  statement about the archive, not a test that went wrong: nothing that could be
+  checked was left unchecked.

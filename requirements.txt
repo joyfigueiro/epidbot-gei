@@ -1,0 +1,30 @@
+# Consolidated dependency set for every script in this repository.
+#
+# One file, one install step:
+#     python -m venv .venv && source .venv/bin/activate
+#     pip install -r requirements.txt
+#
+# These are lower bounds: they say what the scripts need, not what they were
+# last run with. Two per-script files remain because they answer a different
+# question and must not be merged into this one:
+#
+#   case_studies/01_ipiranga_dengue_rt/reproducibility/requirements.txt
+#       exact pins of the environment that executed the verification pass on
+#       2026-11-25. Pinned, because re-running a verification against a
+#       different library version is not the same verification.
+#   figures/manuscript/src/requirements.txt
+#       the artwork generator needs matplotlib and numpy only; installing the
+#       full set to draw two figures is unnecessary, but harmless.
+#
+# pyarrow is required, not optional: pandas.read_parquet fails without a
+# Parquet engine, and every dataset in case_studies/ is Parquet.
+
+pandas>=2.0
+numpy>=1.22
+scipy>=1.10
+matplotlib>=3.6
+pyarrow>=14.0
+
+# Not needed by any script here, but needed to re-render the Graphviz diagram in
+# docs/figures/ if you want to rebuild that legacy figure:
+#   graphviz (system package providing `dot`)

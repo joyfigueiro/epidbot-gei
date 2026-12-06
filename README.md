@@ -5,8 +5,10 @@ This repository holds the supplementary material for the manuscript
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> Second version of the preprint, deposited on medRxiv; typeset with the LaTeX
-> `article` class. The medRxiv DOI is added here once it is assigned.
+> Second version of the preprint — **in preparation**, not yet posted. This
+> repository is its scientific supplementary material. No medRxiv DOI, version
+> tag or release date is recorded here; the DOI is added once the preprint is
+> actually posted, and nothing is asserted about it before that.
 
 Portuguese version: [README.pt-BR.md](README.pt-BR.md). The methodological documents
 under `docs/en/` and `docs/pt/` exist in both languages, with the same content and the
@@ -49,10 +51,17 @@ reason, and the `subsection` column carries the current number.
 | Provenance, traceability and reproducibility | `docs/en/04_traceability.md` | Section 3.4 |
 | Data families reachable by the system | `docs/en/05_data_sources.md` | Section 3.1 |
 | Ethics, data protection and known limitations | `docs/en/06_ethics_and_limitations.md` | Sections 3.4 and 6 (Limitations) |
-| Figure 1 — conceptual framework of GEI, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figure 1 |
-| Figure 2 — EpidBot architecture, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figure 2 |
-| Generator of Figures 1 and 2, and the layout report it produces | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figures 1 and 2 |
-| Architecture figure rendered with Graphviz (legacy, superseded by Figure 2, kept for history) | `docs/figures/fig_architecture.png` | Figure 4 |
+| Figure 1 — conceptual framework of GEI | `figures/GEI_framework_white.png` (as it appears in the preprint) | Figure 1 |
+| Figure 2 — EpidBot architecture | `figures/EpidBot_architecture_white.png` (as it appears in the preprint) | Figure 2 |
+| Figure 3 — analytical task plan | `figures/epidbot_task_plan.png` (screen capture of a real investigation) | Figure 3 |
+| Figure 4 — analytical objectives | `section_05_deployment_and_use/figures/fig5_4_analytical_objectives.*` | Figure 4 |
+| Figure 5 — capability prevalence and composition depth | `section_05_deployment_and_use/figures/fig5_1_capability_composition.*` | Figure 5 |
+| Figure 6 — capability co-occurrence | `section_05_deployment_and_use/figures/fig5_2_capability_cooccurrence.*` | Figure 6 |
+| Figure 7 — capabilities by user context | `section_05_deployment_and_use/figures/fig5_3_capability_by_context.*` | Figure 7 |
+| Figure 8 — interdisciplinary complementarity | `figures/GEI_interdisciplinary_complementarity.png` (as it appears in the preprint) | Figure 8 |
+| Reproducible variants of Figures 1 and 2, their generator and the layout report | `figures/manuscript/figure1_*`, `figure2_*`, `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | alternative to Figures 1 and 2 |
+| Compact redrawn variants of Figures 1 and 2 — **proposals, pending author approval**. Figure 8 is not drawn: see `FINAL_AUDIT.md` O4 | `figures/manuscript/compact/*_compact.*`, generator `figures/manuscript/src/make_compact_figures.py` | alternative to Figures 1 and 2 |
+| Architecture diagram rendered with Graphviz — an earlier rendering, superseded by Figure 2 and **not used in the manuscript**; kept as alternative material | `docs/figures/fig_architecture.png` | not a manuscript figure |
 | Aggregate usage evidence | `data/*.csv` | Section 4 |
 | Coded prompt corpus, capability marginals and audit figures | `data/audit/`, `figures/audit/` | Sections 3.4 and 4 |
 | Code that rebuilds every table from the raw aggregates | `analysis/` | Section 4 |
@@ -62,6 +71,8 @@ reason, and the `subsection` column carries the current number.
 | Section 4 figures (PNG 300 dpi + vector PDF) and LaTeX tables | `section_05_deployment_and_use/figures/`, `tables/` | Section 4 |
 | Scripts that rebuild every Section 4 table and figure | `section_05_deployment_and_use/scripts/` | Section 4 |
 | Section 4 writing guide and claim-to-evidence map | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Section 4 |
+| Material inventory: every figure, table and derived file, and whether the manuscript uses it | `SECTION_5_MATERIAL_INVENTORY.csv` | Section 4 |
+| Second real-world case (breast and cervical cancer mortality, Joinville) | [joyfigueiro/missing-years-joinville](https://github.com/joyfigueiro/missing-years-joinville) | Section 4.4 |
 
 **Figure pipeline.** Figures 1 and 2 are built from a single script, at 183 mm
 (double column), and ship as vector PDF, editable SVG and 600 dpi PNG — nothing else.
@@ -72,6 +83,26 @@ functional areas must not read as a pipeline, the orchestrator must not read as 
 layer above the others, consolidated knowledge must not read as a guaranteed output —
 are encoded in the geometry and documented in
 [`figures/manuscript/README.md`](figures/manuscript/README.md).
+
+**Three classes of figure, recorded rather than implied.** The manuscript figures are
+not all of the same kind, and the difference matters when a reader tries to verify one:
+
+| Class | Figures | What it is | Can it be regenerated? |
+| --- | --- | --- | --- |
+| Original artwork | 1, 2, 8 | The artwork as it appears in the preprint, supplied by the authors | No — it is the source, not an output. A reproducible variant of 1 and 2 exists in `figures/manuscript/`, and it is labelled as a variant |
+| Screen capture | 3 | A capture of the task plan shown by the interface during a real investigation | No — it is a record of a session, not a drawing. It is never redrawn |
+| Reproducible quantitative output | 4, 5, 6, 7 | Drawn by `section_05_deployment_and_use/scripts/make_section5_figures.py` from the verified derived tables | Yes, and every number in them is read from a CSV, never typed |
+
+`figures/manuscript/MANIFEST.csv` lists all eight with their class, their generator (or
+`none` when there is none) and whether the manuscript uses them.
+
+**Compact variants.** `figures/manuscript/compact/` holds redrawn versions of Figures 1
+and 2 with fewer labels and larger type, generated by
+`figures/manuscript/src/make_compact_figures.py`. They carry the suffix `_compact`, are
+**proposals pending author approval**, and are not referenced by the manuscript. A
+compact version of Figure 8 is **not** included: its caption is not available in the
+repository and the only asset is a flattened PNG, so redrawing it would mean inventing
+its content. That is open item O4 in [`FINAL_AUDIT.md`](FINAL_AUDIT.md).
 
 ## 2. What is not in here
 
@@ -107,7 +138,7 @@ section_05_deployment_and_use/
 ├── 02_patterns_of_platform_use/      how it was used, how concentrated
 ├── 03_epidemiological_requests/      what users were trying to do (+ CODING_GUIDE.md)
 ├── 04_gei_capability_composition/    how the five GEI areas were combined
-├── 05_real_world_settings/           one traced investigation + 14 archetypes
+├── 05_real_world_settings/           one traced investigation + 15 inventoried examples
 ├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md,
 │                                     VERIFICATION_REPORT.md, PROVENANCE_REGISTER.md,
 │                                     DISCLOSURE.md
@@ -158,7 +189,9 @@ investigation in `case_studies/01_ipiranga_dengue_rt/` (evidence level E1). The 
 the Missing Years analysis of premature mortality from breast and cervical cancer among
 women in Joinville (SC), 2020–2024, which lives in its own repository:
 
-**https://github.com/joyfigueiro/missing-years-joinville**
+**https://github.com/joyfigueiro/missing-years-joinville** — at commit `fca6c929`, which is
+the state this manuscript cites; the file-to-claim map for that commit is
+`EVIDENCE_COMMIT.md` in that repository.
 
 | Claim cited in the manuscript | File in that repository |
 | --- | --- |
@@ -227,20 +260,34 @@ every group, since they aggregate distinct accounts and do not describe a person
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r analysis/requirements.txt
-python analysis/build_usage_tables.py --input data --output supplementary
+pip install -r requirements.txt          # the whole dependency set, one step
 
 # Check the documentation itself: section numbers, relative links, repository paths
 python analysis/check_references.py --repo-root .
+
+# Supplementary tables S1 to S3, and their invariants
+python analysis/build_usage_tables.py --input data --output supplementary
 
 # Section 4: rebuild every table, then every figure, from the coded corpus
 python section_05_deployment_and_use/scripts/reproduce_section5.py
 python section_05_deployment_and_use/scripts/make_section5_figures.py
 
-# Figures 1 and 2: rebuild the manuscript artwork (PDF, SVG, PNG) and its checks
-pip install -r figures/manuscript/src/requirements.txt
+# Reproducible variants of Figures 1 and 2 (PDF, SVG, PNG 600 dpi) and their checks
 python figures/manuscript/src/gei_figures.py figures/manuscript
+
+# Compact proposals for Figures 1, 2 and 8 — proposals, not manuscript figures
+python figures/manuscript/src/make_compact_figures.py figures/manuscript/compact
+
+# Complementary Ipiranga Rt figure, house style, read from the archived CSV
+python case_studies/01_ipiranga_dengue_rt/figures/make_rt_complementary.py
 ```
+
+`requirements.txt` at the root is the consolidated set; the two per-script files stay
+because they answer a different question — the case-study file pins the exact versions of
+the environment that executed the verification pass, and a verification re-run against a
+different library version is not the same verification. Checked in a clean environment on
+2026-12-07: the versions used and what each script reproduced are recorded in
+[`FINAL_AUDIT.md`](FINAL_AUDIT.md) §5.
 
 `check_references.py` is the guard against the failure this revision was about: it
 fails if a document still points at the numbering used before Related Work was merged
@@ -256,9 +303,13 @@ data is in `supplementary/EXPECTED_OUTPUT.md`.
 `reproduce_section5.py` does the same for Section 4: it recomputes the prompt-level
 statistics from `data/audit/EXPORT_prompts_anonymised.csv`, compares each result with
 the archived marginal, writes 18 derived tables and 12 LaTeX tables, and exits non-zero
-if anything disagrees. Ten checks pass; three availability checks fail by design,
-because no tool-call extract, no activity time series and no geography exist. `make_section5_figures.py` then redraws the figures from those
-tables, so no number in a figure is typed by hand.
+if an archival check disagrees. The report separates two kinds of check: ten archival
+checks recompute a stored number and all pass, and three availability checks report
+**NOT AVAILABLE** because the evidence does not exist in this repository — there is no
+tool-call extract, no activity time series and no geography. `NOT AVAILABLE` is a
+statement about the archive, not a test that failed: no computation is left unverified:
+the three checks are non-computable. `make_section5_figures.py` then redraws the figures
+from those tables, so no number in a figure is typed by hand.
 
 ## 6. Ethics and data protection
 
@@ -283,14 +334,30 @@ manuscript — is in
 
 ## 7. License
 
-Text, figures and data tables: Creative Commons Attribution 4.0 International
-(CC BY 4.0), see `LICENSE`.
-Code in `analysis/`: MIT, see `LICENSE-CODE`.
+Two licences apply, and the split is by file type, not by directory:
+
+| Material | Paths | Licence | File |
+| --- | --- | --- | --- |
+| Documentation, aggregate data tables, figures | every `.md`, `.csv`, `.tex`, `.png`, `.pdf`, `.svg` and `.json` file in the repository | CC BY 4.0 | `LICENSE` |
+| Python code | every `.py` file — `analysis/`, `figures/manuscript/src/`, `section_05_deployment_and_use/scripts/`, `case_studies/**/reproducibility/`, `case_studies/**/verification/code/`, `case_studies/**/figures/` | MIT | `LICENSE-CODE` |
+
+CC BY 4.0 requires attribution and requires that modifications be indicated, so a
+redrawn figure or an edited table must say that it was changed. MIT requires that the
+copyright notice and the permission notice be preserved in copies and substantial
+portions of the code. Neither
+licence covers third-party data redistributed in `case_studies/`: the two InfoDengue
+Parquet files that came through the Mosqlimate API are **not** covered by either licence
+here, and their redistribution terms are unresolved — see
+[`case_studies/01_ipiranga_dengue_rt/NOTICE.md`](case_studies/01_ipiranga_dengue_rt/NOTICE.md).
+
+No version tag, release date or DOI is assigned to this repository, and no Zenodo
+release has been published.
 
 ## 8. How to cite
 
 See `CITATION.cff`. If you use the aggregate data, please cite both the manuscript
-and this repository, with its version tag.
+and this repository at the commit hash you used: no version tag and no DOI are assigned
+yet.
 
 ## 9. Contact
 

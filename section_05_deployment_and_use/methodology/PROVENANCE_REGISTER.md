@@ -160,8 +160,9 @@ reported in separate sentences and never as a conversion funnel
 No table of tool invocations exists, at any granularity. This is why the manuscript
 cannot claim executed composition, and why the earlier draft's "10,863 tool calls
 across 36 functional categories" had no source (consistency audit §A1). The one
-investigation traced end to end (see `../../case_studies/01_ipiranga_dengue_rt/`)
-documents the absence explicitly: its `documentation/interaction_transcript.md` states
+investigation that is partially reconstructed (see
+`../../case_studies/01_ipiranga_dengue_rt/`) documents the absence explicitly: its
+`documentation/interaction_transcript.md` states
 that no tool-call log and no task plan were persisted, and lists the recovery checks
 that were actually performed.
 
@@ -169,11 +170,14 @@ that were actually performed.
 
 ## P8. Task plan and tool sequence of the traced investigation — `NEVER RECORDED`
 
-Same as P7, for the single case where a full chain is otherwise archived. The case
-study records data, derived series, generating code, figure and verification, but the
-plan and the individual tool calls are unavailable. It is cited as evidence of
-traceability of *artifacts*, not of *execution paths*, and the distinction is stated in
-its `README.md`.
+Same as P7, for the single case where the artifacts are otherwise archived — and it is
+the most important entry in this register, because it is the one that bounds every claim
+about traceability in the manuscript. The case study records the request, a partial
+transcript, the data, the derived series, the generating code, the figure and a
+verification pass; the task plan, its possible revisions and the individual tool calls are
+unavailable. No chain complete anywhere in this repository. The case is cited as evidence
+of traceability of *artifacts*, never of *execution paths*, and the distinction is stated
+in its `README.md`, in `docs/en/04_traceability.md` and in Section 3.4 of the manuscript.
 
 ---
 

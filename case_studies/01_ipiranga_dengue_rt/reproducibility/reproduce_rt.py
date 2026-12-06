@@ -29,6 +29,17 @@ CAVEAT
 Running this produces NEW numbers. Report them as a fresh reproduction, never as
 corroboration of the original session - the original outputs are the ones in
 artifacts/ and they are the record.
+
+TERMINOLOGY
+-----------
+The legend below calls the interval "95% CI", mirroring the wording of the archived
+plot 2735. It is a *credible* interval: the posterior of the Cori et al. (2013)
+estimator is Gamma, and the bounds are its 2.5th and 97.5th percentiles. The wording is
+kept here on purpose, because this figure exists to be compared pixel by pixel with the
+archived plot, and rewriting the legend would invalidate the archived comparison in
+verification/outputs/diagnostics_comparison.txt. The manuscript-facing complementary
+figure (figures/ipiranga_rt_2025_complementary.png, drawn by figures/make_rt_complementary.py)
+labels the same band "95% CrI".
 """
 
 from __future__ import annotations
@@ -157,6 +168,9 @@ def plot(r25: pd.DataFrame, out_png: str, subtitle: str) -> None:
     ax.bar(x, r25["casos"], color="#9ecae1", edgecolor="#6baed6",
            label="weekly notified cases")
     ax2 = ax.twinx()
+    # "CI" mirrors the archived plot's wording; the interval is a credible interval.
+    # See TERMINOLOGY in the module docstring. Do not change without re-running the
+    # archived pixel comparison.
     ax2.fill_between(x, r25["lo"], r25["hi"], color="#e6550d", alpha=0.22,
                      label="Rt 95% CI")
     ax2.plot(x, r25["Rt"], color="#e6550d", lw=2, label="Rt (posterior mean)")

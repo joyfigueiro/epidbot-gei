@@ -5,8 +5,12 @@ One script, one job: turn the aggregate tables in `data/` into the LaTeX tables 
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r ../requirements.txt        # the consolidated set at the repository root
 python build_usage_tables.py --input ../data --output ../supplementary
+
+# Guards over the documentation itself
+python check_references.py --repo-root ..
+python check_bilingual_parity.py --repo-root ..
 ```
 
 ## What it does
@@ -19,6 +23,13 @@ python build_usage_tables.py --input ../data --output ../supplementary
 | `table_s2_snapshots` | `supplementary/table_s2_snapshots.tex` |
 | `table_s3_weekday` | `supplementary/table_s3_weekday.tex` |
 | `expected_output_markdown` | `supplementary/EXPECTED_OUTPUT.md` |
+
+Two further scripts in this folder check the documentation rather than the numbers:
+
+| Script | Job |
+| --- | --- |
+| `check_references.py` | fails if a document still points at the pre-renumbering section numbers, if a relative link does not resolve, or if a backticked repository path does not exist |
+| `check_bilingual_parity.py` | compares every English/Portuguese pair structurally (headings, tables, code blocks, list items) and numerically (the multiset of numbers, after normalising decimal commas and thousands separators). It does not read Portuguese; it refuses to let the two versions drift |
 
 ## Checks
 

@@ -96,14 +96,23 @@ def apply_style() -> None:
         "grid.linewidth": 0.6,
         "axes.axisbelow": True,
         "pdf.fonttype": 42,
+        # Deterministic identifiers in any vector output, so that re-running the
+        # script in a clean environment reproduces the files byte for byte.
+        "svg.hashsalt": "epidbot-gei",
     })
 
 
 def save(fig: plt.Figure, out_dir: Path, name: str) -> None:
-    """Write one figure as 300 dpi PNG and as vector PDF."""
+    """Write one figure as 300 dpi PNG and as vector PDF.
+
+    The PDF is written without a creation or modification timestamp, so that two runs
+    in different environments produce byte-identical files. A timestamp in the artefact
+    is noise in a reproducibility check: it differs even when nothing else does.
+    """
     fig.savefig(out_dir / f"{name}.png", dpi=DPI, bbox_inches="tight",
                 facecolor="white")
-    fig.savefig(out_dir / f"{name}.pdf", bbox_inches="tight", facecolor="white")
+    fig.savefig(out_dir / f"{name}.pdf", bbox_inches="tight", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
