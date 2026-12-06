@@ -19,7 +19,7 @@ example below came from the operational record.
 
 | File | Content |
 | --- | --- |
-| `EXAMPLE_INVENTORY.csv` | fourteen archetypes with provenance and evidence level |
+| `EXAMPLE_INVENTORY.csv` | fifteen archetypes (EX-01 to EX-15) with provenance and evidence level |
 | `derived/failure_modes.csv` | seven friction categories |
 | `derived/discovery_questions.csv` | the discovery-request cluster, with text |
 | `../../case_studies/01_ipiranga_dengue_rt/` | the traced exemplar |
@@ -48,8 +48,8 @@ looks like. Do not generalise from it: $n = 1$.
 
 The Missing Years investigation — premature mortality from breast (C50) and cervical
 (C53) cancer among women in Joinville (SC), 2020–2024 — is a real-world use of the
-platform in a municipal health setting, and it is archived with its full artifact chain
-in a separate repository:
+platform reported by public health professionals working in a municipal setting, and it is
+archived with its full artifact chain in a separate repository:
 
 **https://github.com/joyfigueiro/missing-years-joinville**
 
@@ -81,10 +81,13 @@ reproducibility*, never for *execution paths*. See
 
 **What it adds to the argument.** The Ipiranga case shows an investigation traced end to
 end; Joinville shows that the outputs of such an investigation reach a real decision
-context — a municipal health secretariat preparing a funding proposal — and that the
-analysis was revised under review (five interpretive corrections in November 2026, with
-no number in the proposal changed). That is the closest this evidence comes to
-institutional use, and it remains a claim about artifacts, not about impact.
+context — the preparation of a research funding proposal on women's health — and that the
+analysis was revised under review (five interpretive corrections in November 2026, with no
+number in the proposal changed). The manuscript describes the professionals who reported
+the use as public health professionals in Joinville and does not name the institution they
+work for; this repository follows the manuscript and names no institution either. That is
+the closest this evidence comes to institutional use, and it remains a claim about
+artifacts, not about impact.
 
 ## The distribution (EX-02 to EX-14, plus EX-15 in the external repository)
 

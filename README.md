@@ -5,15 +5,22 @@ This repository holds the supplementary material for the manuscript
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> (in preparation for *Nature Machine Intelligence*; typeset with the LaTeX
-> `article` class)
+> (second version of the preprint, medRxiv; typeset with the LaTeX `article` class)
 
-Portuguese version: [README.pt-BR.md](README.pt-BR.md). The narrative documentation
-lives in two top-level folders with identical file names, [`EN/`](EN/README.md) and
-[`PT/`](PT/README.md). Translation status is tracked per document in
-[`EN/README.md`](EN/README.md) §3: the Section 4 evidence package is currently English-only,
-and that is recorded rather than implied away. The audit of this repository against the
-final manuscript is in [`EN/AUDIT.md`](EN/AUDIT.md) and [`PT/AUDITORIA.md`](PT/AUDITORIA.md).
+**Status of this repository.** This is the companion scientific material for the
+**second version of the preprint** deposited on **medRxiv**. No venue decision is
+recorded here, and no identifier is asserted in advance: the medRxiv DOI will be added
+to this page and to `CITATION.cff` once it is assigned. Until then, cite the preprint
+version and this repository with its version tag.
+
+Portuguese version: [README.pt-BR.md](README.pt-BR.md). The narrative documentation lives in
+two top-level folders with identical file names, [`EN/`](EN/README.md) and
+[`PT/`](PT/README.md), each with fifteen mirrored documents covering architecture, results,
+methodology, case studies, figures, complementary analyses, reproduction, ethics and the
+audit. Translation status is tracked per document in [`EN/README.md`](EN/README.md) §3: the
+scientific content is bilingual, and the technical working apparatus is English-only by
+design. The audit of this repository against the final manuscript is in
+[`EN/AUDIT.md`](EN/AUDIT.md) and [`PT/AUDITORIA.md`](PT/AUDITORIA.md).
 
 ---
 
@@ -26,11 +33,19 @@ final manuscript is in [`EN/AUDIT.md`](EN/AUDIT.md) and [`PT/AUDITORIA.md`](PT/A
 | Orchestration, tool dispatch and adaptive repair | `EN/03_orchestration.md` | Section 3.3 |
 | Provenance, traceability and reproducibility | `EN/04_traceability.md` | Section 3.4 |
 | Data families reachable by the system | `EN/05_data_sources.md` | Section 3.1 |
-| Ethics, data protection and known limitations | `EN/06_ethics_and_limitations.md` | Sections 3.4 and 5 |
+| Ethics, data protection and known limitations | `EN/06_ethics_and_limitations.md` | Sections 3.4 and 6 (Limitations) |
+| Every number in Section 4, with its source and its reading | `EN/07_results_section4.md` | Section 4 |
+| How the Section 4 evidence was built, and what it cannot support | `EN/08_methods.md` | Sections 4.1–4.3 |
+| The two case studies and the three evidence levels | `EN/09_case_studies.md` | Section 4.4 |
+| Every figure and table, and whether it can be regenerated | `EN/10_figures_and_tables.md` | Section 4 |
+| The analyses published here and not used in the manuscript | `EN/11_complementary_analyses.md` | Section 4 |
+| How to reproduce everything, with the expected output | `EN/12_reproducing.md` | Section 3.4 |
+| Why claim IDs read `C3`/`C4`/`C5` when the sections are 2/3/4 | `EN/CLAIM_ID_NAMESPACE.md` | Sections 2–4 |
 | Figure 1 — conceptual framework of GEI, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figure 1 |
 | Figure 2 — EpidBot architecture, in PDF, SVG and PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figure 2 |
 | Generator of Figures 1 and 2, and the layout report it produces | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figures 1 and 2 |
-| Architecture figure rendered with Graphviz (legacy, superseded by Figure 2, kept for history) | `docs/figures/fig_architecture.png` | Figure 4 |
+| Figure 3 — screenshot of the six-task analytical plan, captured from a real investigation | `figures/manuscript/figure3/` | Figure 3 |
+| Earlier architecture figure rendered with Graphviz, kept as an **alternative** and not used in the preprint | `figures/manuscript/alternatives/fig_architecture_legacy.png` | alternative to Figure 2 |
 | Aggregate usage evidence | `data/*.csv` | Section 4 |
 | Coded prompt corpus, capability marginals and audit figures | `data/audit/`, `figures/audit/` | Sections 3.4 and 4 |
 | Code that rebuilds every table from the raw aggregates | `analysis/` | Section 4 |
@@ -236,9 +251,15 @@ health tool. It was minimised before publication: the extraction pipeline aggreg
 the session log and discarded identifiers, and only aggregates left the production
 environment. Group labels were replaced by codes assigned in random order before
 publication, and rates per account are withheld for groups with fewer than six
-accounts, so that no cell describes one or two identifiable accounts. The material is compatible with the Brazilian General
-Data Protection Law (Lei 13.709/2018) because it contains no personal data as defined
-by Article 5, I.
+accounts, so that no cell describes one or two identifiable accounts. **No legal determination is asserted here.** What this
+repository can state, and what its files can be checked against, is the minimisation
+that was actually applied: aggregation at the extraction boundary, pseudonymisation of
+group labels, and suppression of per-account rates for groups with fewer than six
+accounts. Whether that suffices under the Brazilian General Data Protection Law
+(Lei 13.709/2018) or under the GDPR is a determination for the institutions responsible
+for the deployment, not a claim made by this repository. Likewise, **no ethics approval,
+ethics waiver or institutional review board decision is asserted**, because none is
+documented in this material.
 
 The full statement — including the inventory of the two files that contain text
 originating in a real interaction, the rule that out-of-scope requests are never quoted

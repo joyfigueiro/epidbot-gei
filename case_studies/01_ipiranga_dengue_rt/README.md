@@ -214,8 +214,10 @@ recomputed every Rt value, and the results are in `verification/outputs/`.
 
 * **Upstream source**: InfoDengue / Mosqlimate (`api.mosqlimate.org`), municipality-level
   weekly dengue aggregates for Ipiranga, Paraná.
-* **Granularity**: municipality-week counts. No patient-level records, no identifiers, no
-  personal data — neither LGPD nor GDPR is implicated by these files.
+* **Granularity**: municipality-week counts. No patient-level records, no identifiers and
+  no personal data are present in these files. This is a factual description of the
+  contents, not a legal conclusion: whether the aggregation is sufficient under the LGPD
+  or the GDPR is for the institutions responsible to determine.
 * **Licence**: the recovered RO-Crates carry **no licence field, no creator and no
   publisher**. Redistribution is therefore governed by the upstream InfoDengue /
   Mosqlimate terms of use, which this archive does **not** restate and which were **not

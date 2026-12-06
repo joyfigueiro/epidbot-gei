@@ -1,5 +1,10 @@
 # 06. Ética, proteção de dados e limitações
 
+Expande as **Seções 3.4 e 6** do manuscrito. A Seção 3.4 (*Rastreabilidade e
+Reprodutibilidade*) é onde a preservação e a inspeção de artefatos são definidas; a
+Seção 6 (*Limitações*) é onde ficam os limites do que a evidência sustenta. Os resultados
+aqui discutidos são os da Seção 4.
+
 Este documento declara como os dados pessoais são tratados, onde termina o escopo do
 sistema e quais limitações devem ser lidas junto com os resultados da Seção 4.
 
@@ -15,9 +20,13 @@ Os rótulos dos grupos foram substituídos por códigos atribuídos em ordem ale
 antes da publicação, de modo que nem os códigos nem a ordem das linhas carregam
 informação sobre tamanho, escopo ou cronologia. O número de contas ativas é apresentado
 em faixas, e taxas por conta são omitidas para grupos com menos de seis contas, de modo
-que nenhuma célula publicada descreve uma ou duas contas identificáveis. O material é
-compatível com a Lei Geral de Proteção de Dados porque não
-contém dado pessoal na definição do Artigo 5º, I. Usuários são identificados nos relatórios
+que nenhuma célula publicada descreve uma ou duas contas identificáveis. **Nenhuma determinação jurídica é afirmada.** O que se pode afirmar, e o que
+os arquivos permitem conferir, é a minimização efetivamente aplicada: agregação na fronteira
+de extração, pseudonimização dos rótulos de grupo e supressão de taxas por conta abaixo de
+seis contas. Se isso basta perante a Lei Geral de Proteção de Dados (Lei 13.709/2018) ou o
+GDPR é uma determinação das instituições responsáveis pela operação, e não uma afirmação
+deste repositório. Não se afirma aprovação, dispensa ou parecer de comitê de ética, porque
+nada disso está documentado neste material. Usuários são identificados nos relatórios
 internos apenas para fins administrativos, e esses relatórios não fazem parte deste
 repositório.
 

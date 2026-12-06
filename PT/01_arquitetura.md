@@ -5,7 +5,7 @@ sistema, a razão de mantê-las separadas e as duas decisões de projeto que sus
 maior parte do peso arquitetural: a camada de capacidades baseada em contratos e a
 integração de fontes de dados baseada em descritores.
 
-![Arquitetura em quatro camadas](../docs/figures/fig_architecture.png)
+![Arquitetura em quatro camadas — versão anterior em Graphviz, mantida como alternativa; a figura usada no preprint é a Figura 2](../figures/manuscript/alternatives/fig_architecture_legacy.png)
 
 ## As quatro camadas
 

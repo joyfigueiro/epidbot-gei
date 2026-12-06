@@ -5,16 +5,22 @@ Este repositório reúne o material suplementar do manuscrito
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> (em preparação para a *Nature Machine Intelligence*; composto com a classe
-> `article` do LaTeX)
+> (segunda versão do preprint, medRxiv; composto com a classe `article` do LaTeX)
+
+**Situação deste repositório.** Este é o material científico complementar da
+**segunda versão do preprint** depositado no **medRxiv**. Nenhuma decisão de periódico
+é registrada aqui, e nenhum identificador é afirmado antecipadamente: o DOI do medRxiv
+será acrescentado a esta página e ao `CITATION.cff` quando for atribuído. Até lá, cite
+a versão do preprint e este repositório com a sua tag de versão.
 
 Versão em inglês: [README.md](README.md). A documentação narrativa vive em duas pastas
-principais com nomes de arquivo idênticos, [`EN/`](EN/README.md) e [`PT/`](PT/README.md).
-A situação da tradução é registrada documento a documento em
-[`PT/README.md`](PT/README.md) §3: o pacote de evidências da Seção 4 está atualmente apenas
-em inglês, e isso fica registrado em vez de ser implícito. A auditoria deste repositório
-contra o manuscrito final está em [`PT/AUDITORIA.md`](PT/AUDITORIA.md) e
-[`EN/AUDIT.md`](EN/AUDIT.md).
+principais com nomes de arquivo idênticos, [`EN/`](EN/README.md) e [`PT/`](PT/README.md), cada
+uma com quinze documentos espelhados cobrindo arquitetura, resultados, metodologia, estudos
+de caso, figuras, análises complementares, reprodução, ética e auditoria. A situação da
+tradução é registrada documento a documento em [`PT/README.md`](PT/README.md) §3: o conteúdo
+científico é bilíngue, e o aparato técnico de trabalho é apenas em inglês, por decisão. A
+auditoria deste repositório contra o manuscrito final está em
+[`PT/AUDITORIA.md`](PT/AUDITORIA.md) e [`EN/AUDIT.md`](EN/AUDIT.md).
 
 ---
 
@@ -27,11 +33,19 @@ contra o manuscrito final está em [`PT/AUDITORIA.md`](PT/AUDITORIA.md) e
 | Orquestração, despacho de ferramentas e reparo adaptativo | `PT/03_orquestracao.md` | Seção 3.3 |
 | Proveniência, rastreabilidade e reprodutibilidade | `PT/04_rastreabilidade.md` | Seção 3.4 |
 | Famílias de dados alcançáveis pelo sistema | `PT/05_fontes_de_dados.md` | Seção 3.1 |
-| Ética, proteção de dados e limitações conhecidas | `PT/06_etica_e_limitacoes.md` | Seções 3.4 e 5 |
+| Ética, proteção de dados e limitações conhecidas | `PT/06_etica_e_limitacoes.md` | Seções 3.4 e 6 (Limitações) |
+| Cada número da Seção 4, com sua origem e sua leitura | `PT/07_resultados_secao4.md` | Seção 4 |
+| Como a evidência da Seção 4 foi construída, e o que ela não sustenta | `PT/08_metodos.md` | Seções 4.1–4.3 |
+| Os dois estudos de caso e os três níveis de evidência | `PT/09_estudos_de_caso.md` | Seção 4.4 |
+| Cada figura e tabela, e se pode ser regenerada | `PT/10_figuras_e_tabelas.md` | Seção 4 |
+| As análises publicadas aqui e não usadas no manuscrito | `PT/11_analises_complementares.md` | Seção 4 |
+| Como reproduzir tudo, com a saída esperada | `PT/12_reproducao.md` | Seção 3.4 |
+| Por que os IDs de claim dizem `C3`/`C4`/`C5` quando as seções são 2/3/4 | `PT/NAMESPACE_DE_CLAIMS.md` | Seções 2–4 |
 | Figura 1 — arcabouço conceitual do GEI, em PDF, SVG e PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figura 1 |
 | Figura 2 — arquitetura do EpidBot, em PDF, SVG e PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figura 2 |
 | Gerador das Figuras 1 e 2 e o relatório de layout que ele produz | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figuras 1 e 2 |
-| Figura da arquitetura renderizada com Graphviz (legada, substituída pela Figura 2, mantida por histórico) | `docs/figures/fig_architecture.png` | Figura 4 |
+| Figura 3 — captura de tela do plano analítico de seis tarefas, obtida de uma investigação real | `figures/manuscript/figure3/` | Figura 3 |
+| Figura anterior da arquitetura, renderizada com Graphviz, mantida como **alternativa** e não usada no preprint | `figures/manuscript/alternatives/fig_architecture_legacy.png` | alternativa à Figura 2 |
 | Evidência agregada de uso | `data/*.csv` | Seção 4 |
 | Corpus codificado de prompts, marginais de capacidade e figuras de auditoria | `data/audit/`, `figures/audit/` | Seções 3.4 e 4 |
 | Código que reconstrói cada tabela a partir dos agregados | `analysis/` | Seção 4 |
@@ -242,8 +256,14 @@ extração agregou o log de sessões e descartou identificadores, e apenas agreg
 saíram do ambiente de produção. Os rótulos dos grupos foram substituídos por códigos
 atribuídos em ordem aleatória antes da publicação, e taxas por conta são omitidas para
 grupos com menos de seis contas, de modo que nenhuma célula descreve uma ou duas contas
-identificáveis. O material é compatível com a Lei Geral de Proteção de Dados
-(Lei 13.709/2018) porque não contém dado pessoal na definição do Artigo 5º, I.
+identificáveis. **Nenhuma determinação jurídica é afirmada aqui.** O que este
+repositório pode afirmar, e o que seus arquivos permitem conferir, é a minimização
+efetivamente aplicada: agregação na fronteira de extração, pseudonimização dos rótulos
+de grupo e supressão de taxas por conta para grupos com menos de seis contas. Se isso
+basta ou não perante a Lei Geral de Proteção de Dados (Lei 13.709/2018) ou o GDPR é uma
+determinação das instituições responsáveis pela operação, e não uma afirmação deste
+repositório. Da mesma forma, **não se afirma aprovação, dispensa ou parecer de comitê
+de ética**, porque nada disso está documentado neste material.
 
 A declaração completa — incluindo o inventário dos dois arquivos que contêm texto
 originado de uma interação real, a regra de que pedidos fora de escopo nunca são citados

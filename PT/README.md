@@ -26,8 +26,29 @@ seções seguintes em uma unidade. Esse deslocamento foi corrigido; ver
 | [`03_orquestracao.md`](03_orquestracao.md) | Seção 3.3 | O laço de raciocínio e ação, o despacho de ferramentas, o reparo adaptativo |
 | [`04_rastreabilidade.md`](04_rastreabilidade.md) | Seção 3.4 | O que é registrado, o que não é, e o que "reproduzível" significa aqui |
 | [`05_fontes_de_dados.md`](05_fontes_de_dados.md) | Seção 3.1 | As famílias de dados alcançáveis pelo sistema |
-| [`06_etica_e_limitacoes.md`](06_etica_e_limitacoes.md) | Seções 3.4 e 5 | Proteção de dados, limites de escopo, limitações conhecidas |
-| [`AUDITORIA.md`](AUDITORIA.md) | — | Auditoria deste repositório contra o manuscrito final: o que foi verificado, corrigido e o que permanece aberto |
+| [`06_etica_e_limitacoes.md`](06_etica_e_limitacoes.md) | Seções 3.4 e 6 | Proteção de dados, limites de escopo, limitações conhecidas |
+
+### Ler os resultados (07–12)
+
+Estes seis documentos existem para que a parte empírica do repositório possa ser lida sem
+abrir um único CSV ou script. São a camada didática, e cada um é escrito para quem tem o
+manuscrito à frente.
+
+| Documento | Expande | Conteúdo |
+| --- | --- | --- |
+| [`07_resultados_secao4.md`](07_resultados_secao4.md) | Seção 4 | Cada quantidade da Seção 4, com o arquivo que a produz e o que ela **não** significa |
+| [`08_metodos.md`](08_metodos.md) | Seções 4.1–4.3 | Unidades de contagem, regra de elegibilidade, a passada única de codificação e o que a evidência não sustenta |
+| [`09_estudos_de_caso.md`](09_estudos_de_caso.md) | Seção 4.4 | Os dois casos, os três níveis de evidência (E1/E2/E3) e por que geografia não é afiliação |
+| [`10_figuras_e_tabelas.md`](10_figuras_e_tabelas.md) | Seção 4 | Cada figura e tabela: o que mostra, se pode ser regenerada e o que está superado |
+| [`11_analises_complementares.md`](11_analises_complementares.md) | Seção 4 | As oito análises publicadas aqui e não usadas no manuscrito, e para que não podem ser usadas |
+| [`12_reproducao.md`](12_reproducao.md) | Seção 3.4 | Os quatro comandos, a saída exata esperada e as três verificações que falham de propósito |
+
+### Auditoria e identificadores
+
+| Documento | Conteúdo |
+| --- | --- |
+| [`AUDITORIA.md`](AUDITORIA.md) | Auditoria deste repositório contra o manuscrito final: o que foi verificado, corrigido e o que permanece aberto |
+| [`NAMESPACE_DE_CLAIMS.md`](NAMESPACE_DE_CLAIMS.md) | Por que os identificadores de claim dizem `C3`/`C4`/`C5` quando as seções são 2/3/4, e a regra para reorganizações futuras |
 
 ## 2. O pacote de evidências da Seção 4
 
@@ -50,14 +71,26 @@ Conteúdo equivalente significa os mesmos documentos nos dois idiomas, e não o 
 
 | Documento | EN | PT |
 | --- | --- | --- |
-| `README.md` (este índice) | [`../EN/README.md`](../EN/README.md) | presente |
-| Documentos narrativos `01`–`06` | presentes | presentes |
+| Índice | [`../EN/README.md`](../EN/README.md) | `README.md` (este arquivo) |
+| `01`–`06` arquitetura e ética | presentes | presentes |
+| `07`–`12` resultados, métodos, casos, figuras, análises complementares, reprodução | presentes | presentes |
 | Relatório de auditoria | [`../EN/AUDIT.md`](../EN/AUDIT.md) | `AUDITORIA.md` |
-| `section_04_deployment_and_use/**` (READMEs, métodos, auditorias) | presentes | **apenas em inglês — tradução pendente** |
-| `SECTION_4_WRITING_GUIDE.md`, `SECTION_4_*.csv` | presentes | **apenas em inglês — tradução pendente** |
+| Namespace dos identificadores de claim | [`../EN/CLAIM_ID_NAMESPACE.md`](../EN/CLAIM_ID_NAMESPACE.md) | `NAMESPACE_DE_CLAIMS.md` |
+| `section_04_deployment_and_use/**` aparato de trabalho (READMEs por pasta, métodos, auditoria de consistência, registro de proveniência, divulgação) | presentes | **apenas em inglês — aparato técnico de trabalho** |
+| `SECTION_4_WRITING_GUIDE.md`, `SECTION_4_*.csv` | presentes | **apenas em inglês — aparato técnico de trabalho** |
 
-O pacote da Seção 4 está apenas em inglês nesta data. Isso fica registrado em vez de
-disfarçado: o `README.md` da raiz afirmava que *todo* documento existia nos dois idiomas,
+**O que "equivalente" significa aqui, e o que não significa.** O conteúdo científico do
+repositório — arquitetura, resultados, metodologia, estudos de caso, figuras e tabelas,
+análises complementares, reprodução, ética e limitações, auditoria — está agora presente nos
+dois idiomas como quinze documentos espelhados. O que permanece apenas em inglês é o
+*aparato de trabalho*: as notas de método por pasta, a auditoria de consistência, o registro de
+proveniência, a política de divulgação, o guia de redação e as duas matrizes de claims. Esses
+documentos registram como cada número individual foi produzido e são revisados continuamente
+enquanto uma seção está sendo escrita; traduzi-los a cada edição produziria duas cópias
+divergentes, o que é pior do que uma cópia autoritativa. A distinção está declarada aqui em vez
+de borrada.
+
+Uma revisão anterior deste repositório afirmava que *todo* documento existia nos dois idiomas,
 o que não era verdade. Ver [`AUDITORIA.md`](AUDITORIA.md), achado **F4**.
 
 ## 4. O que deliberadamente não está aqui

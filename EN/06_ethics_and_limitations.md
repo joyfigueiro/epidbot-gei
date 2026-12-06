@@ -1,5 +1,10 @@
 # 06. Ethics, data protection and limitations
 
+Expands **Sections 3.4 and 6** of the manuscript. Section 3.4 (*Traceability and
+Reproducibility*) is where the preservation and inspection of artifacts is defined;
+Section 6 (*Limitations*) is where the boundaries of what the evidence supports are
+stated. The results discussed here are those of Section 4.
+
 This document states how personal data are handled, where the scope of the system ends,
 and which limitations should be read alongside the results in Section 4.
 
@@ -15,10 +20,15 @@ Group labels were replaced by codes assigned in random order before publication,
 neither the codes nor the row order carry information about group size, scope or
 chronology. Active accounts are reported in bands, and rates per account are withheld
 for groups with fewer than six accounts, so that no published cell describes one or two
-identifiable accounts. The material is compatible with the Brazilian General Data
-Protection Law because it contains no personal data as defined in Article 5, I. Users are
-identified in the internal reports for administrative purposes only, and those reports
-are not part of this repository.
+identifiable accounts. **No legal determination is asserted.** What can be
+stated, and what the files can be checked against, is the minimisation actually applied:
+aggregation at the extraction boundary, pseudonymisation of group labels, and suppression
+of per-account rates below six accounts. Whether this suffices under the Brazilian General
+Data Protection Law (Lei 13.709/2018) or the GDPR is a determination for the institutions
+responsible for the deployment, not a claim of this repository. No ethics approval, ethics
+waiver or institutional review board decision is asserted, because none is documented in
+this material. Users are identified in the internal reports for administrative purposes
+only, and those reports are not part of this repository.
 
 Two further statements complete this one, and both are operational rather than
 declarative: `section_04_deployment_and_use/methodology/DISCLOSURE.md` lists the only two

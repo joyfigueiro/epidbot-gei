@@ -1,6 +1,6 @@
 # Expected output
 
-Generated on 2026-11-25 by `analysis/build_usage_tables.py` from the files in `data/`.
+Generated on 2026-12-06 by `analysis/build_usage_tables.py` from the files in `data/`.
 
 ## Checks
 

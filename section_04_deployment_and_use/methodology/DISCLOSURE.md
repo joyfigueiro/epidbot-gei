@@ -142,13 +142,25 @@ See consistency audit §A18 and `EXAMPLE_INVENTORY.csv` EX-04.
 
 ---
 
-## 7. Compliance statement
+## 7. Data-protection statement (no legal determination)
 
-The material is compatible with the Brazilian General Data Protection Law
-(Lei 13.709/2018) because it contains no personal data as defined in Article 5, I: no
-data relating to an identified or identifiable natural person is published. Aggregation
-and pseudonymisation happened at the extraction boundary, before anything left the
-production environment.
+This section states what was done; it does not certify the result. What can be checked
+against the files is the minimisation actually applied: aggregation and pseudonymisation
+happened at the extraction boundary, before anything left the production environment, so
+no data relating to an identified or identifiable natural person is published here.
+
+Whether that is sufficient under the Brazilian General Data Protection Law
+(Lei 13.709/2018), or under the GDPR for readers in the European Union, is a
+determination for the institutions responsible for the deployment — not a claim this
+repository can make on their behalf, and not one it makes. An earlier revision of this
+file stated compatibility with the LGPD as a settled fact; that sentence has been removed
+because it asserted a legal conclusion that the material does not document.
+
+For the same reason, **no ethics approval, ethics waiver or institutional review board
+decision is asserted anywhere in this repository**. None is documented in the material
+made available to the authors for this audit. If an approval exists, it belongs in the
+manuscript's ethics statement, with the name of the committee and the protocol number,
+and it is not reconstructed here.
 
 ---
 

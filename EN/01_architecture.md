@@ -5,7 +5,7 @@ the system, the reason they are kept separate, and the two design decisions that
 most of the architectural weight: the contract-based capability layer and the
 descriptor-based integration of data sources.
 
-![Four-layer architecture](../docs/figures/fig_architecture.png)
+![Four-layer architecture — earlier Graphviz version, kept as an alternative; the figure used in the preprint is Figure 2](../figures/manuscript/alternatives/fig_architecture_legacy.png)
 
 ## The four layers
 
