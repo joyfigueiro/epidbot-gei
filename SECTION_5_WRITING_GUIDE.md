@@ -1,22 +1,22 @@
-# Section 5 — writing guide
+# Section 4 — writing guide
 
 **Generalized Epidemic Intelligence in Practice**
 
 Prepared 2026-11-25 for the writing session of 2026-11-26. **Revised for the definitive
-four-subsection structure of Section 5** (5.1 Deployment and Usage Patterns; 5.2
-Epidemiological Requests and Analytical Objectives; 5.3 Composition of GEI Capabilities;
-5.4 GEI in Real-World Settings), for the corrected observation-window definition, for the
+four-subsection structure of Section 4** (4.1 Deployment and Usage Patterns; 4.2
+Epidemiological Requests and Analytical Objectives; 4.3 Composition of GEI Capabilities;
+4.4 GEI in Real-World Settings), for the corrected observation-window definition, for the
 `S`-capability versus `META`-objective distinction, and for the addition of the Missing
 Years / Joinville case. Everything below is traceable to a file in this repository or in
 the linked external repository; where it is not, that is stated.
 
 ---
 
-## 1. What Section 5 has to establish
+## 1. What Section 4 has to establish
 
-Sections 3 and 4 make three claims: that epidemic intelligence can be generalised
+Sections 2 and 3 make three claims: that epidemic intelligence can be generalised
 beyond disease-specific pipelines, that the generalisation has an architecture, and
-that the architecture is traceable. Section 5 is where those claims meet evidence
+that the architecture is traceable. Section 4 is where those claims meet evidence
 that the authors did not generate for the purpose.
 
 The section therefore has one job:
@@ -51,18 +51,18 @@ effectiveness", which is not measured.
 
 ## 2. Structure — definitive (four subsections)
 
-Section 5 has **four** subsections. An earlier version of this guide planned five
+Section 4 has **four** subsections. An earlier version of this guide planned five
 (deployment and patterns of use separate); they are merged, and everything after moves
 up by one. The evidence folders keep their original numbering.
 
 | Subsection | Evidence folder(s) | Purpose |
 | --- | --- | --- |
-| **5.1 Deployment and Usage Patterns** | `01_deployment_and_user_base/` + `02_patterns_of_platform_use/` | establish scale and heterogeneity, then the distribution of use |
-| **5.2 Epidemiological Requests and Analytical Objectives** | `03_epidemiological_requests/` | answer "what were they trying to do" |
-| **5.3 Composition of GEI Capabilities** | `04_gei_capability_composition/` | the empirical core |
-| **5.4 GEI in Real-World Settings** | `05_real_world_settings/` + external `missing-years-joinville` | two archived cases plus a coded distribution |
+| **4.1 Deployment and Usage Patterns** | `01_deployment_and_user_base/` + `02_patterns_of_platform_use/` | establish scale and heterogeneity, then the distribution of use |
+| **4.2 Epidemiological Requests and Analytical Objectives** | `03_epidemiological_requests/` | answer "what were they trying to do" |
+| **4.3 Composition of GEI Capabilities** | `04_gei_capability_composition/` | the empirical core |
+| **4.4 GEI in Real-World Settings** | `05_real_world_settings/` + external `missing-years-joinville` | two archived cases plus a coded distribution |
 
-### 5.1 Deployment and Usage Patterns
+### 4.1 Deployment and Usage Patterns
 
 *Purpose:* establish scale and heterogeneity, say plainly what cannot be reported, and
 then characterise *how* the platform was used.
@@ -89,9 +89,9 @@ Points to make, in order:
 Do **not** write a registered → verified → active funnel: active (237) exceeds
 verified (223).
 
-*Why 5 and 7 belong here:* a reader who trusts §5.1 to be complete will over-read §5.3.
+*Why 5 and 7 belong here:* a reader who trusts §4.1 to be complete will over-read §4.3.
 
-### 5.2 Epidemiological Requests and Analytical Objectives
+### 4.2 Epidemiological Requests and Analytical Objectives
 
 *Purpose:* answer "what were they trying to do", and make the context-dependence
 explicit.
@@ -110,10 +110,10 @@ explicit.
    internal activity as external adoption.
 
 **Vocabulary trap.** `S` is a *capability* code, `META` an *objective* code. The 36
-prompts excluded from the capability analysis in §5.3 are **S-only by capability** and
+prompts excluded from the capability analysis in §4.3 are **S-only by capability** and
 split **28 `META` + 8 `RES`** by objective. They are not "36 `META` prompts".
 
-### 5.3 Composition of GEI Capabilities
+### 4.3 Composition of GEI Capabilities
 
 *Purpose:* the empirical core. This is the subsection a referee will read closely.
 
@@ -133,7 +133,7 @@ The eligibility rule that produces 141 states two different exclusions: 9 prompt
 **objective** (`OOS`) and 36 by **capability** (`S`-only). Say both in Methods, and
 attach the funnel table.
 
-### 5.4 GEI in Real-World Settings
+### 4.4 GEI in Real-World Settings
 
 *Purpose:* two archived cases of different evidence level, plus a documented
 distribution of demand.
@@ -237,7 +237,7 @@ incompatibility 3 (1.6) · retry after failure 1 (0.5)
 | Counts of plots, reports, datasets produced | Not archived against sessions (§A10) |
 | Geographic or institutional distribution | Withheld at pseudonymisation (§A11) |
 | "Sessions completed successfully" / usefulness | Log records turns, not outcomes |
-| "Users combined five capabilities in one investigation" | Prompt text cannot show executed composition (§5.3 ceiling) |
+| "Users combined five capabilities in one investigation" | Prompt text cannot show executed composition (§4.3 ceiling) |
 | "286 registered → 223 verified → 237 active" as a funnel | 237 > 223 (§A2) |
 | Any confidence interval or test on prompt percentages | Purposive sample, unknown selection (§A7) |
 | "Manual human coding" | Single-coder, LLM-assisted, no kappa (§A8) |
@@ -347,7 +347,7 @@ If the journal caps tables, `t5_1`, `t5_6` and `t5_11` are the three that must s
 
 ## 7. Limitations paragraph — draft, ready to adapt
 
-> Section 5 characterises the use of a deployed system and is descriptive throughout.
+> Section 4 characterises the use of a deployed system and is descriptive throughout.
 > The request corpus is a purposive sample of 186 requests drawn from a window that
 > contains 995, and its selection rule was not recorded, so no proportion reported
 > here should be read as a population share and no inferential statistic is
@@ -376,7 +376,7 @@ was assembled (even "sessions selected for coverage across contexts" is better t
 silence). This costs nothing and removes the most attackable assumption.
 
 **D2 — Double coding.** *Recommendation:* double-code 40 prompts and report Cohen's
-κ. Two hours of work, and it converts the weakest methodological sentence in §5.3 into
+κ. Two hours of work, and it converts the weakest methodological sentence in §4.3 into
 a strength. Protocol in `CODING_GUIDE.md` §6 — start with the five largest combination
 cells, where disagreement concentrates.
 
@@ -391,19 +391,19 @@ manuscript in which keeping it is worth the risk.
 *Recommendation:* drop it from the main text; keep 286 registered and 237 active, which
 are internally consistent.
 
-**D6 — Title of 5.4.** "GEI in Real-World Settings" vs "Illustrative Uses". Given that
+**D6 — Title of 4.4.** "GEI in Real-World Settings" vs "Illustrative Uses". Given that
 only one chain is complete, *Illustrative Uses* is more defensible; *Real-World
 Settings* invites the question "how many?". *Recommendation:* keep "Real-World" only if
 the subsection opens with the E1/E3 distinction in the first paragraph.
 
-**D7 — Where the Ipiranga and Joinville cases belong.** It is currently referenced by Sections 4.3
-and 4.4. *Recommendation:* keep it there and *also* open §5.4 with a short pointer, so
-that §5 does not read as if it has no complete example. Do not duplicate the content.
+**D7 — Where the Ipiranga and Joinville cases belong.** It is currently referenced by Sections 3.3
+and 3.4. *Recommendation:* keep it there and *also* open §4.4 with a short pointer, so
+that §4 does not read as if it has no complete example. Do not duplicate the content.
 
 **D8 — Do you want a time series badly enough to extract one?** A weekly message/session
 series plus tool-call counts is one extraction from the same log. *Recommendation:* if
-it can be produced before submission, it upgrades §5.1 from cross-sectional to
-longitudinal and gives the section a growth figure. If not, leave §5.1 as is — it is
+it can be produced before submission, it upgrades §4.1 from cross-sectional to
+longitudinal and gives the section a growth figure. If not, leave §4.1 as is — it is
 honest and complete for what it claims.
 
 ---
@@ -414,18 +414,18 @@ honest and complete for what it claims.
 | --- | --- | --- | --- |
 | 1 | Read `CONSISTENCY_AUDIT.md` and `PROVENANCE_REGISTER.md`; decide D1–D5 | 30 min | every sentence downstream depends on these |
 | 2 | Pick the three main figures and confirm captions | 20 min | fixes the visual argument before prose |
-| 3 | Write 5.3 (the core) | 90 min | hardest, highest value |
-| 4 | Write 5.2 | 45 min | shorter than it looks; the context table does the work |
-| 5 | Write 5.1 | 45 min | mostly numbers already tabulated |
-| 6 | Write 5.4 | 60 min | needs care with evidence levels, two cases |
-| 7 | Insert the limitations paragraph and re-read against §4 | 30 min | prevents §5 from over-claiming what §4 promised |
+| 3 | Write 4.3 (the core) | 90 min | hardest, highest value |
+| 4 | Write 4.2 | 45 min | shorter than it looks; the context table does the work |
+| 5 | Write 4.1 | 45 min | mostly numbers already tabulated |
+| 6 | Write 4.4 | 60 min | needs care with evidence levels, two cases |
+| 7 | Insert the limitations paragraph and re-read against §3 | 30 min | prevents §4 from over-claiming what §3 promised |
 | 8 | Only if time: double coding (D2) | 120 min | converts a weakness into a result |
 
-Do not start with 5.1. It is the easiest to write and the least consequential, and
+Do not start with 4.1. It is the easiest to write and the least consequential, and
 starting there is how a day gets spent on counts.
 
 All four subsection numbers above follow the definitive structure in §2. If any
-sentence in the manuscript still says "§5.5", it is a leftover from the five-subsection
+sentence in the manuscript still says "§5.5" or "§4.5", it is a leftover from the five-subsection
 draft.
 
 ---

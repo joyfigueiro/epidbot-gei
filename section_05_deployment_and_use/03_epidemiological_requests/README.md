@@ -1,4 +1,4 @@
-# 5.2 Epidemiological Requests and Analytical Objectives
+# 4.2 Epidemiological Requests and Analytical Objectives
 
 **Question.** What were users actually trying to accomplish?
 
@@ -47,7 +47,7 @@ All ten counts reproduce `data/audit/objectives.csv` exactly.
 | External international | `META` 36.8 %, `SURV` 21.1 % | situational awareness before analysis |
 | Internal core team | `RES` 34.9 %, `PLAN` 11.6 % | building the platform and planning investigations |
 
-This differential profile is the most defensible empirical result in §5.2, because it
+This differential profile is the most defensible empirical result in §4.2, because it
 survives at the level of raw counts and does not depend on the capability coding.
 
 ## Two warnings before writing this subsection

@@ -1,6 +1,6 @@
 # 03. Orchestration and adaptive execution
 
-This document expands Section 4.3. It describes the execution loop, the dispatch of
+This document expands Section 3.3. It describes the execution loop, the dispatch of
 typed operations, and the specific ways in which the system adapts when a step fails.
 
 ## The loop

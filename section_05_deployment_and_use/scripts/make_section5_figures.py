@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the Section 5 figures from the derived tables.
+"""Regenerate the Section 4 figures from the derived tables.
 
 Every figure in this script is drawn from a CSV produced by
 ``reproduce_section5.py`` (or from an archived aggregate that the same script
@@ -78,7 +78,7 @@ DPI: int = 300
 
 
 def apply_style() -> None:
-    """Apply the shared matplotlib style for all Section 5 figures."""
+    """Apply the shared matplotlib style for all Section 4 figures."""
     plt.rcParams.update({
         "figure.dpi": 120,
         "savefig.dpi": DPI,
@@ -320,7 +320,7 @@ def fig_friction(derived: Path, out_dir: Path) -> None:
 
 
 def main() -> None:
-    """Render every Section 5 figure."""
+    """Render every Section 4 figure."""
     default_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=default_root)

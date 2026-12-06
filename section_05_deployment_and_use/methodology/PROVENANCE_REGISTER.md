@@ -1,6 +1,6 @@
 # Provenance register — what could not be recovered
 
-This register lists every element of the Section 5 evidence chain whose original
+This register lists every element of the Section 4 evidence chain whose original
 provenance is **not** recorded in this repository, what was searched, what the
 documentation now says instead, and what would close the gap. It exists so that a
 referee, a co-author or a future maintainer does not have to guess which sentences in

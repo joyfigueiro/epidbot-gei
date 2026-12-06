@@ -120,7 +120,7 @@ recovered. Confirm or replace before submission.
 The distribution is itself a finding: **`RES` + `META` = 58 % of all requests.** The
 platform is used as much for producing science and for learning what it can do as
 for computing epidemiology. That is a statement about demand, and it belongs in
-§5.3 — with the caveat that the sample is purposive.
+§4.3 — with the caveat that the sample is purposive.
 
 ---
 
@@ -183,7 +183,7 @@ df.loc[df.caps == "S", "objective"].value_counts()   # META 28, RES 8
 
 ## 6. Validation protocol for the authors
 
-A two-hour protocol that closes the largest methodological gap in §5.3:
+A two-hour protocol that closes the largest methodological gap in §4.3:
 
 1. **Screen the eight largest cells first**, not the whole corpus. The combinations
    `A+V+I` (12), `A+I` (7), `K+M` (6), `A+V` (6), `K+V` (6) cover 37 of the 59

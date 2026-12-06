@@ -1,7 +1,7 @@
 # 06. Ethics, data protection and limitations
 
 This document states how personal data are handled, where the scope of the system ends,
-and which limitations should be read alongside the results in Section 5.
+and which limitations should be read alongside the results in Section 4.
 
 ## Personal data
 
@@ -15,10 +15,12 @@ Group labels were replaced by codes assigned in random order before publication,
 neither the codes nor the row order carry information about group size, scope or
 chronology. Active accounts are reported in bands, and rates per account are withheld
 for groups with fewer than six accounts, so that no published cell describes one or two
-identifiable accounts. The material is compatible with the Brazilian General Data
-Protection Law because it contains no personal data as defined in Article 5, I. Users are
-identified in the internal reports for administrative purposes only, and those reports
-are not part of this repository.
+identifiable accounts. No ethics approval, ethics waiver or formal legal determination is
+asserted here: whether any part of this material constitutes personal data under the
+Brazilian General Data Protection Law (Lei 13.709/2018) is a determination of the
+institutions responsible for the deployment and for this publication, not a conclusion
+stated in this document. Users are identified in the internal reports for administrative
+purposes only, and those reports are not part of this repository.
 
 Two further statements complete this one, and both are operational rather than
 declarative: `section_05_deployment_and_use/methodology/DISCLOSURE.md` lists the only two

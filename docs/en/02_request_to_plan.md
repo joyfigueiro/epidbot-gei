@@ -1,6 +1,6 @@
 # 02. From request to analytical plan
 
-This document expands Section 4.2. It describes the sequence through which a free-text
+This document expands Section 3.2. It describes the sequence through which a free-text
 epidemiological request becomes an executable plan, and the points at which the system
 stops to ask rather than guess.
 

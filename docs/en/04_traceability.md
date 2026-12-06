@@ -1,6 +1,6 @@
 # 04. Traceability and reproducibility
 
-This document expands Section 4.4. It describes what is recorded during an investigation,
+This document expands Section 3.4. It describes what is recorded during an investigation,
 what that record makes possible, and where the limits of reproducibility lie.
 
 ## Three records

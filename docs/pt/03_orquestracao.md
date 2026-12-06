@@ -1,6 +1,6 @@
 # 03. Orquestração e execução adaptativa
 
-Este documento desenvolve a Seção 4.3. Descreve o laço de execução, o despacho de
+Este documento desenvolve a Seção 3.3. Descreve o laço de execução, o despacho de
 operações tipadas e as formas específicas pelas quais o sistema se adapta quando um passo
 falha.
 
