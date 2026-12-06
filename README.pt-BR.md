@@ -5,40 +5,65 @@ Este repositório reúne o material suplementar do manuscrito
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> (em preparação para a *Nature Machine Intelligence*; composto com a classe
-> `article` do LaTeX)
+> Segunda versão do preprint, depositada no medRxiv; composta com a classe `article`
+> do LaTeX. O DOI do medRxiv é acrescentado aqui quando for atribuído.
 
-Versão em inglês: [README.md](README.md). Todos os documentos deste repositório
-existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo em
-`docs/en/` e `docs/pt/`.
+Versão em inglês: [README.md](README.md). Os documentos metodológicos em `docs/en/` e
+`docs/pt/` existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo.
+Quais documentos estão bilíngues hoje, e quais ainda não estão, é dito explicitamente em
+[`docs/README.md`](docs/README.md), em vez de ser presumido aqui.
 
 ---
+
+## Numeração das seções
+
+O repositório está alinhado com a versão atual do manuscrito:
+
+| # | Seção |
+| --- | --- |
+| 1 | Introdução |
+| 2 | Inteligência Epidemiológica Generalizada |
+| 3 | Implementação: EpidBot (3.1 a 3.4) |
+| 4 | Inteligência Epidemiológica Generalizada na Prática (4.1 a 4.4) |
+| 5 | Discussão |
+| 6 | Limitações |
+| 7 | Conclusão |
+
+Os Trabalhos Relacionados foram incorporados à Introdução nesta versão, de modo que
+todas as seções a partir da antiga Seção 3 desceram uma posição. **Os nomes de arquivo
+e de diretório que carregam um `5` foram mantidos de propósito** —
+`section_05_deployment_and_use/`, `SECTION_5_*.csv`, `SECTION5_METHODS.md`, `t5_*.tex`,
+`fig5_*.png`, `reproduce_section5.py` — porque renomeá-los quebraria todos os links e
+todos os scripts do repositório. Esses nomes documentam a **Seção 4**. O texto dentro
+deles foi renumerado; os nomes não. Os identificadores de afirmação em
+`SECTION_5_EVIDENCE_MATRIX.csv` mantêm o prefixo histórico `C5.x.y` pelo mesmo motivo,
+e a coluna `subsection` carrega o número atual.
 
 ## 1. O que há aqui
 
 | Item | Onde | Corresponde a |
 | --- | --- | --- |
-| Documentação das quatro camadas arquiteturais | `docs/pt/01_arquitetura.md` | Seção 4.1 |
-| Como um pedido em linguagem natural vira um plano analítico | `docs/pt/02_do_pedido_ao_plano.md` | Seção 4.2 |
-| Orquestração, despacho de ferramentas e reparo adaptativo | `docs/pt/03_orquestracao.md` | Seção 4.3 |
-| Proveniência, rastreabilidade e reprodutibilidade | `docs/pt/04_rastreabilidade.md` | Seção 4.4 |
-| Famílias de dados alcançáveis pelo sistema | `docs/pt/05_fontes_de_dados.md` | Seção 4.1 |
-| Ética, proteção de dados e limitações conhecidas | `docs/pt/06_etica_e_limitacoes.md` | Seções 4.4 e 6 |
+| Documentação das quatro camadas arquiteturais | `docs/pt/01_arquitetura.md` | Seção 3.1 |
+| Como um pedido em linguagem natural vira um plano analítico | `docs/pt/02_do_pedido_ao_plano.md` | Seção 3.2 |
+| Orquestração, despacho de ferramentas e reparo adaptativo | `docs/pt/03_orquestracao.md` | Seção 3.3 |
+| Proveniência, rastreabilidade e reprodutibilidade | `docs/pt/04_rastreabilidade.md` | Seção 3.4 |
+| Famílias de dados alcançáveis pelo sistema | `docs/pt/05_fontes_de_dados.md` | Seção 3.1 |
+| Ética, proteção de dados e limitações conhecidas | `docs/pt/06_etica_e_limitacoes.md` | Seções 3.4 e 6 (Limitações) |
 | Figura 1 — arcabouço conceitual do GEI, em PDF, SVG e PNG 600 dpi | `figures/manuscript/figure1_gei_framework.*` | Figura 1 |
 | Figura 2 — arquitetura do EpidBot, em PDF, SVG e PNG 600 dpi | `figures/manuscript/figure2_epidbot_architecture.*` | Figura 2 |
 | Gerador das Figuras 1 e 2 e o relatório de layout que ele produz | `figures/manuscript/src/gei_figures.py`, `figures/manuscript/verification/layout_report.txt` | Figuras 1 e 2 |
 | Figura da arquitetura renderizada com Graphviz (legada, substituída pela Figura 2, mantida por histórico) | `docs/figures/fig_architecture.png` | Figura 4 |
-| Evidência agregada de uso | `data/*.csv` | Seção 5 |
-| Corpus codificado de prompts, marginais de capacidade e figuras de auditoria | `data/audit/`, `figures/audit/` | Seções 4.4 e 5 |
-| Código que reconstrói cada tabela a partir dos agregados | `analysis/` | Seção 5 |
+| Evidência agregada de uso | `data/*.csv` | Seção 4 |
+| Corpus codificado de prompts, marginais de capacidade e figuras de auditoria | `data/audit/`, `figures/audit/` | Seções 3.4 e 4 |
+| Código que reconstrói cada tabela a partir dos agregados | `analysis/` | Seção 4 |
 | Tabelas em LaTeX prontas para colar no manuscrito | `supplementary/*.tex` | Tabelas suplementares S1 a S3 |
-| Implementação de referência da pseudonimização | `analysis/pseudonymise_groups.py` | Seção 3.1 |
-| Pacote de evidências da Seção 5: quatro subseções, métodos, auditoria de consistência, registro de proveniência e política de divulgação | `section_05_deployment_and_use/` | Seção 5 |
-| Figuras da Seção 5 (PNG 300 dpi + PDF vetorial) e tabelas LaTeX | `section_05_deployment_and_use/figures/`, `tables/` | Seção 5 |
-| Scripts que reconstroem cada tabela e figura da Seção 5 | `section_05_deployment_and_use/scripts/` | Seção 5 |
-| Guia de redação da Seção 5 e matriz de afirmação-evidência | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Seção 5 |
-| Inventário de materiais: cada figura, tabela e arquivo derivado, e se o manuscrito o utiliza | `SECTION_5_MATERIAL_INVENTORY.csv` | Seção 5 |
-| Segundo caso real (mortalidade por câncer de mama e colo do útero, Joinville) | [joyfigueiro/missing-years-joinville](https://github.com/joyfigueiro/missing-years-joinville) | Seção 5.4 |
+| Implementação de referência da pseudonimização | `analysis/pseudonymise_groups.py` | Seções 3.1 e 4.1 |
+| Pacote de evidências da Seção 4: quatro subseções, métodos, auditoria de consistência, registro de proveniência e política de divulgação | `section_05_deployment_and_use/` | Seção 4 |
+| Figuras da Seção 4 (PNG 300 dpi + PDF vetorial) e tabelas LaTeX | `section_05_deployment_and_use/figures/`, `tables/` | Seção 4 |
+| Scripts que reconstroem cada tabela e figura da Seção 4 | `section_05_deployment_and_use/scripts/` | Seção 4 |
+| Guia de redação da Seção 4 e matriz de afirmação-evidência | `SECTION_5_WRITING_GUIDE.md`, `SECTION_5_EVIDENCE_MATRIX.csv` | Seção 4 |
+| Inventário de materiais: cada figura, tabela e arquivo derivado, e se o manuscrito o utiliza | `SECTION_5_MATERIAL_INVENTORY.csv` | Seção 4 |
+| Segundo caso real (mortalidade por câncer de mama e colo do útero, Joinville) | [joyfigueiro/missing-years-joinville](https://github.com/joyfigueiro/missing-years-joinville) | Seção 4.4 |
 
 **Pipeline das figuras.** As Figuras 1 e 2 saem de um único script, com 183 mm de
 largura (coluna dupla), e são publicadas como PDF vetorial, SVG editável e PNG 600 dpi —
@@ -56,12 +81,12 @@ O código-fonte da aplicação EpidBot não é distribuído neste repositório. 
 distribui é (i) a documentação que descreve a arquitetura, (ii) a evidência agregada
 que sustenta a análise de uso e (iii) o código que transforma essa evidência nas
 tabelas relatadas no manuscrito. Qualquer leitor pode, portanto, verificar a
-aritmética e as escolhas de agregação por trás de cada número da Seção 5 sem acesso
+aritmética e as escolhas de agregação por trás de cada número da Seção 4 sem acesso
 ao sistema em produção.
 
-## 3. Seção 5 — pacote de evidências
+## 3. Seção 4 — pacote de evidências
 
-A Seção 5 pergunta o que o registro operacional mostra quando a arquitetura é usada.
+A Seção 4 pergunta o que o registro operacional mostra quando a arquitetura é usada.
 A evidência não é um conjunto de estudos de caso construídos: é o registro operacional de
 uma plataforma em operação (237 contas ativas, 667 sessões, 6.967 mensagens) ao longo da
 janela que vai de 28 de março a 10 de novembro de 2026, junto com 186 pedidos de usuário
@@ -72,9 +97,9 @@ codificados individualmente, mais uma cadeia analítica externa reprodutível.
 de calendário incluindo os dois extremos**. As duas contagens descrevem uma única janela;
 o manuscrito usa uma delas e nunca as duas na mesma frase.
 
-A Seção 5 tem quatro subseções — Padrões de Implantação e Uso (5.1), Pedidos
-Epidemiológicos e Objetivos Analíticos (5.2), Composição das Capacidades do GEI (5.3) e
-GEI em Cenários Reais (5.4). O pacote de evidências mantém cinco pastas numeradas; o
+A Seção 4 tem quatro subseções — Padrões de Implantação e Uso (4.1), Pedidos
+Epidemiológicos e Objetivos Analíticos (4.2), Composição das Capacidades do GEI (4.3) e
+GEI em Cenários Reais (4.4). O pacote de evidências mantém cinco pastas numeradas; o
 mapeamento entre pastas e subseções está em
 [`section_05_deployment_and_use/README.md`](section_05_deployment_and_use/README.md).
 
@@ -129,7 +154,7 @@ permanecem, para que as decisões continuem auditáveis.
 
 ### O segundo caso real: Missing Years / Joinville (repositório externo)
 
-A Seção 5.4 se apoia em dois casos arquivados. O primeiro é a investigação de $R_t$ de
+A Seção 4.4 se apoia em dois casos arquivados. O primeiro é a investigação de $R_t$ de
 dengue em Ipiranga, em `case_studies/01_ipiranga_dengue_rt/` (nível de evidência E1). O
 segundo é a análise Missing Years da mortalidade prematura por câncer de mama e de colo
 do útero em mulheres de Joinville (SC), 2020–2024, que fica em repositório próprio:
@@ -157,11 +182,11 @@ manuscrito efetivamente cita, está em
 
 `reproduce_section5.py` recalcula cada estatística de prompt a partir do corpus
 granular e compara com as marginais arquivadas. Qualquer divergência é reportada como
-falha, e não resolvida em silêncio. Uma versão anterior da Seção 5 citava o valor de
+falha, e não resolvida em silêncio. Uma versão anterior da Seção 4 citava o valor de
 10.863, que não aparece em nenhum arquivo deste repositório; a auditoria registra por
 quê e o que usar no lugar.
 
-Uma convenção é deliberadamente relaxada aqui: o pacote da Seção 5 está por ora apenas em
+Uma convenção é deliberadamente relaxada aqui: o pacote da Seção 4 está por ora apenas em
 inglês, porque é revisado diariamente enquanto a seção é escrita. A regra bilíngue
 continua valendo para `docs/en/` e `docs/pt/`.
 
@@ -208,7 +233,10 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r analysis/requirements.txt
 python analysis/build_usage_tables.py --input data --output supplementary
 
-# Seção 5: reconstruir todas as tabelas e depois todas as figuras
+# Confere a própria documentação: numeração de seções, links relativos e caminhos
+python analysis/check_references.py --repo-root .
+
+# Seção 4: reconstruir todas as tabelas e depois todas as figuras
 python section_05_deployment_and_use/scripts/reproduce_section5.py
 python section_05_deployment_and_use/scripts/make_section5_figures.py
 
@@ -222,7 +250,7 @@ python figures/manuscript/src/gei_figures.py figures/manuscript
 excede o total geral) e grava as três tabelas LaTeX em `supplementary/`. A saída
 esperada para os dados atuais está em `supplementary/EXPECTED_OUTPUT.md`.
 
-`reproduce_section5.py` faz o mesmo para a Seção 5: recalcula as estatísticas de prompt
+`reproduce_section5.py` faz o mesmo para a Seção 4: recalcula as estatísticas de prompt
 a partir de `data/audit/EXPORT_prompts_anonymised.csv`, compara cada resultado com a
 marginal arquivada, grava 18 tabelas derivadas e 12 tabelas LaTeX, e termina com erro se
 algo divergir. Dez verificações passam; três verificações de disponibilidade falham por
@@ -238,8 +266,13 @@ extração agregou o log de sessões e descartou identificadores, e apenas agreg
 saíram do ambiente de produção. Os rótulos dos grupos foram substituídos por códigos
 atribuídos em ordem aleatória antes da publicação, e taxas por conta são omitidas para
 grupos com menos de seis contas, de modo que nenhuma célula descreve uma ou duas contas
-identificáveis. O material é compatível com a Lei Geral de Proteção de Dados
-(Lei 13.709/2018) porque não contém dado pessoal na definição do Artigo 5º, I.
+identificáveis. Nenhuma aprovação ética, dispensa de apreciação ética ou determinação jurídica formal é
+afirmada neste repositório. O material é publicado como agregado administrativo, e saber
+se alguma parte dele constitui dado pessoal na Lei Geral de Proteção de Dados
+(Lei 13.709/2018) é uma determinação das instituições responsáveis pela operação e por
+esta publicação, não uma conclusão declarada aqui. O que foi feito com os dados está
+descrito acima e em `methodology/DISCLOSURE.md`; o que foi formalmente decidido sobre
+ele não está registrado neste repositório.
 
 A declaração completa — incluindo o inventário dos dois arquivos que contêm texto
 originado de uma interação real, a regra de que pedidos fora de escopo nunca são citados

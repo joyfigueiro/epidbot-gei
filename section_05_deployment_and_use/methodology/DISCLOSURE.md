@@ -2,7 +2,7 @@
 
 This document states what this repository publishes about users, what it deliberately
 does not publish, and which files contain text that originated in a real interaction.
-It exists because the Section 5 evidence comes from an operational system, and the
+It exists because the Section 4 evidence comes from an operational system, and the
 boundary between "aggregate evidence" and "somebody's conversation" has to be written
 down rather than assumed.
 
@@ -110,7 +110,7 @@ appear only as a count (9, 4.8 % of 186) and as a category share within a contex
 
 ## 5. Residual re-identification risk
 
-Two cells in Section 5 are more exposed than the rest, and the manuscript should treat
+Two cells in Section 4 are more exposed than the rest, and the manuscript should treat
 them carefully:
 
 1. **The international context stratum** has 17 eligible prompts. In a platform with

@@ -1,8 +1,8 @@
-# 5.1 Deployment and Usage Patterns — part 1: who used the platform
+# 4.1 Deployment and Usage Patterns — part 1: who used the platform
 
 **Question.** Who used the platform, and in which contexts?
 
-> This folder supplies the first half of §5.1. The second half — rhythm,
+> This folder supplies the first half of §4.1. The second half — rhythm,
 > concentration and conversational depth — is in
 > [`../02_patterns_of_platform_use/`](../02_patterns_of_platform_use/).
 

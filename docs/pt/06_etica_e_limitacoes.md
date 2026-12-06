@@ -1,7 +1,7 @@
 # 06. Ética, proteção de dados e limitações
 
 Este documento declara como os dados pessoais são tratados, onde termina o escopo do
-sistema e quais limitações devem ser lidas junto com os resultados da Seção 5.
+sistema e quais limitações devem ser lidas junto com os resultados da Seção 4.
 
 ## Dados pessoais
 
@@ -15,9 +15,10 @@ Os rótulos dos grupos foram substituídos por códigos atribuídos em ordem ale
 antes da publicação, de modo que nem os códigos nem a ordem das linhas carregam
 informação sobre tamanho, escopo ou cronologia. O número de contas ativas é apresentado
 em faixas, e taxas por conta são omitidas para grupos com menos de seis contas, de modo
-que nenhuma célula publicada descreve uma ou duas contas identificáveis. O material é
-compatível com a Lei Geral de Proteção de Dados porque não
-contém dado pessoal na definição do Artigo 5º, I. Usuários são identificados nos relatórios
+que nenhuma célula publicada descreve uma ou duas contas identificáveis. Nenhuma aprovação ética, dispensa de apreciação ética ou determinação jurídica formal
+é afirmada neste documento: saber se alguma parte deste material constitui dado pessoal
+na Lei Geral de Proteção de Dados (Lei 13.709/2018) é uma determinação das instituições
+responsáveis pela operação e por esta publicação, não uma conclusão declarada aqui. Usuários são identificados nos relatórios
 internos apenas para fins administrativos, e esses relatórios não fazem parte deste
 repositório.
 

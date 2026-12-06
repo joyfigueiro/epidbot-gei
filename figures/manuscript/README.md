@@ -4,9 +4,8 @@ Manuscript: **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 Epidemiological Investigation**
 Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
 
-Target journal: *Nature Machine Intelligence*. The manuscript is typeset with the
-LaTeX `article` class, and both figures are built at **183 mm** width (double
-column). Portuguese version: [LEIAME.md](LEIAME.md).
+Second version of the preprint (medRxiv). The manuscript is typeset with the LaTeX
+`article` class, and both figures are built at **183 mm** width (double column). Portuguese version: [LEIAME.md](LEIAME.md).
 
 ---
 

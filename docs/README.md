@@ -29,30 +29,30 @@ dot -Tpng figures/src/fig_architecture.dot -o figures/fig_architecture.png
 como Figura 4 no manuscrito. A fonte Graphviz está em
 `figures/src/fig_architecture.dot` e pode ser renderizada com o comando acima.
 
-## Section 5 documentation / Documentação da Seção 5
+## Section 4 documentation / Documentação da Seção 4
 
-The Section 5 evidence package is documented in
+The Section 4 evidence package is documented in
 [`../section_05_deployment_and_use/`](../section_05_deployment_and_use/), starting from
 its `README.md`, with methods in `methodology/SECTION5_METHODS.md`, the consistency audit
 in `methodology/CONSISTENCY_AUDIT.md`, the register of what could not be recovered in
 `methodology/PROVENANCE_REGISTER.md`, and the data-protection statement in
 `methodology/DISCLOSURE.md`.
 
-**Language exception.** Unlike the documents above, the Section 5 package is currently
+**Language exception.** Unlike the documents above, the Section 4 package is currently
 English-only. It feeds an English manuscript, it is revised daily during writing, and
 keeping two parallel versions in sync at that cadence would create drift. Portuguese
-versions will be produced once Section 5 is frozen. The bilingual convention continues
+versions will be produced once Section 4 is frozen. The bilingual convention continues
 to hold for every document listed in the table above.
 
-O pacote de evidências da Seção 5 está documentado em
+O pacote de evidências da Seção 4 está documentado em
 [`../section_05_deployment_and_use/`](../section_05_deployment_and_use/), a partir do
 `README.md`, com os métodos em `methodology/SECTION5_METHODS.md`, a auditoria de
 consistência em `methodology/CONSISTENCY_AUDIT.md`, o registro do que não pôde ser
 recuperado em `methodology/PROVENANCE_REGISTER.md` e a declaração de proteção de dados em
 `methodology/DISCLOSURE.md`.
 
-**Exceção de idioma.** Diferentemente dos documentos acima, o pacote da Seção 5 está
+**Exceção de idioma.** Diferentemente dos documentos acima, o pacote da Seção 4 está
 por ora apenas em inglês. Ele alimenta um manuscrito em inglês e é revisado diariamente
 durante a redação; manter duas versões paralelas nessa cadência criaria divergência. As
-versões em português serão produzidas quando a Seção 5 estiver congelada. A convenção
+versões em português serão produzidas quando a Seção 4 estiver congelada. A convenção
 bilíngue continua valendo para todos os documentos da tabela acima.

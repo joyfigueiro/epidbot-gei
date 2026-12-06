@@ -1,6 +1,6 @@
 # 02. Do pedido ao plano analítico
 
-Este documento desenvolve a Seção 4.2. Descreve a sequência pela qual um pedido
+Este documento desenvolve a Seção 3.2. Descreve a sequência pela qual um pedido
 epidemiológico em linguagem natural se torna um plano executável e os pontos em que o
 sistema para para perguntar em vez de adivinhar.
 

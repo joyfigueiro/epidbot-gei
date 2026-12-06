@@ -1,6 +1,6 @@
 # 01. Arquitetura e integração
 
-Este documento desenvolve a Seção 4.1 do manuscrito. Descreve as quatro camadas do
+Este documento desenvolve a Seção 3.1 do manuscrito. Descreve as quatro camadas do
 sistema, a razão de mantê-las separadas e as duas decisões de projeto que sustentam a
 maior parte do peso arquitetural: a camada de capacidades baseada em contratos e a
 integração de fontes de dados baseada em descritores.

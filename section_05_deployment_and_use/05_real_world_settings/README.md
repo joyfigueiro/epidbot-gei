@@ -1,4 +1,4 @@
-# 5.4 GEI in Real-World Settings
+# 4.4 GEI in Real-World Settings
 
 **Question.** What does Generalized Epidemic Intelligence look like when it is
 actually used?
@@ -116,7 +116,7 @@ in four different workspace groups, internal included. Two smaller categories �
 artifact persistence and artifact retrieval — are the same failure seen from both
 sides: things were produced and could not be found again.
 
-This is the strongest material in §5.4 for the Discussion, because it is a
+This is the strongest material in §4.4 for the Discussion, because it is a
 substantive finding about what users of an agentic epidemiological system worry about,
 and it is measurable.
 

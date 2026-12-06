@@ -1,7 +1,7 @@
 # `data/audit/` — data dictionary
 
 This folder holds the coded prompt corpus and the aggregates derived from it. It is
-the evidentiary base for Sections 4.4 and 5 of the manuscript.
+the evidentiary base for Sections 3.4 and 4 of the manuscript.
 
 Two things are worth knowing before using any file here:
 
@@ -37,7 +37,7 @@ Codebook and decision rules:
 `../section_05_deployment_and_use/03_epidemiological_requests/CODING_GUIDE.md`.
 
 **Eligibility rule.** A request is GEI-eligible when `objective != "OOS"` **and**
-`caps != "S"`. This yields 141 of 186. It is the denominator for every §5.3 statistic.
+`caps != "S"`. This yields 141 of 186. It is the denominator for every §4.3 statistic.
 Three requests carry GEI codes *and* are out of scope; they are excluded by objective.
 
 The two exclusions use two different variables, and the distinction matters: 9 requests

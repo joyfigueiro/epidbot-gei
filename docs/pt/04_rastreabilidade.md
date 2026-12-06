@@ -1,6 +1,6 @@
 # 04. Rastreabilidade e reprodutibilidade
 
-Este documento desenvolve a Seção 4.4. Descreve o que é registrado durante uma
+Este documento desenvolve a Seção 3.4. Descreve o que é registrado durante uma
 investigação, o que esse registro torna possível e onde ficam os limites da
 reprodutibilidade.
 

@@ -1,8 +1,15 @@
-# Section 5 — Generalized Epidemic Intelligence in practice
+# Section 4 — Generalized Epidemic Intelligence in practice
 
-This folder holds the evidence for Section 5 of the manuscript. Section 4 explains
-*how* EpidBot works; Section 5 asks *what the record shows when the architecture is
+This folder holds the evidence for Section 4 of the manuscript. Section 3 explains
+*how* EpidBot works; Section 4 asks *what the record shows when the architecture is
 actually used*.
+
+> **About the `5` in the folder and file names.** The manuscript merged Related Work
+> into the Introduction, so the section documented here moved from 5 to 4. The names
+> (`section_05_deployment_and_use/`, `SECTION5_METHODS.md`, `t5_*.tex`, `fig5_*.png`,
+> `reproduce_section5.py`) were kept unchanged so that no link and no script breaks;
+> the prose inside them was renumbered. `5` in a name is history, not a claim about
+> the current manuscript.
 
 The evidence base is not a set of constructed case studies. It is the operational
 record of a live platform — 237 active accounts, 667 sessions and 6,967 messages over
@@ -17,18 +24,18 @@ individually coded user requests.
 > the manuscript states one of them and never both in the same sentence. See
 > [`methodology/PROVENANCE_REGISTER.md`](methodology/PROVENANCE_REGISTER.md) §P5.
 
-## The argument of Section 5 — definitive subsection structure
+## The argument of Section 4 — definitive subsection structure
 
-Section 5 has four subsections. The evidence package keeps five folders, because the
+Section 4 has four subsections. The evidence package keeps five folders, because the
 first subsection draws on two distinct bodies of evidence; the mapping is explicit so
 that no reader has to guess which folder feeds which subsection.
 
 | Subsection | Question | Evidence folder(s) | Status |
 | --- | --- | --- | --- |
-| **5.1 Deployment and Usage Patterns** | Who used it, in which contexts, and how was that use distributed? | `01_deployment_and_user_base/` + `02_patterns_of_platform_use/` | counts verified; geography unavailable; no time series |
-| **5.2 Epidemiological Requests and Analytical Objectives** | What were users trying to accomplish? | `03_epidemiological_requests/` | verified; sampling undocumented; coding provenance partial |
-| **5.3 Composition of GEI Capabilities** | How were the five areas combined in real requests? | `04_gei_capability_composition/` | verified to the last cell |
-| **5.4 GEI in Real-World Settings** | What does use look like in a real setting? | `05_real_world_settings/` + the external `missing-years-joinville` repository | one traced exemplar (E1) plus one external chain (E2) |
+| **4.1 Deployment and Usage Patterns** | Who used it, in which contexts, and how was that use distributed? | `01_deployment_and_user_base/` + `02_patterns_of_platform_use/` | counts verified; geography unavailable; no time series |
+| **4.2 Epidemiological Requests and Analytical Objectives** | What were users trying to accomplish? | `03_epidemiological_requests/` | verified; sampling undocumented; coding provenance partial |
+| **4.3 Composition of GEI Capabilities** | How were the five areas combined in real requests? | `04_gei_capability_composition/` | verified to the last cell |
+| **4.4 GEI in Real-World Settings** | What does use look like in a real setting? | `05_real_world_settings/` + the external `missing-years-joinville` repository | one traced exemplar (E1) plus one external chain (E2) |
 
 The two folder-to-subsection merges are deliberate:
 
@@ -44,11 +51,11 @@ The two folder-to-subsection merges are deliberate:
 
 ```
 section_05_deployment_and_use/
-├── 01_deployment_and_user_base/      README.md, derived/          -> 5.1
-├── 02_patterns_of_platform_use/      README.md, derived/          -> 5.1
-├── 03_epidemiological_requests/      README.md, CODING_GUIDE.md   -> 5.2
-├── 04_gei_capability_composition/    README.md, derived/          -> 5.3
-├── 05_real_world_settings/           README.md, EXAMPLE_INVENTORY -> 5.4
+├── 01_deployment_and_user_base/      README.md, derived/          -> 4.1
+├── 02_patterns_of_platform_use/      README.md, derived/          -> 4.1
+├── 03_epidemiological_requests/      README.md, CODING_GUIDE.md   -> 4.2
+├── 04_gei_capability_composition/    README.md, derived/          -> 4.3
+├── 05_real_world_settings/           README.md, EXAMPLE_INVENTORY -> 4.4
 ├── methodology/                      SECTION5_METHODS.md, CONSISTENCY_AUDIT.md,
 │                                     VERIFICATION_REPORT.md, PROVENANCE_REGISTER.md,
 │                                     DISCLOSURE.md
@@ -100,7 +107,7 @@ documentation.
 
 ## Evidence levels
 
-Every example in Section 5 carries one of these labels, and the distinction is stated
+Every example in Section 4 carries one of these labels, and the distinction is stated
 in the text rather than blurred:
 
 | Level | Meaning | Present in the repository |
@@ -118,7 +125,7 @@ it cannot support claims about execution any more than E3 can.
 
 1. **Requested composition is not executed composition.** The corpus records what
    users asked for. It does not record which tools ran, whether the run succeeded, or
-   what came out. §5.3 describes demand; §5.4 shows execution in two places and says
+   what came out. §4.3 describes demand; §4.4 shows execution in two places and says
    which parts of each are archived.
 2. **The record shows process, not outcome.** Sessions happened and requests were
    made. That is all the log supports, and
@@ -134,7 +141,7 @@ it cannot support claims about execution any more than E3 can.
 | Archived marginals | `data/audit/capability_prevalence*.csv`, `cooccurrence.csv`, `ncap_distribution.csv`, `objectives.csv`, `scope_profile.csv` | verification targets |
 | Derived | `*/derived/*.csv` | rebuilt from the granular record |
 | Rendered | `tables/*.tex`, `figures/*` | manuscript inputs |
-| External | `missing-years-joinville` (`results/`, `figures/`, `scripts/`) | §5.4 second case; linked, not copied |
+| External | `missing-years-joinville` (`results/`, `figures/`, `scripts/`) | §4.4 second case; linked, not copied |
 
 Discrepancies found while reconciling these layers are itemised, with recommended
 actions, in [`methodology/CONSISTENCY_AUDIT.md`](methodology/CONSISTENCY_AUDIT.md).
@@ -143,9 +150,9 @@ What could not be recovered about how the evidence was produced is itemised in
 published about users, and what deliberately is not, is in
 [`methodology/DISCLOSURE.md`](methodology/DISCLOSURE.md).
 
-## 5.4 — the second real-world case: Missing Years / Joinville
+## 4.4 — the second real-world case: Missing Years / Joinville
 
-Section 5.4 is not limited to the Ipiranga trace. The Missing Years investigation —
+Section 4.4 is not limited to the Ipiranga trace. The Missing Years investigation —
 premature mortality from breast (C50) and cervical (C53) cancer among women in
 Joinville (SC), 2020–2024 — is archived, with data, scripts, results and verification
 logs, in a separate repository:

@@ -1,6 +1,6 @@
 # 01. Architecture and integration
 
-This document expands Section 4.1 of the manuscript. It describes the four layers of
+This document expands Section 3.1 of the manuscript. It describes the four layers of
 the system, the reason they are kept separate, and the two design decisions that carry
 most of the architectural weight: the contract-based capability layer and the
 descriptor-based integration of data sources.

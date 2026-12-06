@@ -1,6 +1,6 @@
-# Section 5 — methods
+# Section 4 — methods
 
-This document specifies how every number in Section 5 was produced. It is written
+This document specifies how every number in Section 4 was produced. It is written
 so that a referee can reconstruct the analysis from the repository alone, and so
 that the authors can lift the relevant passages into the manuscript Methods.
 
@@ -12,7 +12,7 @@ prompt corpus in `data/audit/EXPORT_prompts_anonymised.csv`.
 
 ## 1. Design
 
-Section 5 is an **observational study of a deployed system**. There is no
+Section 4 is an **observational study of a deployed system**. There is no
 intervention, no control condition and no randomisation. What is measured is what
 users asked and how much activity the platform carried, over a fixed calendar
 window.
@@ -21,20 +21,20 @@ The study answers four descriptive questions:
 
 | Subsection | Question | Unit of analysis |
 | --- | --- | --- |
-| 5.1 Deployment and Usage Patterns | Who used the platform, in which contexts, and how was that use distributed? | account, session, message, weekday, workspace group |
-| 5.2 Epidemiological Requests and Analytical Objectives | What did users try to accomplish? | coded prompt |
-| 5.3 Composition of GEI Capabilities | How were GEI capabilities combined in real requests? | coded prompt |
-| 5.4 GEI in Real-World Settings | What does use look like in a real setting? | investigation |
+| 4.1 Deployment and Usage Patterns | Who used the platform, in which contexts, and how was that use distributed? | account, session, message, weekday, workspace group |
+| 4.2 Epidemiological Requests and Analytical Objectives | What did users try to accomplish? | coded prompt |
+| 4.3 Composition of GEI Capabilities | How were GEI capabilities combined in real requests? | coded prompt |
+| 4.4 GEI in Real-World Settings | What does use look like in a real setting? | investigation |
 
 An earlier draft of this document split "deployment" and "patterns of use" into two
-subsections (5.1 and 5.2). They are merged here, and every later subsection therefore
-moves up by one: the objective analysis is §5.2, capability composition is §5.3, and
-real-world settings is §5.4. The evidence folders keep their original numbering
+subsections (4.1 and 4.2). They are merged here, and every later subsection therefore
+moves up by one: the objective analysis is §4.2, capability composition is §4.3, and
+real-world settings is §4.4. The evidence folders keep their original numbering
 (`01_` … `05_`); the mapping is in
 [`../README.md`](../README.md).
 
 Because the design is descriptive, no causal language is warranted anywhere in
-Section 5. Adoption growth, for instance, cannot be separated from capability
+Section 4. Adoption growth, for instance, cannot be separated from capability
 release: the platform was under active development throughout the window, so a
 rise in activity is a joint effect of both.
 
@@ -65,7 +65,7 @@ The session log was extracted four times (`data/usage_snapshots.csv`):
 | S3 | 2026-11-10 18:51 | 667 | 6,961 | 237 | 994 |
 | S4 | 2026-11-10 23:55 | 667 | 6,967 | 237 | 995 |
 
-**S4 is the reference extraction for all Section 5 numbers.** The four
+**S4 is the reference extraction for all Section 4 numbers.** The four
 extractions are *four views of one accumulating database*, not four independent
 samples. They must never be pooled, summed or treated as replicates. S1 and S2
 are identical because the window closed the previous day; S3 and S4 differ by six
@@ -99,7 +99,7 @@ reported under one number.
 | Tool call | One invocation of an analytical tool by the system | **not archived** (see §7) |
 | Artifact | Plot, report, dataset or dashboard produced by a session | **not archived** (see §7) |
 
-Two ratios follow directly and appear in Table 5.11: 10.45 messages per session
+Two ratios follow directly and appear in Table 4.11: 10.45 messages per session
 and 29.4 messages per active account. Neither is a measure of effort or quality.
 
 Note that *messages* counts assistant turns as well as user turns. A high
@@ -128,7 +128,7 @@ recovered.** The corpus is therefore treated as a *purposive sample of requests*
 not as a probability sample of the 995 questions in the window. Two consequences
 follow, and both must appear in the manuscript:
 
-1. No count in Sections 5.3 and 5.4 may be reported as "of all user requests". The
+1. No count in Sections 4.3 and 4.4 may be reported as "of all user requests". The
    correct phrasing is "of the 186 coded requests".
 2. No inferential test (confidence interval, chi-square, test of trend) is
    appropriate, because the selection mechanism is unknown.
@@ -140,10 +140,10 @@ prompt-level percentage is a description of the corpus, nothing more.
 
 Seven capability codes and ten objective codes are defined in
 [`../03_epidemiological_requests/CODING_GUIDE.md`](../03_epidemiological_requests/CODING_GUIDE.md).
-The GEI codes map one-to-one onto the five functional areas defined in Section 3
+The GEI codes map one-to-one onto the five functional areas defined in Section 2
 of the manuscript:
 
-| Code | Section 3 area |
+| Code | Section 2 area |
 | --- | --- |
 | `I` | Integration of heterogeneous data sources |
 | `K` | Access to scientific knowledge |
@@ -171,11 +171,11 @@ The appropriate remedies, in order of cost, are: (i) state the limitation and
 report the coding guide alongside the corpus, which is what this repository now
 does; (ii) have a second coder re-code a random subsample of 40 prompts and report
 Cohen's kappa; (iii) full double coding. Option (ii) is achievable before
-submission and would materially strengthen §5.3.
+submission and would materially strengthen §4.3.
 
 ### 4.5 Eligibility rule for the capability analysis
 
-This rule determines the denominator 141 that appears throughout §5.3, and it was
+This rule determines the denominator 141 that appears throughout §4.3, and it was
 applied in the earlier analysis but documented nowhere. A coded prompt is
 **GEI-eligible** when it is *neither*:
 
@@ -217,8 +217,8 @@ against two different bases:
 - **41.8 %** = 59 / 141, over the eligible prompts.
 - **27.9 % to 37.8 %** = e.g. 17 / 45, over *all* prompts observed in a context.
 
-Both are legitimate; reporting them under the same label is not. Section 5.3 uses
-**the eligible base (141)** everywhere, and Table 5.6 reports within-context
+Both are legitimate; reporting them under the same label is not. Section 4.3 uses
+**the eligible base (141)** everywhere, and Table 4.6 reports within-context
 percentages explicitly as "of the eligible prompts in that context", with the
 per-context `n` shown. The all-prompt version is retained in
 `context_profile.csv` (columns suffixed `_of_all`) for transparency but should not
@@ -298,9 +298,9 @@ evidence, and the manuscript must respect it.
 | --- | --- | --- |
 | Tool calls per functional category | No tool-call extract exists in the repository | The "10,863 tool calls across 36 categories" figure is unsupported and must be removed (§8) |
 | Growth over time | Only four cumulative snapshots and a weekday rhythm | No trend statement is possible |
-| Geographic or institutional distribution | Withheld by design at pseudonymisation | §5.1 cannot report geography |
+| Geographic or institutional distribution | Withheld by design at pseudonymisation | §4.1 cannot report geography |
 | Artifacts produced (plots, reports, datasets) | Not archived | Requests cannot be matched to deliverables |
-| Completion or success of a session | Log records turns, not outcomes | §5 makes process claims only |
+| Completion or success of a session | Log records turns, not outcomes | §4 makes process claims only |
 | Accuracy of the answers | No benchmark, no reference answers | Evaluation is future work, stated in `docs/en/06_ethics_and_limitations.md` |
 | Inter-rater reliability | Single coding pass | §4.4 applies |
 
@@ -308,7 +308,7 @@ evidence, and the manuscript must respect it.
 
 ## 8. The 10,863 figure
 
-An earlier draft reported **10,863** twice, once as "consultations" (in what is now §5.1) and once
+An earlier draft reported **10,863** twice, once as "consultations" (in what is now §4.1) and once
 as "tool calls across 36 functional categories". The number is **not reproducible
 from any table in this repository**, and it cannot be both quantities.
 
@@ -336,15 +336,15 @@ Two residual risks must be acknowledged in the manuscript:
 
 1. **Small-group inference.** A context stratum with 17 to 19 eligible prompts
    (`External - international`) may correspond to a small number of institutions.
-   Percentages in Table 5.6 for that stratum are the most re-identification-prone
-   cell in Section 5.
+   Percentages in Table 4.6 for that stratum are the most re-identification-prone
+   cell in Section 4.
 2. **Verbatim prompts.** The coded corpus stores codes, not text, which is what
    makes it publishable. Any verbatim request quoted in the manuscript must be
    checked individually: some requests in the sample are personal medical queries
    and are not quotable in any form.
 
 The corpus contains out-of-scope requests by design, because demonstrating that
-scope boundaries are tested is one of the empirical points of §5.4. Quoting one
+scope boundaries are tested is one of the empirical points of §4.4. Quoting one
 requires paraphrase, not redaction.
 
 ---
