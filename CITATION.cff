@@ -3,10 +3,19 @@ message: "If you use this material, please cite the manuscript and this reposito
 title: "Supplementary material for: Generalized Epidemic Intelligence: A Framework for AI-Assisted Epidemiological Investigation"
 type: software
 license: CC-BY-4.0
-# No version tag, release date or DOI is assigned to this record, and no Zenodo
-# release has been published. The medRxiv DOI of the second preprint version is
-# added here once it is assigned; until then this repository is cited as
-# supplementary material of a preprint in preparation.
+# This record has no version tag, release date or DOI of its own, and no Zenodo
+# release has been published. The identifier below belongs to the preprint this
+# repository supplements, not to the repository:
+#
+#   10.64898/2026.06.18.26355985   (medRxiv, version 2)
+#
+# It is recorded in `references` (a related work) and not in `identifiers`,
+# because `identifiers` would assert that this repository itself carries the DOI.
+# The DOI carries no version suffix, so it identifies the preprint across
+# versions; the version is stated next to the entry. Verified against the
+# Crossref record on 2026-12-08: type "posted-content", institution medRxiv,
+# first posted 2026-06-22. Crossref exposes no separate date for version 2, so
+# none is asserted here.
 #
 # Licence scope:
 #   - documentation, aggregate data tables and figures: CC BY 4.0 (see LICENSE)
@@ -25,15 +34,17 @@ keywords:
 authors:
   - family-names: Figueiro Braga
     given-names: Joyce
-    affiliation:
-      - "School of Applied Mathematics, Fundacao Getulio Vargas (EMAp-FGV), Rio de Janeiro, Brazil"
-      - "Kwar-AI Tecnologia em Saude Publica Ltda., Rio de Janeiro, Brazil"
+    # CFF 1.2.0 allows `affiliation` to be a single string only, not a list; the
+    # two affiliations are therefore joined. The list form used here previously
+    # made the file fail validation against the 1.2.0 schema.
+    affiliation: "School of Applied Mathematics, Fundacao Getulio Vargas (EMAp-FGV), Rio de Janeiro, Brazil; Kwar-AI Tecnologia em Saude Publica Ltda., Rio de Janeiro, Brazil"
     email: joyce.braga@fgv.br
   - family-names: Codeco Coelho
     given-names: Flavio
-    affiliation:
-      - "School of Applied Mathematics, Fundacao Getulio Vargas (EMAp-FGV), Rio de Janeiro, Brazil"
-      - "Kwar-AI Tecnologia em Saude Publica Ltda., Rio de Janeiro, Brazil"
+    # CFF 1.2.0 allows `affiliation` to be a single string only, not a list; the
+    # two affiliations are therefore joined. The list form used here previously
+    # made the file fail validation against the 1.2.0 schema.
+    affiliation: "School of Applied Mathematics, Fundacao Getulio Vargas (EMAp-FGV), Rio de Janeiro, Brazil; Kwar-AI Tecnologia em Saude Publica Ltda., Rio de Janeiro, Brazil"
     email: flavio.codeco.coelho@fgv.br
   # Beatriz Laiate's affiliation follows the manuscript: affiliation 3,
   # "Institute of Mathematics, Statistics and Scientific Computing, University of
@@ -45,3 +56,21 @@ authors:
     given-names: Beatriz
     affiliation: "Institute of Mathematics, Statistics and Scientific Computing, University of Campinas (UNICAMP), Campinas, Brazil"
     email: beatrizlaiate@gmail.com
+
+# The preprint this repository is supplementary material to. Recorded here so the
+# citation travels with the metadata; see the header comment for what was verified.
+references:
+  - type: article
+    title: "Generalized Epidemic Intelligence: A Framework for AI-Assisted Epidemiological Investigation"
+    authors:
+      - family-names: Figueiro Braga
+        given-names: Joyce
+      - family-names: Codeco Coelho
+        given-names: Flavio
+      - family-names: Laiate
+        given-names: Beatriz
+    year: 2026
+    doi: "10.64898/2026.06.18.26355985"
+    url: "https://doi.org/10.64898/2026.06.18.26355985"
+    publisher:
+      name: medRxiv

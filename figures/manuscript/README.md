@@ -4,7 +4,7 @@ Manuscript: **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 Epidemiological Investigation**
 Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
 
-Second version of the preprint, **in preparation**. This folder documents every figure of
+Preprint (medRxiv), version 2, DOI [10.64898/2026.06.18.26355985](https://doi.org/10.64898/2026.06.18.26355985). This folder documents every figure of
 the manuscript — not only the two that are drawn here — and it holds the reproducible
 variants of Figures 1 and 2, built at **183 mm** width (double column), plus the compact
 proposals for Figures 1, 2 and 8. Portuguese version: [LEIAME.md](LEIAME.md).

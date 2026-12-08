@@ -5,10 +5,12 @@ This repository holds the supplementary material for the manuscript
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> Second version of the preprint — **in preparation**, not yet posted. This
-> repository is its scientific supplementary material. No medRxiv DOI, version
-> tag or release date is recorded here; the DOI is added once the preprint is
-> actually posted, and nothing is asserted about it before that.
+> Preprint (medRxiv), **version 2** — DOI
+> [10.64898/2026.06.18.26355985](https://doi.org/10.64898/2026.06.18.26355985). This repository is its scientific supplementary material.
+> The DOI carries no version suffix: it identifies the preprint, and the version
+> is stated here. Crossref records it as type `posted-content`, institution
+> medRxiv, first posted 2026-06-22, and exposes no separate date for version 2,
+> so none is asserted here.
 
 Portuguese version: [README.pt-BR.md](README.pt-BR.md). The methodological documents
 under `docs/en/` and `docs/pt/` exist in both languages, with the same content and the
@@ -350,14 +352,15 @@ Parquet files that came through the Mosqlimate API are **not** covered by either
 here, and their redistribution terms are unresolved — see
 [`case_studies/01_ipiranga_dengue_rt/NOTICE.md`](case_studies/01_ipiranga_dengue_rt/NOTICE.md).
 
-No version tag, release date or DOI is assigned to this repository, and no Zenodo
-release has been published.
+This repository itself has no version tag, release date or DOI, and no Zenodo release
+has been published. The DOI [10.64898/2026.06.18.26355985](https://doi.org/10.64898/2026.06.18.26355985) identifies the preprint, not the
+repository.
 
 ## 8. How to cite
 
-See `CITATION.cff`. If you use the aggregate data, please cite both the manuscript
-and this repository at the commit hash you used: no version tag and no DOI are assigned
-yet.
+See `CITATION.cff`. If you use the aggregate data, please cite the preprint
+(doi:10.64898/2026.06.18.26355985, version 2) and this repository at the commit hash you used: the
+repository itself has no version tag and no DOI.
 
 ## 9. Contact
 

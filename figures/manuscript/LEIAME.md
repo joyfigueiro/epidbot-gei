@@ -4,7 +4,7 @@ Manuscrito: **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 Epidemiological Investigation**
 Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
 
-Segunda versão do preprint, **em preparação**. Esta pasta documenta todas as figuras do
+Preprint (medRxiv), versão 2, DOI [10.64898/2026.06.18.26355985](https://doi.org/10.64898/2026.06.18.26355985). Esta pasta documenta todas as figuras do
 manuscrito — não apenas as duas que são desenhadas aqui — e contém as variantes
 reproduzíveis das Figuras 1 e 2, construídas com **183 mm** de largura (coluna dupla),
 além das propostas compactas para as Figuras 1, 2 e 8. Versão em inglês:

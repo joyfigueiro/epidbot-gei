@@ -4,7 +4,8 @@
 **Scope:** close the revision, not extend it. No manuscript text was rewritten, no analysis was
 redone, no Zenodo release was created.
 **Reference document:** the updated PDF of *Generalized Epidemic Intelligence: A Framework for
-AI-Assisted Epidemiological Investigation* (second version, in preparation).
+AI-Assisted Epidemiological Investigation* (second version; posted as a medRxiv preprint,
+doi:10.64898/2026.06.18.26355985).
 
 ## Resumo em português
 
@@ -390,10 +391,72 @@ reconciliation instead of hiding it.
 ## 10. What this revision deliberately did not do
 
 * It did not rewrite the manuscript, and it did not change a single reported result.
-* It did not create a Zenodo release, a DOI, a version tag or a release date.
+* It did not create a Zenodo release, a DOI, a version tag or a release date. The DOI now
+  recorded in `CITATION.cff` and `.zenodo.json` (10.64898/2026.06.18.26355985) is the preprint's,
+  assigned by medRxiv, not created by this revision (see §11).
 * It did not delete anything. The ten legacy audit figures, the `10,863` tombstone and every
   superseded figure remain in place.
 * It did not mark the compact proposals as approved, and it did not claim the four PNGs supplied by
   the authors are reproducible — they are the source.
 * It did not scan the Git history (§4), and it does not claim the repository is free of third-party
   redistribution questions (O2).
+
+---
+
+## 11. Addendum (2026-12-08) — the preprint DOI
+
+The second version of the preprint was posted on medRxiv, and its DOI entered the
+metadata records. Nothing else in this audit changed: no reported number, no script, no
+figure, no dataset, and no Zenodo release.
+
+### What was recorded
+
+| Item | Value | How it was verified |
+| --- | --- | --- |
+| DOI | `10.64898/2026.06.18.26355985` | Resolved through Crossref, 2026-12-08 |
+| Title | *Generalized Epidemic Intelligence: A Framework for AI-Assisted Epidemiological Investigation* | Crossref record; matches the manuscript PDF |
+| Type / institution | `posted-content` / medRxiv, publisher `openRxiv` | Crossref record |
+| First posted | 2026-06-22 | Crossref `posted` field |
+| Abstract | Identical to the manuscript abstract | Compared against the PDF |
+| Version cited | 2 | Supplied by the authors (`…26355985v2`); **not** a Crossref field |
+
+Files changed: `CITATION.cff`, `.zenodo.json`, `README.md`, `README.pt-BR.md`,
+`figures/manuscript/README.md`, `figures/manuscript/LEIAME.md`, and the scope line of this
+file. The previous wording — that the preprint was *in preparation* and that no DOI existed
+— was true when written and is now false, so it was replaced everywhere it appeared rather
+than left standing in one place.
+
+### Two incidental defects found while editing those files
+
+* **`CITATION.cff` did not validate against the CFF 1.2.0 schema.** For the first two
+  authors, `affiliation` was a YAML list, which the schema does not allow — it requires a
+  single string. The file was already invalid before this addendum; GitHub's "Cite this
+  repository" widget reads the same schema. Both affiliations are now one semicolon-joined
+  string. Validated with `jsonschema` against the published 1.2.0 schema: **valid**.
+* **`.zenodo.json` declared the record a supplement to itself.** The first
+  `related_identifiers` entry pointed `isSupplementTo` at
+  `https://github.com/joyfigueiro/epidbot-gei`, the very record being described. It now
+  points at the preprint DOI (`publication-preprint`), which is what the relation was for.
+
+### What is deliberately not asserted
+
+* **No date is given for version 2.** Crossref exposes one `posted` date for the DOI
+  (2026-06-22) and no per-version dates; the DOI itself carries no version suffix. The
+  version number comes from the URL supplied by the authors, not from the DOI record.
+* **No Zenodo DOI, version tag or release date** is claimed for this repository. The DOI
+  recorded here belongs to the preprint, and it sits in `references` in `CITATION.cff`, not
+  in `identifiers`, so that no machine reading the file concludes the repository itself
+  carries it.
+* **The repository is still not a published record.** Whether to mint a Zenodo DOI, and with
+  which version, remains a decision for the authors (open item O3).
+
+### Resumo em português
+
+A segunda versão do preprint foi depositada no medRxiv e o DOI entrou nos metadados.
+Verificado no Crossref em 2026-12-08: tipo `posted-content`, instituição medRxiv, primeira
+postagem em 2026-06-22. O DOI não tem sufixo de versão — a versão 2 vem da URL informada
+pelas autoras e pelo autor, não do registro. Nenhum número, script, figura ou dado mudou, e
+nenhum release foi criado no Zenodo. Ao editar os arquivos, dois defeitos anteriores
+apareceram: o `CITATION.cff` não passava na validação do esquema CFF 1.2.0 porque
+`affiliation` estava como lista, e o `.zenodo.json` declarava o registro como suplemento de
+si mesmo. Ambos corrigidos e verificados.

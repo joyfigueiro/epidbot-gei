@@ -5,10 +5,12 @@ Este repositório reúne o material suplementar do manuscrito
 > **Generalized Epidemic Intelligence: A Framework for AI-Assisted
 > Epidemiological Investigation**
 > Joyce Figueiró Braga, Flávio Codeço Coelho, Beatriz Laiate
-> Segunda versão do preprint — **em preparação**, ainda não depositada. Este
-> repositório é o seu material científico complementar. Não há DOI de medRxiv, tag
-> de versão nem data de release registrados aqui; o DOI é acrescentado quando o
-> preprint for efetivamente depositado, e nada é afirmado sobre ele antes disso.
+> Preprint (medRxiv), **versão 2** — DOI
+> [10.64898/2026.06.18.26355985](https://doi.org/10.64898/2026.06.18.26355985). Este repositório é o seu material científico complementar.
+> O DOI não tem sufixo de versão: identifica o preprint, e a versão está declarada
+> aqui. O Crossref o registra como tipo `posted-content`, instituição medRxiv,
+> primeira postagem em 2026-06-22, e não expõe data separada para a versão 2,
+> portanto nenhuma é afirmada aqui.
 
 Versão em inglês: [README.md](README.md). Os documentos metodológicos em `docs/en/` e
 `docs/pt/` existem nos dois idiomas, com o mesmo conteúdo e os mesmos nomes de arquivo.
@@ -353,13 +355,15 @@ dois arquivos Parquet do InfoDengue obtidos pela API do Mosqlimate **não** são
 nenhuma das licenças aqui, e seus termos de redistribuição estão em aberto — ver
 [`case_studies/01_ipiranga_dengue_rt/NOTICE.md`](case_studies/01_ipiranga_dengue_rt/NOTICE.md).
 
-Não há tag de versão, data de release nem DOI atribuídos a este repositório, e nenhum
-release foi publicado no Zenodo.
+Este repositório, em si, não tem tag de versão, data de release nem DOI, e nenhum
+release foi publicado no Zenodo. O DOI [10.64898/2026.06.18.26355985](https://doi.org/10.64898/2026.06.18.26355985) identifica o preprint,
+não o repositório.
 
 ## 8. Como citar
 
-Ver `CITATION.cff`. Se usar os dados agregados, cite o manuscrito e este repositório com o
-hash do commit: ainda não há tag de versão nem DOI atribuídos.
+Ver `CITATION.cff`. Se usar os dados agregados, cite o preprint
+(doi:10.64898/2026.06.18.26355985, versão 2) e este repositório com o hash do commit: o repositório,
+em si, não tem tag de versão nem DOI.
 
 ## 9. Contato
 
